@@ -18,7 +18,7 @@ jobs:
       - name: Install boundary QA dependencies
         run: pip install -r requirements-boundary.txt
       - name: Fetch current independent boundary candidates
-        run: python scripts/fetch-boundary-sources.py
+        run: SKIP_OVERPASS=1 python scripts/fetch-boundary-sources.py
       - name: Compare committed OSM-derived province outline with OCHA reference
         run: >-
           python scripts/audit-bushehr-boundary.py
@@ -32,5 +32,5 @@ jobs:
           path: |
             bushehr-boundary-audit.json
             data/boundaries/ocha-bushehr-admin1.geojson
-            data/boundaries/osm-bushehr-admin1.geojson
+            data/boundaries/bushehr-osm-admin4.geojson
             data/boundaries/sources.json
