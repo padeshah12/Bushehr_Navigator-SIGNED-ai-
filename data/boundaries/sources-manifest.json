@@ -1,0 +1,6 @@
+{
+  "purpose": "Bushehr Province administrative boundary QA",
+  "osm": {"relation_id":269575,"url":"https://www.openstreetmap.org/relation/269575","license":"ODbL","attribution":"© OpenStreetMap contributors"},
+  "ocha": {"dataset":"https://data.humdata.org/dataset/cod-ab-irn","review_date_in_catalog":"2024-10-22","note":"Resolve current GeoJSON resource from HDX CKAN metadata; verify license and provenance before redistribution."},
+  "satellite": {"recommended_context_source":"Copernicus Sentinel-2","resolution_m":{"B02_B03_B04_B08":10,"B05_B06_B07_B8A_B11_B12":20,"B01_B09_B10":60},"note":"Visual context only, not legal evidence. Record product ID, acquisition date, cloud cover, CRS and license."}
+}
