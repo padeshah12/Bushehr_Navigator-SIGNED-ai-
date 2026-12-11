@@ -1,0 +1,27 @@
+name: Bushehr boundary audit
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'data/boundaries/*.geojson'
+      - 'scripts/audit-bushehr-boundary.py'
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install -r requirements-boundary.txt
+      - name: Compare OCHA and OSM candidates
+        run: >-
+          python scripts/audit-bushehr-boundary.py
+          --candidate data/boundaries/osm-bushehr-admin1.geojson
+          --reference data/boundaries/ocha-bushehr-admin1.geojson
+          --report bushehr-boundary-audit.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: bushehr-boundary-audit
+          path: bushehr-boundary-audit.json
