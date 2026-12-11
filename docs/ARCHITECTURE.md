@@ -28,7 +28,7 @@ Remaining work: validate geographic coverage and road topology, confirm tile-lay
 Routing is a separate subsystem. Valhalla and GraphHopper will be benchmarked for offline car routing, turn instructions, route recalculation, graph size, and Android integration before selection.
 
 ## Search
-An initial local SQLite FTS4 place index is implemented in `app/src/main/java/ir/bushehrnavigator/data/OfflinePlaceIndex.kt`. It supports prefix matching across names, aliases, categories and city names, and normalizes Persian/Arabic character variants. The province-wide dataset importer, UI wiring, ranking, transliteration and on-device performance validation remain outstanding. Normalization unit tests and an Android CI workflow have been added; successful CI execution is not yet confirmed.
+An initial local SQLite FTS4 place index is implemented in `app/src/main/java/ir/bushehrnavigator/data/OfflinePlaceIndex.kt`. It supports prefix matching across names, aliases, categories and city names, and normalizes Persian/Arabic character variants. The province-wide dataset importer, UI wiring, ranking, transliteration and on-device performance validation remain outstanding. Four Persian/English normalization unit tests passed in GitHub Actions on 11 Dec 2026. The same workflow also assembles a debug APK; its final result is tracked separately.
 
 ## Satellite imagery
 Satellite imagery is independent of OSM. Only sources whose license permits the intended offline storage and redistribution may be packaged. Evaluate provenance, resolution, zoom levels, geographic completeness, and total package size.
