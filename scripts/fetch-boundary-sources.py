@@ -3,6 +3,7 @@
 import hashlib
 import io
 import json
+import os
 import urllib.request
 import zipfile
 from datetime import datetime, timezone
@@ -111,31 +112,49 @@ ocha = {
     json.dumps(ocha, ensure_ascii=False), encoding="utf-8"
 )
 
-print("[2/3] Download OSM relation 269575 through Overpass")
-query = "[out:json][timeout:180];relation(269575);out geom;"
-osm_blob, _ = get(
-    "https://overpass-api.de/api/interpreter",
-    data=query.encode(),
-    content_type="application/x-www-form-urlencoded",
-)
-osm = json.loads(osm_blob)
-(OUT / "osm-bushehr-relation.json").write_text(
-    json.dumps(osm, ensure_ascii=False), encoding="utf-8"
-)
+osm_source = {
+    "relation_id": 269575,
+    "source_url": "https://www.openstreetmap.org/relation/269575",
+    "license": "Open Database License 1.0 (ODbL)",
+    "attribution": "© OpenStreetMap contributors",
+}
+if os.environ.get("SKIP_OVERPASS", "0") == "1":
+    print("[2/3] Reuse the committed OSM-derived province candidate; skip slow Overpass refresh")
+    candidate_path = OUT / "bushehr-osm-admin4.geojson"
+    if not candidate_path.is_file():
+        raise SystemExit("Missing committed OSM boundary candidate: " + str(candidate_path))
+    osm_source["candidate_path"] = str(candidate_path.relative_to(ROOT))
+    osm_source["candidate_sha256"] = sha256(candidate_path.read_bytes())
+else:
+    print("[2/3] Download OSM relation 269575 through Overpass")
+    query = "[out:json][timeout:180];relation(269575);out geom;"
+    osm_blob, _ = get(
+        "https://overpass-api.de/api/interpreter",
+        data=query.encode(),
+        content_type="application/x-www-form-urlencoded",
+    )
+    osm = json.loads(osm_blob)
+    (OUT / "osm-bushehr-relation.json").write_text(
+        json.dumps(osm, ensure_ascii=False), encoding="utf-8"
+    )
 
-print("[3/3] Convert OSM relation to GeoJSON")
-try:
-    import osm2geojson
-except ImportError:
-    raise SystemExit("Install requirements first: python -m pip install -r requirements-boundary.txt")
-geo = osm2geojson.json2geojson(osm)
-osm_features = geo.get("features", [])
-if not osm_features:
-    raise SystemExit("OSM relation conversion produced no features.")
-(OUT / "osm-bushehr-admin1.geojson").write_text(
-    json.dumps({"type": "FeatureCollection", "features": osm_features}, ensure_ascii=False),
-    encoding="utf-8",
-)
+    print("[3/3] Convert OSM relation to GeoJSON")
+    try:
+        import osm2geojson
+    except ImportError:
+        raise SystemExit("Install requirements first: python -m pip install -r requirements-boundary.txt")
+    geo = osm2geojson.json2geojson(osm)
+    osm_features = geo.get("features", [])
+    if not osm_features:
+        raise SystemExit("OSM relation conversion produced no features.")
+    osm_geojson = OUT / "osm-bushehr-admin1.geojson"
+    osm_geojson.write_text(
+        json.dumps({"type": "FeatureCollection", "features": osm_features}, ensure_ascii=False),
+        encoding="utf-8",
+    )
+    osm_source["download_sha256"] = sha256(osm_blob)
+    osm_source["geojson_sha256"] = sha256(osm_geojson.read_bytes())
+    osm_source["overpass_url"] = "https://overpass-api.de/api/interpreter"
 
 sources = {
     "retrieved_utc": datetime.now(timezone.utc).isoformat(),
@@ -153,14 +172,7 @@ sources = {
         "download_sha256": sha256(blob),
         "note": "Review the current source license and attribution terms before redistribution.",
     },
-    "osm": {
-        "relation_id": 269575,
-        "source_url": "https://www.openstreetmap.org/relation/269575",
-        "overpass_url": "https://overpass-api.de/api/interpreter",
-        "download_sha256": sha256(osm_blob),
-        "license": "Open Database License 1.0 (ODbL)",
-        "attribution": "© OpenStreetMap contributors",
-    },
+    "osm": osm_source,
 }
 (OUT / "sources.json").write_text(
     json.dumps(sources, ensure_ascii=False, indent=2), encoding="utf-8"
