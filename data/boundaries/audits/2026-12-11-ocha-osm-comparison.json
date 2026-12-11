@@ -43,7 +43,7 @@
     "symmetric_difference_pct_of_union": 8.0842,
     "hausdorff_distance_m": 10948.91,
     "intersection_over_union": 0.919158,
-    "candidate_area_excess_pct_vs_reference": 5.258
+    "candidate_area_excess_pct_vs_reference": 5.2611
   },
   "decision": {
     "approved_for_production_clipping": false,
