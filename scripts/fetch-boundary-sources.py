@@ -71,8 +71,11 @@ for feature in features:
     if "bushehr" in values or "بوشهر" in values:
         matches.append(feature)
 if len(matches) != 1:
+    print("Matched OCHA feature properties (first five):")
+    for feature in matches[:5]:
+        print(json.dumps(feature.get("properties") or {}, ensure_ascii=False, sort_keys=True))
     raise SystemExit(
-        f"Expected one Bushehr feature in OCHA Admin-1 dataset, found {len(matches)}; inspect properties manually."
+        f"Expected one Bushehr feature in OCHA Admin-1 dataset, found {len(matches)}; inspect level/name fields above."
     )
 ocha = {
     "type": "FeatureCollection",
