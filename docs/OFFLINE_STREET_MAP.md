@@ -22,8 +22,8 @@ Official tools: Planetiler https://github.com/onthegomap/planetiler/releases ; O
 Run from the repository root:
 
 ```bash
-scripts/download-iran-osm.sh
-BUSHEHR_BOUNDARY_GEOJSON=/absolute/path/to/bushehr-province.geojson scripts/build-street-map.sh
+bash scripts/download-iran-osm.sh
+BUSHEHR_BOUNDARY_GEOJSON=/absolute/path/to/bushehr-province.geojson bash scripts/build-street-map.sh
 ```
 
 Optional environment variables: DATA_DIR (working directory, default .map-data); BUFFER_METERS (default 15000); PLANETILER_JAR (default tools/planetiler.jar); JAVA_HEAP (default 4g).
