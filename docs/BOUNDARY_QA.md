@@ -4,6 +4,17 @@
 
 Do not treat a basemap outline or a satellite shoreline as the legal administrative boundary. Coastal shorelines move, islands and tidal flats can be represented differently, and satellite imagery does not define province jurisdiction. No boundary should be edited automatically based only on visual mismatch.
 
+## One-command source acquisition
+
+Install dependencies and fetch both independent candidates:
+
+```bash
+python -m pip install -r requirements-boundary.txt
+python scripts/fetch-boundary-sources.py
+```
+
+The downloader queries the live HDX CKAN metadata for the current OCHA COD-AB GeoJSON resource, extracts the Bushehr Admin-1 feature, then downloads OSM relation 269575 from Overpass and converts it to GeoJSON. Outputs are written under `data/boundaries/`; they are not auto-committed and must be reviewed with source metadata. If the HDX resource layout changes, inspect the current dataset page and update the downloader rather than substituting an unverified file.
+
 ## Candidate datasets to compare
 
 1. **OCHA/HDX Iran COD-AB Admin 1**: 31 province polygons; reviewed for accuracy/completeness on 22 Oct 2024. Dataset metadata and download: https://data.humdata.org/dataset/cod-ab-irn . The source record lists the GeoJSON resource. Check its license/conditions and metadata before redistribution.
@@ -43,4 +54,4 @@ Use dated, georeferenced imagery (e.g. Sentinel-2 from Copernicus Data Space) as
 - [ ] No coordinate changes applied without authoritative evidence and review.
 - [ ] Approved GeoJSON frozen with checksum and provenance note before map clipping.
 
-**Current status:** the repository does not yet contain a Bushehr boundary GeoJSON or downloaded imagery. This QA tool is preparatory; no claim is made that the provincial boundary has been verified or corrected yet.
+**Current status:** acquisition and QA tooling are committed. The boundary candidates and satellite imagery have not yet been downloaded, compared or visually reviewed. No claim is made that the provincial boundary has been verified or corrected.
