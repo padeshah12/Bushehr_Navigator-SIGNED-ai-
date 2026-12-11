@@ -25,7 +25,7 @@ The script reports geometry validity, polygon-part count, area, extents, symmetr
 
 ## Satellite / orthophoto visual QA
 
-Use dated, georeferenced imagery (e.g. Sentinel-2 from Copernicus Data Space) as a visual context layer, not as the legal source of administrative limits. Record acquisition date, cloud cover, pixel size, CRS and license. In QGIS:
+Use dated, georeferenced imagery (e.g. Sentinel-2 from Copernicus Data Space) as a visual context layer, not as the legal source of administrative limits. Sentinel-2 offers four bands at 10 m, six at 20 m and three at 60 m; it is useful for coast/island/estuary context but is not cadastral-grade imagery. Sentinel data are available on a free, full and open basis under the Sentinel legal notice; check the exact product and provider terms before packaging imagery into the app. Sources: https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2 and https://cds.climate.copernicus.eu/licences/ec-sentinel. Record acquisition date, cloud cover, pixel size, CRS and license. In QGIS:
 
 1. Load candidate and reference boundaries; reproject the working view to an appropriate local metric CRS (UTM zone 39N for this area).
 2. Load a licensed, georeferenced satellite image and set it below the boundary layers.
