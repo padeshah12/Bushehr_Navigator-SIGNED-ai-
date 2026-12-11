@@ -2,8 +2,8 @@
 set -Eeuo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DATA_DIR="${DATA_DIR:-$ROOT/.map-data}"
-BOUNDARY="${BUSHEHR_BOUNDARY_GEOJSON:-$ROOT/data/boundaries/bushehr-province.geojson}"
-REFERENCE="${BUSHEHR_REFERENCE_GEOJSON:-$ROOT/data/boundaries/ocha-iran-admin1.geojson}"
+BOUNDARY="${BUSHEHR_BOUNDARY_GEOJSON:-$ROOT/data/boundaries/osm-bushehr-admin1.geojson}"
+REFERENCE="${BUSHEHR_REFERENCE_GEOJSON:-$ROOT/data/boundaries/ocha-bushehr-admin1.geojson}"
 BUFFER_METERS="${BUFFER_METERS:-15000}"
 PBF="$DATA_DIR/iran-latest.osm.pbf"
 CLIPPED="$DATA_DIR/bushehr-buffered.osm.pbf"
