@@ -142,7 +142,7 @@ class OfflinePlaceIndex(context: Context) :
                 .replace('ي', 'ی')
                 .replace('ى', 'ی')
                 .replace('ك', 'ک')
-                .replace('ـ', " ")
+                .replace('ـ', "")
                 .replace(Regex("[\\u064B-\\u065F\\u0670]"), "")
                 .replace(Regex("[\\u200C\\u200F\\uFEFF]"), " ")
                 .lowercase(Locale.ROOT)
