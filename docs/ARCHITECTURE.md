@@ -20,7 +20,7 @@ Planned styles:
 PMTiles and MBTiles are the current packaging candidates. MapLibre Android can read PMTiles sources from local device files, but PMTiles sources do not provide offline pack downloads or caching. The app must manage package import/download, integrity checks, versioning, storage, and local source registration itself. Renderer support for a tile format is not a complete offline package-management system.
 
 ## Geographic data pipeline
-The first Street-map build tooling is in `scripts/download-iran-osm.sh` and `scripts/build-street-map.sh`; see `docs/OFFLINE_STREET_MAP.md`. It downloads the Geofabrik Iran PBF, clips it using a supplied and reviewed Bushehr Province GeoJSON boundary with a configurable 15 km buffer, generates vector MBTiles with Planetiler, converts to PMTiles, and verifies the archive. The boundary is intentionally not guessed or checked in without provenance.
+The first Street-map build tooling is in `scripts/download-iran-osm.sh` and `scripts/build-street-map.sh`; boundary QA is documented in `docs/BOUNDARY_QA.md` and measured by `scripts/audit-bushehr-boundary.py`; see `docs/OFFLINE_STREET_MAP.md`. It downloads the Geofabrik Iran PBF, clips it using a supplied and reviewed Bushehr Province GeoJSON boundary with a configurable 15 km buffer, generates vector MBTiles with Planetiler, converts to PMTiles, and verifies the archive. The boundary is intentionally not guessed or checked in without provenance.
 
 Remaining work: validate geographic coverage and road topology, confirm tile-layer/style compatibility, prepare searchable POI/address data, package/checksum/version artifacts, and document ODbL attribution obligations.
 
