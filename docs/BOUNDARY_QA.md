@@ -6,7 +6,7 @@ Do not treat a basemap outline or a satellite shoreline as the legal administrat
 
 ## One-command source acquisition
 
-Install dependencies and fetch both independent candidates:
+An OSM-derived working boundary is already committed at `data/boundaries/bushehr-osm-admin4.geojson` (see `data/boundaries/README.md`). Install dependencies and fetch the current OCHA reference plus a fresh OSM relation candidate:
 
 ```bash
 python -m pip install -r requirements-boundary.txt
@@ -54,4 +54,4 @@ Use dated, georeferenced imagery (e.g. Sentinel-2 from Copernicus Data Space) as
 - [ ] No coordinate changes applied without authoritative evidence and review.
 - [ ] Approved GeoJSON frozen with checksum and provenance note before map clipping.
 
-**Current status:** acquisition and QA tooling are committed. The boundary candidates and satellite imagery have not yet been downloaded, compared or visually reviewed. No claim is made that the provincial boundary has been verified or corrected.
+**Current status:** one OSM-derived Bushehr boundary candidate is committed. The OCHA reference and a fresh Overpass candidate still need to be fetched; the geometric comparison and visual review have not yet been completed. No claim is made that the provincial boundary has been verified or corrected.
