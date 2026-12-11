@@ -1,64 +1,161 @@
-# Bushehr Navigator
+<div dir="rtl" align="right">
 
-> **Currently under active development — not ready for production use.**
+# 🧭 Bushehr Navigator | مسیریاب بوشهر
 
-Bushehr Navigator is an Android-first, offline-first navigation project for the **entire Bushehr Province, Iran**—not only Bushehr city. Its goal is to make reliable navigation available across cities, towns, villages, neighborhoods, suburbs, and rural/intercity roads, including areas with weak or no mobile connectivity.
+### مسیریابی آفلاین، سریع و زیبا برای تمام استان بوشهر
 
-## What we're building
+<p align="center">
+  <img alt="Development" src="https://img.shields.io/badge/وضعیت-در%20حال%20توسعه-orange?style=for-the-badge">
+  <img alt="Android" src="https://img.shields.io/badge/Platform-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white">
+  <img alt="Kotlin" src="https://img.shields.io/badge/Language-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white">
+  <img alt="Offline First" src="https://img.shields.io/badge/Offline-First-2563eb?style=for-the-badge">
+  <img alt="Persian" src="https://img.shields.io/badge/زبان-فارسی-0f766e?style=for-the-badge">
+</p>
 
-- **Offline maps** for the whole province, designed to work without an active internet connection after the regional data pack is installed.
-- **Three map modes:** Street, Satellite, and Hybrid.
-- **High-quality satellite imagery**, subject to lawful offline-use and redistribution licensing.
-- **Offline car navigation** with route recalculation.
-- **Fast bilingual place search** in Persian and English.
-- **English voice guidance.**
-- A polished Android experience with light and dark themes, smooth interactions, and careful memory, battery, and storage use.
+<p align="center">
+  <strong>📍 تمام استان بوشهر؛ از شهرها و محله‌ها تا روستاها و جاده‌های بین‌شهری</strong><br>
+  هدف ما ساخت یک مسیریاب مستقل است که حتی بدون اینترنت هم همراه راننده بماند.
+</p>
 
-## Intended audience
+<p align="center">
+  <a href="README.en.md">English</a> ·
+  <a href="docs/PRODUCT_SPEC.md">مشخصات محصول</a> ·
+  <a href="docs/ARCHITECTURE.md">معماری فنی</a> ·
+  <a href="CONTRIBUTING.md">مشارکت در پروژه</a>
+</p>
 
-- People living in Bushehr Province.
-- Drivers traveling between cities, towns, and villages.
-- Visitors exploring the province.
-- Developers and local contributors interested in offline mapping and navigation.
+---
 
-## Planned technology
+## 🚧 وضعیت پروژه
 
-| Area | Current direction |
-| --- | --- |
-| Platform | Android |
-| Language and UI | Kotlin, Jetpack Compose |
-| Map rendering | MapLibre Native |
-| Geographic data | OpenStreetMap-derived data |
-| Offline map packaging | PMTiles / MBTiles under evaluation |
-| Offline search | SQLite FTS5 |
-| Car routing | Valhalla / GraphHopper benchmark pending |
+> **🛠️ این پروژه در حال توسعه است.**
+>
+> Bushehr Navigator هنوز نسخهٔ آمادهٔ استفاده یا انتشار عمومی ندارد. قابلیت‌های معرفی‌شده در این صفحه اهداف و برنامه‌های توسعه هستند؛ تا زمانی که پیاده‌سازی و آزمایش نشوند، نباید آن‌ها را قابلیت فعال برنامه در نظر گرفت.
 
-These are current engineering directions, not claims that every component is implemented. The routing engine and data packaging format will be selected after real-world tests with Bushehr-region data.
+---
 
-## Development status
+## 🌍 دربارهٔ پروژه
 
-**This project is currently under active development.** Requirements and architecture are being established and the Android starter structure is being prepared. Province-wide offline maps, satellite imagery packs, car routing, route recalculation, offline search, and voice guidance are not yet implemented or verified.
+**Bushehr Navigator** یک پروژهٔ اندرویدی با رویکرد Offline-First است که برای پوشش جغرافیایی کامل استان بوشهر طراحی می‌شود؛ نه فقط شهر بوشهر.
 
-There is currently no production APK or release. Interfaces and technical choices may change as prototypes are tested.
+محدودهٔ هدف شامل موارد زیر است:
 
-## Roadmap
+- 🏙️ شهرها و شهرک‌ها
+- 🏘️ روستاها، محله‌ها و مناطق حومه
+- 🛣️ جاده‌های اصلی و فرعی بین‌شهری
+- 🌾 مسیرهای روستایی و راه‌های ارتباطی محلی
+- 📌 مکان‌های مهم، خدماتی و نقاط موردنیاز رانندگان
 
-1. Stabilize the Android project and build configuration.
-2. Integrate MapLibre and render a real local test map.
-3. Build a lawful regional data pipeline for all of Bushehr Province, with a routing buffer beyond the provincial boundary.
-4. Validate high-resolution satellite imagery sources, licensing, zoom coverage, and package size.
-5. Benchmark and select an offline car-routing engine.
-6. Implement bilingual offline search and English voice guidance.
-7. Test responsiveness, memory, battery, and storage on representative Android devices.
+هدف این است که کاربر پس از نصب بستهٔ اطلاعاتی منطقه، برای مشاهدهٔ نقشه، جست‌وجوی مکان و مسیریابی به اتصال دائمی اینترنت وابسته نباشد.
 
-## Data and licensing
+---
 
-OpenStreetMap data is licensed under the [ODbL](https://www.openstreetmap.org/copyright); attribution and applicable database obligations must be respected. Satellite imagery is separate from OSM and will only be packaged when the provider's terms explicitly allow the intended offline storage and redistribution. The project will not scrape or redistribute proprietary Google Maps tiles.
+## ✨ قابلیت‌هایی که در حال ساخت آن‌ها هستیم
 
-## Contributing
+### 🗺️ سه حالت نمایش نقشه
 
-Early feedback, issue reports, architecture reviews, testing, and documentation contributions are welcome. Please open an issue before beginning a large change. See [CONTRIBUTING.md](CONTRIBUTING.md).
+| حالت | توضیحات |
+|---|---|
+| 🏙️ **Street** | نقشهٔ خیابانی با جاده‌ها، کوچه‌ها، نام مکان‌ها و نقاط مهم |
+| 🛰️ **Satellite** | تصاویر ماهواره‌ای با کیفیت بالا، در صورت تأمین منبع مجاز |
+| 🌐 **Hybrid** | تصاویر ماهواره‌ای همراه با نام خیابان‌ها، مسیرها و علائم نقشه |
 
-## Disclaimer
+### 🧭 مسیریابی و جست‌وجو
 
-This is an independent development project and is not an official product of any government agency, map provider, or imagery provider.
+- 🚗 مسیریابی خودرو به‌صورت آفلاین
+- 🔄 محاسبهٔ دوبارهٔ مسیر در صورت خروج از مسیر
+- 🔎 جست‌وجوی سریع مکان‌ها بدون اینترنت
+- 🇮🇷 پشتیبانی از جست‌وجوی فارسی و انگلیسی
+- 🔊 راهنمای صوتی به زبان انگلیسی
+
+### 🎨 تجربهٔ کاربری
+
+- 🌞 تم روشن و 🌙 تم تاریک
+- ⚙️ هماهنگی با تم سیستم‌عامل
+- 💎 رابط کاربری مدرن و چشم‌نواز
+- ⚡ حرکت روان نقشه و تعامل سریع
+- 🔋 توجه به مصرف باتری، حافظه و فضای ذخیره‌سازی
+
+---
+
+## 🧱 فناوری‌های موردنظر
+
+| بخش | فناوری / گزینهٔ در دست بررسی |
+|---|---|
+| پلتفرم | Android |
+| زبان برنامه‌نویسی | Kotlin |
+| رابط کاربری | Jetpack Compose |
+| موتور نمایش نقشه | MapLibre Native |
+| داده‌های جغرافیایی | داده‌های OpenStreetMap |
+| بسته‌بندی نقشهٔ آفلاین | PMTiles / MBTiles |
+| جست‌وجوی آفلاین | SQLite FTS5 |
+| موتور مسیریابی خودرو | ارزیابی Valhalla و GraphHopper |
+
+📌 این جدول معماری پیشنهادی فعلی را نشان می‌دهد؛ انتخاب نهایی بعضی اجزا پس از نمونه‌سازی و آزمایش روی داده‌های واقعی استان انجام خواهد شد. موتور نمایش نقشه و موتور مسیریابی دو بخش جداگانه‌اند.
+
+---
+
+## 🛰️ کیفیت تصاویر ماهواره‌ای و نقشهٔ آفلاین
+
+اولویت بصری پروژه، کیفیت بالای نمایش نقشه است. بستهٔ اطلاعاتی اصلی برای پوشش استان از پیش آماده خواهد شد تا استفادهٔ آفلاین امکان‌پذیر باشد.
+
+با این حال، تصاویر ماهواره‌ای با وضوح بالا برای تمام استان و در بزرگ‌نمایی زیاد می‌توانند حجم بسیار زیادی داشته باشند. به همین دلیل موارد زیر باید پیش از انتشار بررسی شوند:
+
+- 📦 حجم واقعی بسته در سطح بزرگ‌نمایی‌های مختلف
+- 🧩 پوشش یکپارچهٔ شهرها، روستاها و جاده‌ها
+- 🛰️ کیفیت و وضوح تصاویر
+- ⚖️ مجوز ذخیره‌سازی و توزیع آفلاین تصاویر
+- 📱 عملکرد و فضای موردنیاز روی گوشی‌های مختلف
+
+**کیفیت بالا هدف پروژه است؛ اما منبع تصاویر باید اجازهٔ استفاده و توزیع آفلاین را داشته باشد.** داده‌های OpenStreetMap به‌خودی‌خود تصویر ماهواره‌ای نیستند. از جمع‌آوری یا بازنشر غیرمجاز تصاویر اختصاصی سرویس‌هایی مانند Google Maps استفاده نخواهیم کرد.
+
+---
+
+## 🛣️ نقشهٔ راه توسعه
+
+- [ ] 🧹 تثبیت ساختار پروژه و تنظیمات Build اندروید
+- [ ] 🗺️ اتصال MapLibre و نمایش نقشهٔ آزمایشی واقعی
+- [ ] 🎨 طراحی حالت‌های Street، Satellite و Hybrid
+- [ ] 📦 ساخت فرایند تولید و اعتبارسنجی بستهٔ آفلاین کل استان
+- [ ] 🛰️ بررسی منبع قانونی تصاویر ماهواره‌ای باکیفیت
+- [ ] 🚗 انتخاب و پیاده‌سازی موتور مسیریابی خودرو
+- [ ] 🔎 پیاده‌سازی جست‌وجوی آفلاین فارسی و انگلیسی
+- [ ] 🔊 راهنمای صوتی انگلیسی
+- [ ] ⚡ آزمایش سرعت، مصرف حافظه، باتری و فضای ذخیره‌سازی
+- [ ] 📱 آزمایش میدانی روی دستگاه‌های اندرویدی واقعی
+
+---
+
+## 🤝 مشارکت در پروژه
+
+از پیشنهادها، گزارش خطا، بررسی معماری، آزمایش و مشارکت توسعه‌دهندگان استقبال می‌کنیم.
+
+اگر ایده‌ای دارید یا می‌خواهید در توسعه کمک کنید:
+
+1. ابتدا بخش **Issues** را بررسی کنید.
+2. برای تغییرات بزرگ، یک Issue باز کنید تا دربارهٔ راه‌حل هماهنگ شویم.
+3. تغییرات را در Pull Requestهای کوچک و مشخص ارسال کنید.
+4. در گزارش خطا، مدل دستگاه و نسخهٔ اندروید را بنویسید.
+
+📖 راهنمای بیشتر: [CONTRIBUTING.md](CONTRIBUTING.md)
+
+---
+
+## 🗺️ منابع داده و مجوزها
+
+داده‌های نقشهٔ پروژه بر پایهٔ داده‌های OpenStreetMap خواهند بود. این داده‌ها تحت مجوز [ODbL](https://www.openstreetmap.org/copyright) منتشر می‌شوند و رعایت الزامات انتساب منبع و مجوز ضروری است.
+
+تصاویر ماهواره‌ای منبعی مستقل از OpenStreetMap هستند و فقط در صورت داشتن مجوز مناسب برای ذخیره و توزیع آفلاین استفاده خواهند شد.
+
+---
+
+## ⚠️ سلب مسئولیت
+
+این پروژه مستقل است و محصول رسمی هیچ نهاد دولتی، ارائه‌دهندهٔ نقشه یا شرکت تأمین‌کنندهٔ تصاویر ماهواره‌ای نیست.
+
+<p align="center">
+  <strong>💙 ساخته‌شده با هدف بهتر کردن تجربهٔ سفر و مسیریابی در استان بوشهر</strong><br>
+  <sub>Bushehr Navigator — در حال توسعه 🚀</sub>
+</p>
+
+</div>
