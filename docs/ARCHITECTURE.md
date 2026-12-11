@@ -7,7 +7,7 @@
 - Light, dark, and system theme support.
 
 ## Map rendering — selected engine
-MapLibre Native Android is the selected map renderer. The Android SDK is pinned to **13.5.5** in the app module. It renders vector and raster map sources; it is not itself a routing engine, map-data provider, or satellite-imagery license.
+MapLibre Native Android is the selected map renderer. The Android SDK is pinned to **13.8.0** in the app module. It renders vector and raster map sources; it is not itself a routing engine, map-data provider, or satellite-imagery license.
 
 The app currently embeds a MapLibre MapView in the Compose home screen and centers the preview on Bushehr Province. The preview style currently uses the public MapLibre demo style and therefore requires internet access. It is for integration testing only and is **not** the production/offline map source.
 
