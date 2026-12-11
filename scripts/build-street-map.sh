@@ -36,7 +36,8 @@ print("GeoJSON structure OK; verify that it is the official Bushehr Province bou
 PY
 echo "[2/5] Compare candidate boundary against independent reference"
 python3 "$ROOT/scripts/audit-bushehr-boundary.py" --candidate "$BOUNDARY" --reference "$REFERENCE" --report "$DATA_DIR/bushehr-boundary-audit.json"
-echo "Review the audit report and approve the boundary before continuing."
+echo "Review $DATA_DIR/bushehr-boundary-audit.json."
+[[ "${BOUNDARY_AUDIT_APPROVED:-NO}" == "YES" ]] || fail "Human approval required: inspect the audit report, then rerun with BOUNDARY_AUDIT_APPROVED=YES."
 echo "[3/5] Extract province plus ${BUFFER_METERS} m buffer"
 osmium extract --overwrite --strategy=smart --buffer="$BUFFER_METERS" --polygon="$BOUNDARY" "$PBF" --output "$CLIPPED"
 echo "[4/5] Generate vector MBTiles with Planetiler"
