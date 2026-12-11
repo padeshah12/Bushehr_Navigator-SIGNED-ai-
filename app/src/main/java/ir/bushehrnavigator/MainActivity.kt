@@ -22,19 +22,16 @@ import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.lightColorScheme
-import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -42,18 +39,30 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalLifecycleOwner
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.viewinterop.AndroidView
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import org.maplibre.android.MapLibre
+import org.maplibre.android.camera.CameraPosition
+import org.maplibre.android.geometry.LatLng
+import org.maplibre.android.maps.MapView
 import ir.bushehrnavigator.ui.theme.BushehrNavigatorTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        MapLibre.getInstance(this)
         setContent {
             BushehrNavigatorTheme {
-                CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+                androidx.compose.runtime.CompositionLocalProvider(
+                    LocalLayoutDirection provides LayoutDirection.Rtl
+                ) {
                     BushehrNavigatorApp()
                 }
             }
@@ -116,13 +125,13 @@ private fun BushehrNavigatorApp() {
                     )
                 }
                 Surface(
-                    color = Color(0xFFE1F5EC),
+                    color = Color(0xFFFFF1D6),
                     shape = RoundedCornerShape(50)
                 ) {
                     Text(
-                        text = "● آفلاین",
+                        text = "● نقشه آزمایشی",
                         modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-                        color = Color(0xFF147A50),
+                        color = Color(0xFF8A5A00),
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.SemiBold
                     )
@@ -141,7 +150,18 @@ private fun BushehrNavigatorApp() {
             )
 
             Spacer(Modifier.height(18.dp))
-            MapPreviewCard()
+            MapLibreMapSurface(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(270.dp)
+            )
+
+            Spacer(Modifier.height(8.dp))
+            Text(
+                text = "نمایش آزمایشی آنلاین؛ بسته نقشه آفلاین استان در مرحله آماده‌سازی است.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
 
             Spacer(Modifier.height(18.dp))
             Text(
@@ -157,7 +177,7 @@ private fun BushehrNavigatorApp() {
             }
             Spacer(Modifier.height(16.dp))
             Text(
-                text = "پوشش نقشه: تمام استان بوشهر",
+                text = "هدف پوشش: تمام استان بوشهر",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
@@ -166,43 +186,45 @@ private fun BushehrNavigatorApp() {
 }
 
 @Composable
-private fun MapPreviewCard() {
-    Card(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(250.dp),
-        shape = RoundedCornerShape(28.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFFDCEAE5)),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
-    ) {
-        Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(Color(0xFFDCEAE5)),
-            contentAlignment = Alignment.Center
-        ) {
-            Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(
-                    imageVector = Icons.Default.Map,
-                    contentDescription = null,
-                    tint = Color(0xFF397B6A),
-                    modifier = Modifier.size(48.dp)
-                )
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    text = "نقشه استان بوشهر",
-                    color = Color(0xFF214F43),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold
-                )
-                Text(
-                    text = "بسته نقشه آفلاین در مرحله آماده‌سازی است",
-                    color = Color(0xFF42685E),
-                    style = MaterialTheme.typography.bodySmall
-                )
+private fun MapLibreMapSurface(modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    val lifecycleOwner = LocalLifecycleOwner.current
+    val mapView = remember {
+        MapView(context).apply {
+            onCreate(null)
+            getMapAsync { map ->
+                map.setStyle("https://demotiles.maplibre.org/style.json")
+                map.cameraPosition = CameraPosition.Builder()
+                    .target(LatLng(28.6, 51.3))
+                    .zoom(6.7)
+                    .build()
             }
         }
     }
+
+    DisposableEffect(lifecycleOwner, mapView) {
+        val observer = LifecycleEventObserver { _, event ->
+            when (event) {
+                Lifecycle.Event.ON_START -> mapView.onStart()
+                Lifecycle.Event.ON_RESUME -> mapView.onResume()
+                Lifecycle.Event.ON_PAUSE -> mapView.onPause()
+                Lifecycle.Event.ON_STOP -> mapView.onStop()
+                else -> Unit
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose {
+            lifecycleOwner.lifecycle.removeObserver(observer)
+            mapView.onPause()
+            mapView.onStop()
+            mapView.onDestroy()
+        }
+    }
+
+    AndroidView(
+        factory = { mapView },
+        modifier = modifier
+    )
 }
 
 @Composable
