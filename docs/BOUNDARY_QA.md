@@ -34,6 +34,23 @@ python scripts/audit-bushehr-boundary.py \
 
 The script reports geometry validity, polygon-part count, area, extents, symmetric-difference area, Hausdorff distance and intersection-over-union. It does not auto-snap or rewrite coordinates. Inspect all differences before choosing a production geometry.
 
+
+## Initial automated comparison — 11 Dec 2026
+
+The first GitHub Actions comparison completed successfully using the committed OSM-derived candidate and the downloaded OCHA COD-AB Admin-1 feature (`IRN.003`, Bushehr). Both geometries are valid MultiPolygons, but they differ materially:
+
+| Metric | OSM candidate | OCHA reference |
+|---|---:|---:|
+| Polygon parts | 5 | 7 |
+| Area | 23,763.034 km² | 22,575.327 km² |
+| Intersection over union | 0.919158 | — |
+| Symmetric difference | 1,951.953 km² (8.0842% of union) | — |
+| Hausdorff distance | 10,948.91 m | — |
+
+The OSM candidate area is approximately 5.2611% larger than the OCHA reference. The full machine-readable report and source checksums are in `data/boundaries/audits/2026-12-11-ocha-osm-comparison.json`.
+
+**Decision: NOT APPROVED for production clipping.** A successful comparison workflow means the audit ran, not that the boundary passed acceptance. Inspect the difference polygons, islands, coastal segments and provincial junctions in GIS; explain material discrepancies using authoritative records. Satellite imagery may provide dated visual context but cannot decide administrative jurisdiction. Keep the build script's explicit human-approval gate closed until review is documented.
+
 ## Satellite / orthophoto visual QA
 
 Use dated, georeferenced imagery (e.g. Sentinel-2 from Copernicus Data Space) as a visual context layer, not as the legal source of administrative limits. Sentinel-2 offers four bands at 10 m, six at 20 m and three at 60 m; it is useful for coast/island/estuary context but is not cadastral-grade imagery. Sentinel data are available on a free, full and open basis under the Sentinel legal notice; check the exact product and provider terms before packaging imagery into the app. Sources: https://dataspace.copernicus.eu/data-collections/copernicus-sentinel-missions/sentinel-2 and https://cds.climate.copernicus.eu/licences/ec-sentinel. Record acquisition date, cloud cover, pixel size, CRS and license. In QGIS:
@@ -54,4 +71,4 @@ Use dated, georeferenced imagery (e.g. Sentinel-2 from Copernicus Data Space) as
 - [ ] No coordinate changes applied without authoritative evidence and review.
 - [ ] Approved GeoJSON frozen with checksum and provenance note before map clipping.
 
-**Current status:** one OSM-derived Bushehr boundary candidate is committed. The OCHA reference and a fresh Overpass candidate still need to be fetched; the geometric comparison and visual review have not yet been completed. No claim is made that the provincial boundary has been verified or corrected.
+**Current status:** the committed OSM-derived candidate and OCHA reference have been downloaded and compared automatically. Both geometries are valid, but the material differences documented above remain unresolved; the candidate is not approved for production. No legal boundary verification or satellite visual review has been completed.
