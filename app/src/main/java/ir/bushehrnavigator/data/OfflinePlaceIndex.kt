@@ -93,7 +93,7 @@ class OfflinePlaceIndex(context: Context) :
         if (tokens.isEmpty()) return emptyList()
 
         val matchExpression = tokens.joinToString(" AND ") { token ->
-            "\"\${token.replace("\"", "\"\"")}\"*"
+            "\"${token.replace("\"", "\"\"")}\"*"
         }
         val safeLimit = limit.coerceIn(1, MAX_LIMIT)
         val results = mutableListOf<OfflinePlace>()
