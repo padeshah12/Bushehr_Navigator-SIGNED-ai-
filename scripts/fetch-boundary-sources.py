@@ -89,12 +89,14 @@ for feature in features:
 
 if len(matches) != 1:
     print("Matched OCHA feature properties (first five):")
+    shown = 0
     for feature in features:
         properties = feature.get("properties") or {}
         values = " ".join(str(value) for value in properties.values()).casefold()
         if "bushehr" in values or "بوشهر" in values:
             print(json.dumps(properties, ensure_ascii=False, sort_keys=True))
-            if sum(1 for _ in [0]) >= 5:
+            shown += 1
+            if shown >= 5:
                 break
     raise SystemExit(
         f"Expected exactly one Bushehr Admin-1 feature, found {len(matches)}; inspect OCHA field names and levels."
