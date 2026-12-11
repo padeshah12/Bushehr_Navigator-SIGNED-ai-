@@ -20,6 +20,7 @@
 <p align="center">
   <a href="README.en.md">English</a> ·
   <a href="docs/PRODUCT_SPEC.md">مشخصات محصول</a> ·
+  <a href="docs/MAP_DATA_COVERAGE.md">دامنه نقشه جامع استان</a> ·
   <a href="docs/ARCHITECTURE.md">معماری فنی</a> ·
   <a href="CONTRIBUTING.md">مشارکت در پروژه</a>
 </p>
