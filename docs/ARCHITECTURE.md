@@ -20,12 +20,9 @@ Planned styles:
 PMTiles and MBTiles are the current packaging candidates. MapLibre Android can read PMTiles sources from local device files, but PMTiles sources do not provide offline pack downloads or caching. The app must manage package import/download, integrity checks, versioning, storage, and local source registration itself. Renderer support for a tile format is not a complete offline package-management system.
 
 ## Geographic data pipeline
-1. Obtain appropriately licensed OSM extracts for the whole province plus a routing buffer.
-2. Validate geographic coverage and road topology.
-3. Generate vector map tiles and routing graph artifacts.
-4. Prepare searchable POI and address data.
-5. Package, checksum, version, and test the offline artifacts.
-6. Document attribution and comply with ODbL obligations.
+The first Street-map build tooling is in `scripts/download-iran-osm.sh` and `scripts/build-street-map.sh`; see `docs/OFFLINE_STREET_MAP.md`. It downloads the Geofabrik Iran PBF, clips it using a supplied and reviewed Bushehr Province GeoJSON boundary with a configurable 15 km buffer, generates vector MBTiles with Planetiler, converts to PMTiles, and verifies the archive. The boundary is intentionally not guessed or checked in without provenance.
+
+Remaining work: validate geographic coverage and road topology, confirm tile-layer/style compatibility, prepare searchable POI/address data, package/checksum/version artifacts, and document ODbL attribution obligations.
 
 ## Routing
 Routing is a separate subsystem. Valhalla and GraphHopper will be benchmarked for offline car routing, turn instructions, route recalculation, graph size, and Android integration before selection.
