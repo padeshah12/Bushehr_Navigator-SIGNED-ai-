@@ -1,0 +1,59 @@
+{
+  "report_date_utc": "2026-12-11T17:21:03Z",
+  "purpose": "Independent geometric comparison of the committed OSM-derived Bushehr Province boundary candidate against the OCHA COD-AB Admin-1 Bushehr feature.",
+  "candidate": {
+    "path": "data/boundaries/bushehr-osm-admin4.geojson",
+    "source": "OpenStreetMap-derived Iran province boundary dataset",
+    "relation_id": 269575,
+    "license": "ODbL-1.0",
+    "geometry_type": "MultiPolygon",
+    "valid": true,
+    "polygon_parts": 5,
+    "area_km2": 23763.034,
+    "bounds_lonlat": [
+      50.04282,
+      27.312917,
+      52.97089,
+      30.279342
+    ]
+  },
+  "reference": {
+    "dataset": "OCHA COD-AB Iran Admin 1",
+    "dataset_id": "247b4026-79ff-4b16-95b9-0f366792d2cc",
+    "feature_pcode": "IRN.003",
+    "feature_name_en": "Bushehr",
+    "feature_name_fa": "بوشهر",
+    "valid_from": "2019-05-14",
+    "reviewed_metadata_modified": "2026-12-09T18:06:29Z",
+    "license": "CC BY 3.0 IGO",
+    "geometry_type": "MultiPolygon",
+    "valid": true,
+    "polygon_parts": 7,
+    "area_km2": 22575.327,
+    "bounds_lonlat": [
+      50.114273909,
+      27.274312336,
+      52.9438433,
+      30.294962401
+    ],
+    "download_sha256": "23f623a6efca250871e89b70107c6c2b9e7841284d53bf3925edbeb13ead16e8"
+  },
+  "comparison": {
+    "symmetric_difference_km2": 1951.953,
+    "symmetric_difference_pct_of_union": 8.0842,
+    "hausdorff_distance_m": 10948.91,
+    "intersection_over_union": 0.919158,
+    "candidate_area_excess_pct_vs_reference": 5.258
+  },
+  "decision": {
+    "approved_for_production_clipping": false,
+    "reason": "Material differences remain: approximately 1,952 km² symmetric difference, 8.08% of union, and 10.95 km Hausdorff distance. Geometry is valid, but this is not sufficient evidence of legal or positional correctness.",
+    "required_next_steps": [
+      "Inspect discrepancy polygons and all seven versus five MultiPolygon parts in GIS.",
+      "Determine whether differences arise from coast/island representation, administrative source vintage, or genuine boundary disagreement.",
+      "Compare disputed areas with authoritative administrative records and dated licensed imagery as context only.",
+      "Do not shift, snap, or replace the boundary without authoritative evidence and documented human review."
+    ]
+  },
+  "warning": "This is a geometric comparison, not a legal boundary determination or satellite validation. The boundary approval gate must remain closed until discrepancies are reviewed."
+}
