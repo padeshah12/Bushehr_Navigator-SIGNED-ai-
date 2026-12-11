@@ -13,7 +13,7 @@ The pipeline deliberately does not guess the province boundary. Supply an author
 
 ## Prerequisites
 
-Linux or macOS shell; curl; osmium-tool; Java 17+; Python 3; PMTiles CLI; Planetiler JAR at tools/planetiler.jar; sufficient disk space for the Iran source, clipped extract, intermediate MBTiles and final PMTiles; and a reviewed Bushehr Province GeoJSON polygon.
+Linux or macOS shell; curl; osmium-tool; Java 17+; Python 3 with Shapely 2 and PyProj 3.6+; PMTiles CLI; Planetiler JAR at tools/planetiler.jar; sufficient disk space for the Iran source, clipped extract, intermediate MBTiles and final PMTiles; and a reviewed Bushehr Province GeoJSON polygon.
 
 Official tools: Planetiler https://github.com/onthegomap/planetiler/releases ; Osmium Tool https://osmcode.org/osmium-tool/ ; PMTiles CLI https://github.com/protomaps/go-pmtiles .
 
