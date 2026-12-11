@@ -23,3 +23,9 @@
 ## Important limitations
 
 This is an **OSM-derived working boundary**, not a certified or legally authoritative provincial boundary. These structural checks do not establish positional accuracy, topology validity, agreement with OCHA/COD-AB, or agreement with satellite imagery. No satellite image was downloaded or visually compared during import. Do not silently snap, shift, or replace this geometry based on coastline imagery. The separate boundary QA workflow must compare it against an independent reference and document discrepancies before production approval.
+
+## Independent comparison status — 11 Dec 2026
+
+The OSM-derived candidate was compared in GitHub Actions with the OCHA COD-AB Admin-1 Bushehr feature (`IRN.003`). Both geometries are valid MultiPolygons, but the measured symmetric difference is 1,951.953 km² (8.0842% of union), IoU is 0.919158, and Hausdorff distance is 10,948.91 m. The OSM candidate is about 5.2611% larger in area.
+
+See `audits/2026-12-11-ocha-osm-comparison.json` and `../../docs/BOUNDARY_QA.md`. **The candidate is not approved for production clipping.** A valid geometry and successful automated workflow do not establish legal correctness. Human GIS review of islands, coastline and disputed edges remains required.
