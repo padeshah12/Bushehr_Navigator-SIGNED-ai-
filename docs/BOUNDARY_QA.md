@@ -1,0 +1,46 @@
+# Bushehr Province boundary QA
+
+## Why this is a separate gate
+
+Do not treat a basemap outline or a satellite shoreline as the legal administrative boundary. Coastal shorelines move, islands and tidal flats can be represented differently, and satellite imagery does not define province jurisdiction. No boundary should be edited automatically based only on visual mismatch.
+
+## Candidate datasets to compare
+
+1. **OCHA/HDX Iran COD-AB Admin 1**: 31 province polygons; reviewed for accuracy/completeness on 22 Oct 2024. Dataset metadata and download: https://data.humdata.org/dataset/cod-ab-irn . The source record lists the GeoJSON resource. Check its license/conditions and metadata before redistribution.
+2. **OpenStreetMap Bushehr province relation 269575**: https://www.openstreetmap.org/relation/269575 . Useful as an independent geometry candidate but still community-mapped, not a legal cadastral source. OSM province geometry is MultiPolygon; preserve islands/components.
+3. **Global Map Iran / National Cartographic Center historical administrative divisions**: https://geo.nyu.edu/catalog/stanford-nw847zp0791 . Historical 2013 dataset based on national mapping authority data; useful as another reference, not presumed current.
+
+## Geometry comparison
+
+Install Python 3.10+, Shapely 2 and PyProj 3.6+:
+
+```bash
+python -m pip install "shapely>=2,<3" "pyproj>=3.6"
+python scripts/audit-bushehr-boundary.py \
+  --candidate data/boundaries/bushehr-province.geojson \
+  --reference data/boundaries/ocha-iran-admin1.geojson
+```
+
+The script reports geometry validity, polygon-part count, area, extents, symmetric-difference area, Hausdorff distance and intersection-over-union. It does not auto-snap or rewrite coordinates. Inspect all differences before choosing a production geometry.
+
+## Satellite / orthophoto visual QA
+
+Use dated, georeferenced imagery (e.g. Sentinel-2 from Copernicus Data Space) as a visual context layer, not as the legal source of administrative limits. Record acquisition date, cloud cover, pixel size, CRS and license. In QGIS:
+
+1. Load candidate and reference boundaries; reproject the working view to an appropriate local metric CRS (UTM zone 39N for this area).
+2. Load a licensed, georeferenced satellite image and set it below the boundary layers.
+3. Inspect the entire coast, islands, estuaries, river mouths, salt flats and province junctions at a consistent scale.
+4. Distinguish shoreline/waterline changes from administrative boundary disagreements. Flag discrepancies; do not move a legal boundary to follow a recent shoreline.
+5. Compare disputed segments with authoritative administrative/cadastral records and document a human-reviewed decision.
+
+## Release gate
+
+- [ ] Source, publisher, version/date, license and download checksum recorded for each boundary.
+- [ ] Exactly one Bushehr feature selected from each reference dataset.
+- [ ] All geometries valid; MultiPolygon components and islands retained.
+- [ ] Quantitative comparison reviewed; every material discrepancy explained.
+- [ ] Dated satellite imagery metadata recorded; coastal features visually inspected.
+- [ ] No coordinate changes applied without authoritative evidence and review.
+- [ ] Approved GeoJSON frozen with checksum and provenance note before map clipping.
+
+**Current status:** the repository does not yet contain a Bushehr boundary GeoJSON or downloaded imagery. This QA tool is preparatory; no claim is made that the provincial boundary has been verified or corrected yet.
