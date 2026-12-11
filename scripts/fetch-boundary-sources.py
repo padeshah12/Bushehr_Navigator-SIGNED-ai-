@@ -64,19 +64,42 @@ else:
     obj = json.loads(blob)
     features = obj.get("features", []) if obj.get("type") == "FeatureCollection" else [obj]
 
+def normalized_key(value):
+    return "".join(ch for ch in str(value).lower() if ch.isalnum())
+
+
 matches = []
 for feature in features:
     properties = feature.get("properties") or {}
-    values = " ".join(str(value) for value in properties.values()).casefold()
-    if "bushehr" in values or "بوشهر" in values:
+    props = {normalized_key(key): value for key, value in properties.items()}
+    admin1_names = [
+        str(value).casefold()
+        for key, value in props.items()
+        if key in ("admin1name", "admin1name1", "admin1name2", "adm1name")
+    ]
+    admin2_values = [
+        value for key, value in props.items()
+        if key in ("admin2name", "admin2name1", "admin2name2", "adm2name")
+    ]
+    admin_level = str(props.get("adminlevel", props.get("admin_level", ""))).strip()
+    is_bushehr_admin1 = any("bushehr" in name or "بوشهر" in name for name in admin1_names)
+    has_no_admin2 = not admin2_values or all(value in (None, "") for value in admin2_values)
+    if is_bushehr_admin1 and (has_no_admin2 or admin_level == "1"):
         matches.append(feature)
+
 if len(matches) != 1:
     print("Matched OCHA feature properties (first five):")
-    for feature in matches[:5]:
-        print(json.dumps(feature.get("properties") or {}, ensure_ascii=False, sort_keys=True))
+    for feature in features:
+        properties = feature.get("properties") or {}
+        values = " ".join(str(value) for value in properties.values()).casefold()
+        if "bushehr" in values or "بوشهر" in values:
+            print(json.dumps(properties, ensure_ascii=False, sort_keys=True))
+            if sum(1 for _ in [0]) >= 5:
+                break
     raise SystemExit(
-        f"Expected one Bushehr feature in OCHA Admin-1 dataset, found {len(matches)}; inspect level/name fields above."
+        f"Expected exactly one Bushehr Admin-1 feature, found {len(matches)}; inspect OCHA field names and levels."
     )
+
 ocha = {
     "type": "FeatureCollection",
     "name": "OCHA COD-AB Iran Admin 1 — Bushehr",
