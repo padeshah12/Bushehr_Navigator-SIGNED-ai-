@@ -5,6 +5,8 @@ on:
     paths:
       - 'data/boundaries/*.geojson'
       - 'scripts/audit-bushehr-boundary.py'
+      - 'scripts/fetch-boundary-sources.py'
+      - '.github/workflows/boundary-audit.yml'
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -13,15 +15,22 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: pip install -r requirements-boundary.txt
-      - name: Compare OCHA and OSM candidates
+      - name: Install boundary QA dependencies
+        run: pip install -r requirements-boundary.txt
+      - name: Fetch current independent boundary candidates
+        run: python scripts/fetch-boundary-sources.py
+      - name: Compare committed OSM-derived province outline with OCHA reference
         run: >-
           python scripts/audit-bushehr-boundary.py
-          --candidate data/boundaries/osm-bushehr-admin1.geojson
+          --candidate data/boundaries/bushehr-osm-admin4.geojson
           --reference data/boundaries/ocha-bushehr-admin1.geojson
           --report bushehr-boundary-audit.json
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: bushehr-boundary-audit
-          path: bushehr-boundary-audit.json
+          name: bushehr-boundary-audit-and-sources
+          path: |
+            bushehr-boundary-audit.json
+            data/boundaries/ocha-bushehr-admin1.geojson
+            data/boundaries/osm-bushehr-admin1.geojson
+            data/boundaries/sources.json
