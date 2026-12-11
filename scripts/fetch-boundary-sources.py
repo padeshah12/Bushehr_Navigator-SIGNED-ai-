@@ -1,62 +1,141 @@
 #!/usr/bin/env python3
 """Fetch independent OCHA COD-AB and OSM Bushehr Province boundary candidates."""
-import io, json, os, sys, urllib.request, zipfile
+import hashlib
+import io
+import json
+import urllib.request
+import zipfile
+from datetime import datetime, timezone
 from pathlib import Path
 
-ROOT=Path(__file__).resolve().parents[1]
-OUT=ROOT/"data"/"boundaries"
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "data" / "boundaries"
 OUT.mkdir(parents=True, exist_ok=True)
-UA="BushehrNavigatorBoundaryQA/0.1 (open-source mapping project)"
+UA = "BushehrNavigatorBoundaryQA/0.2 (open-source mapping project)"
 
-def get(url):
-    req=urllib.request.Request(url, headers={"User-Agent":UA})
-    with urllib.request.urlopen(req, timeout=120) as r:
-        return r.read()
+
+def get(url, data=None, content_type=None):
+    headers = {"User-Agent": UA}
+    if content_type:
+        headers["Content-Type"] = content_type
+    req = urllib.request.Request(url, data=data, headers=headers)
+    with urllib.request.urlopen(req, timeout=240) as response:
+        return response.read(), dict(response.headers.items())
+
+
+def sha256(blob):
+    return hashlib.sha256(blob).hexdigest()
+
 
 print("[1/3] Query HDX CKAN for OCHA Iran COD-AB resources")
-meta=json.loads(get("https://data.humdata.org/api/3/action/package_show?id=cod-ab-irn"))
-if not meta.get("success"): raise SystemExit("HDX package_show failed")
-resources=meta["result"]["resources"]
-candidates=[x for x in resources if "geojson" in (str(x.get("format",""))+" "+str(x.get("name",""))+" "+str(x.get("url",""))).lower()]
-if not candidates: raise SystemExit("No GeoJSON resource found in HDX package metadata; inspect current package manually.")
-resource=next((x for x in candidates if "geojson.zip" in str(x.get("url","")).lower()), candidates[0])
-url=resource["url"]
+meta_blob, _ = get("https://data.humdata.org/api/3/action/package_show?id=cod-ab-irn")
+meta = json.loads(meta_blob)
+if not meta.get("success"):
+    raise SystemExit("HDX package_show failed")
+package = meta["result"]
+resources = package.get("resources", [])
+candidates = [
+    item for item in resources
+    if "geojson" in (
+        str(item.get("format", "")) + " " +
+        str(item.get("name", "")) + " " +
+        str(item.get("url", ""))
+    ).lower()
+]
+if not candidates:
+    raise SystemExit("No GeoJSON resource found in HDX package metadata; inspect current package manually.")
+resource = next(
+    (item for item in candidates if "geojson.zip" in str(item.get("url", "")).lower()),
+    candidates[0],
+)
+url = resource["url"]
 print("Downloading:", resource.get("name"), url)
-blob=get(url)
-features=[]
+blob, _ = get(url)
+features = []
 if zipfile.is_zipfile(io.BytesIO(blob)):
-    with zipfile.ZipFile(io.BytesIO(blob)) as z:
-        names=[n for n in z.namelist() if n.lower().endswith((".geojson",".json"))]
-        if not names: raise SystemExit("Downloaded OCHA archive contains no GeoJSON/JSON resource.")
+    with zipfile.ZipFile(io.BytesIO(blob)) as archive:
+        names = [name for name in archive.namelist() if name.lower().endswith((".geojson", ".json"))]
+        if not names:
+            raise SystemExit("Downloaded OCHA archive contains no GeoJSON/JSON resource.")
         for name in names:
-            obj=json.loads(z.read(name))
-            features += obj.get("features",[]) if obj.get("type")=="FeatureCollection" else [obj]
+            obj = json.loads(archive.read(name))
+            features += obj.get("features", []) if obj.get("type") == "FeatureCollection" else [obj]
 else:
-    obj=json.loads(blob)
-    features=obj.get("features",[]) if obj.get("type")=="FeatureCollection" else [obj]
-matches=[]
-for f in features:
-    props=f.get("properties") or {}
-    text=" ".join(str(v) for v in props.values()).casefold()
-    if "bushehr" in text or "بوشهر" in text:
-        matches.append(f)
-if len(matches)!=1:
-    raise SystemExit(f"Expected one Bushehr feature in OCHA Admin-1 dataset, found {len(matches)}; inspect properties manually.")
-ocha={"type":"FeatureCollection","name":"OCHA COD-AB Iran Admin 1 — Bushehr","features":matches}
-(OUT/"ocha-bushehr-admin1.geojson").write_text(json.dumps(ocha,ensure_ascii=False),encoding="utf-8")
-(OUT/"sources.json").write_text(json.dumps({"ocha":{"dataset":"cod-ab-irn","resource_name":resource.get("name"),"resource_url":url,"resource_id":resource.get("id"),"retrieved_utc":__import__("datetime").datetime.now(__import__("datetime").timezone.utc).isoformat(),"license_note":"Review current HDX/OCHA resource license before redistribution."}},ensure_ascii=False,indent=2),encoding="utf-8")
+    obj = json.loads(blob)
+    features = obj.get("features", []) if obj.get("type") == "FeatureCollection" else [obj]
+
+matches = []
+for feature in features:
+    properties = feature.get("properties") or {}
+    values = " ".join(str(value) for value in properties.values()).casefold()
+    if "bushehr" in values or "بوشهر" in values:
+        matches.append(feature)
+if len(matches) != 1:
+    raise SystemExit(
+        f"Expected one Bushehr feature in OCHA Admin-1 dataset, found {len(matches)}; inspect properties manually."
+    )
+ocha = {
+    "type": "FeatureCollection",
+    "name": "OCHA COD-AB Iran Admin 1 — Bushehr",
+    "features": matches,
+}
+(OUT / "ocha-bushehr-admin1.geojson").write_text(
+    json.dumps(ocha, ensure_ascii=False), encoding="utf-8"
+)
+
 print("[2/3] Download OSM relation 269575 through Overpass")
-query='[out:json][timeout:180];relation(269575);out geom;'
-req=urllib.request.Request("https://overpass-api.de/api/interpreter",data=query.encode(),headers={"User-Agent":UA,"Content-Type":"application/x-www-form-urlencoded"})
-with urllib.request.urlopen(req,timeout=240) as response: osm=json.loads(response.read())
-(OUT/"osm-bushehr-relation.json").write_text(json.dumps(osm),encoding="utf-8")
+query = "[out:json][timeout:180];relation(269575);out geom;"
+osm_blob, _ = get(
+    "https://overpass-api.de/api/interpreter",
+    data=query.encode(),
+    content_type="application/x-www-form-urlencoded",
+)
+osm = json.loads(osm_blob)
+(OUT / "osm-bushehr-relation.json").write_text(
+    json.dumps(osm, ensure_ascii=False), encoding="utf-8"
+)
+
 print("[3/3] Convert OSM relation to GeoJSON")
 try:
     import osm2geojson
 except ImportError:
     raise SystemExit("Install requirements first: python -m pip install -r requirements-boundary.txt")
-geo=osm2geojson.json2geojson(osm)
-fs=geo.get("features",[])
-if not fs: raise SystemExit("OSM relation conversion produced no features.")
-(OUT/"osm-bushehr-admin1.geojson").write_text(json.dumps({"type":"FeatureCollection","features":fs},ensure_ascii=False),encoding="utf-8")
-print("Boundary candidates saved under data/boundaries/. Review, compare and do not auto-correct.")
+geo = osm2geojson.json2geojson(osm)
+osm_features = geo.get("features", [])
+if not osm_features:
+    raise SystemExit("OSM relation conversion produced no features.")
+(OUT / "osm-bushehr-admin1.geojson").write_text(
+    json.dumps({"type": "FeatureCollection", "features": osm_features}, ensure_ascii=False),
+    encoding="utf-8",
+)
+
+sources = {
+    "retrieved_utc": datetime.now(timezone.utc).isoformat(),
+    "ocha": {
+        "dataset_id": package.get("id"),
+        "dataset_title": package.get("title"),
+        "metadata_modified": package.get("metadata_modified"),
+        "license_id": package.get("license_id"),
+        "license_title": package.get("license_title"),
+        "license_url": package.get("license_url"),
+        "resource_name": resource.get("name"),
+        "resource_id": resource.get("id"),
+        "resource_format": resource.get("format"),
+        "resource_url": url,
+        "download_sha256": sha256(blob),
+        "note": "Review the current source license and attribution terms before redistribution.",
+    },
+    "osm": {
+        "relation_id": 269575,
+        "source_url": "https://www.openstreetmap.org/relation/269575",
+        "overpass_url": "https://overpass-api.de/api/interpreter",
+        "download_sha256": sha256(osm_blob),
+        "license": "Open Database License 1.0 (ODbL)",
+        "attribution": "© OpenStreetMap contributors",
+    },
+}
+(OUT / "sources.json").write_text(
+    json.dumps(sources, ensure_ascii=False, indent=2), encoding="utf-8"
+)
+print("Boundary candidates and source provenance saved under data/boundaries/.")
+print("Review licenses, geometry differences and all MultiPolygon parts; do not auto-correct.")
