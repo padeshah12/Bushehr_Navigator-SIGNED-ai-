@@ -20,6 +20,7 @@
 <p align="center">
   <a href="README.en.md">English</a> ·
   <a href="docs/PRODUCT_SPEC.md">مشخصات محصول</a> ·
+  <a href="docs/UI_DESIGN_SYSTEM.md">راهنمای طراحی Liquid Glass</a> ·
   <a href="docs/MAP_DATA_COVERAGE.md">دامنه نقشه جامع استان</a> ·
   <a href="docs/ARCHITECTURE.md">معماری فنی</a> ·
   <a href="docs/OFFLINE_SEARCH.md">جست‌وجوی آفلاین</a> ·
