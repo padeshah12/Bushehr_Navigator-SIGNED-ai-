@@ -236,82 +236,83 @@ private fun GlassBottomNavigation(selectedTab: AppTab, onSelect: (AppTab) -> Uni
 
 @Composable
 private fun OfflineMapScreen(onOpenSearch: () -> Unit, onOpenExplore: () -> Unit, showGuidancePreview: Boolean, onToggleGuidancePreview: () -> Unit) {
-    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
-        OutlinedTextField(
-            value = "",
-            onValueChange = {},
-            readOnly = true,
-            modifier = Modifier.fillMaxWidth().clickable { onOpenSearch() },
-            singleLine = true,
-            shape = RoundedCornerShape(24.dp),
-            placeholder = { Text("جست‌وجوی مکان، نشانی یا دسته…") },
-            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
-            trailingIcon = { Icon(Icons.Default.Tune, contentDescription = "فیلترها") }
-        )
-        Box(Modifier.weight(1f).fillMaxWidth()) {
-            Box(
-                Modifier.fillMaxSize().clip(RoundedCornerShape(30.dp))
-                    .background(Brush.linearGradient(listOf(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.85f), MaterialTheme.colorScheme.surface.copy(alpha = 0.96f))))
-                    .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f), RoundedCornerShape(30.dp))
-            )
-            Column(
-                Modifier.align(Alignment.Center).padding(24.dp),
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)) {
-                    Icon(Icons.Default.WifiOff, contentDescription = null, modifier = Modifier.padding(18.dp).size(34.dp), tint = MaterialTheme.colorScheme.primary)
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.SpaceBetween) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                    Surface(
+                        modifier = Modifier.weight(1f).clickable { onOpenSearch() },
+                        shape = RoundedCornerShape(25.dp),
+                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+                        shadowElevation = 8.dp
+                    ) {
+                        Row(Modifier.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.Search, null, modifier = Modifier.size(21.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Spacer(Modifier.width(10.dp))
+                            Text("جست‌وجو در نقشه", Modifier.weight(1f), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Icon(Icons.Default.Tune, "فیلترها", modifier = Modifier.size(19.dp))
+                        }
+                    }
+                    GlassIconButton(Icons.Default.Category, "دسته‌بندی مکان‌ها", onOpenExplore)
                 }
-                Spacer(Modifier.height(14.dp))
-                Text("نقشه آفلاین هنوز نصب نشده", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-                Spacer(Modifier.height(8.dp))
-                Text(
-                    "به‌محض آماده‌شدن بسته نقشه استان، این بخش به نقشه واقعی متصل می‌شود. در حال حاضر نقشه نمایشی یا آنلاین را به‌جای نقشه آفلاین نشان نمی‌دهیم.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-                Spacer(Modifier.height(16.dp))
-                Button(onClick = onOpenSearch) { Icon(Icons.Default.Search, null); Spacer(Modifier.width(8.dp)); Text("جست‌وجوی آفلاین") }
+                Spacer(Modifier.height(10.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("غذا و نوشیدنی", "پمپ بنزین", "پارکینگ").forEach { label ->
+                        Surface(onClick = onOpenExplore, shape = CircleShape,
+                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f), shadowElevation = 3.dp) {
+                            Text(label, Modifier.padding(horizontal = 13.dp, vertical = 9.dp), style = MaterialTheme.typography.labelMedium)
+                        }
+                    }
+                }
             }
-            if (showGuidancePreview) {
-                GuidancePreviewOverlay(Modifier.align(Alignment.TopCenter).padding(12.dp))
+            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.End) {
+                Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                    GlassIconButton(Icons.Default.MyLocation, "موقعیت من", {})
+                    GlassIconButton(Icons.Default.Explore, "جهت‌یاب", {})
+                }
             }
-            Surface(
-                modifier = Modifier.align(Alignment.TopEnd).padding(12.dp),
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
-                shadowElevation = 5.dp
-            ) {
-                IconButton(onClick = onOpenExplore) { Icon(Icons.Default.Category, contentDescription = "دسته‌بندی مکان‌ها") }
-            }
-            Surface(
-                modifier = Modifier.align(Alignment.BottomEnd).padding(12.dp),
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
-                shadowElevation = 5.dp
-            ) {
-                IconButton(onClick = {}) { Icon(Icons.Default.MyLocation, contentDescription = "موقعیت من") }
+            GlassPanel(Modifier.fillMaxWidth().padding(horizontal = 10.dp).padding(bottom = 8.dp)) {
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Icons.Default.WifiOff, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text("نقشهٔ بوشهر", fontWeight = FontWeight.Bold)
+                        Text("بستهٔ نقشهٔ آفلاین نصب نشده", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    TextButton(onClick = onOpenSearch) { Text("جست‌وجو") }
+                }
+                DividerGlass()
+                Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                    Column {
+                        Text("کشف مکان‌های اطراف", fontWeight = FontWeight.SemiBold)
+                        Text("شهرها، روستاها و جاذبه‌های استان", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    TextButton(onClick = onOpenExplore) { Text("همه") }
+                }
+                TextButton(onClick = onToggleGuidancePreview) {
+                    Icon(Icons.Default.Navigation, null, modifier = Modifier.size(17.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(if (showGuidancePreview) "بستن پیش‌نمایش مسیر" else "پیش‌نمایش نوار مسیریابی")
+                }
             }
         }
-        GlassPanel(Modifier.fillMaxWidth()) {
-            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                Column(Modifier.weight(1f)) {
-                    Text("کجا می‌خوای بری؟", fontWeight = FontWeight.Bold)
-                    Text("دسته‌های محبوب استان بوشهر", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                }
-                TextButton(onClick = onOpenExplore) { Text("همه دسته‌ها") }
-            }
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                listOf("غذا و کافه", "سوخت", "درمان").forEach {
-                    FilterChip(selected = false, onClick = onOpenExplore, label = { Text(it) })
-                }
-            }
-            TextButton(onClick = onToggleGuidancePreview) {
-                Icon(Icons.Default.Navigation, contentDescription = null)
-                Spacer(Modifier.width(6.dp))
-                Text(if (showGuidancePreview) "بستن پیش‌نمایش مسیر" else "پیش‌نمایش نوار راهنمای مسیر")
-            }
+        if (showGuidancePreview) GuidancePreviewOverlay(Modifier.align(Alignment.TopCenter).padding(top = 82.dp, start = 12.dp, end = 12.dp))
+    }
+}
+
+@Composable
+private fun GlassIconButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
+    Surface(onClick = onClick, shape = CircleShape, color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+        shadowElevation = 7.dp, modifier = Modifier.size(46.dp).border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f), CircleShape)) {
+        Box(contentAlignment = Alignment.Center) {
+            Icon(icon, contentDescription = label, modifier = Modifier.size(21.dp))
         }
     }
+}
+
+@Composable
+private fun DividerGlass() {
+    Spacer(Modifier.fillMaxWidth().height(1.dp).background(MaterialTheme.colorScheme.outline.copy(alpha = 0.18f)))
 }
 
 @Composable
