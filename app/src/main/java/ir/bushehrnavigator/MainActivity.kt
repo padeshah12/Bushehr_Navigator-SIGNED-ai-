@@ -192,7 +192,7 @@ private fun AppHeader(tab: AppTab) {
             Text("BUSHEHR NAVIGATOR", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
             Text(tab.label, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
         }
-        Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primary.copy(alpha = 0.10f)) {
+        GlassMaterial(shape = CircleShape) {
             Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(7.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
                 Spacer(Modifier.width(6.dp))
@@ -501,14 +501,19 @@ private fun ExploreScreen(onCategorySelected: (String) -> Unit) {
                 }
                 Spacer(Modifier.height(10.dp))
                 category.items.forEach { item ->
-                    Row(
-                        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable { onCategorySelected(item) }.padding(vertical = 11.dp, horizontal = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically
+                    GlassMaterial(
+                        Modifier.fillMaxWidth().clickable { onCategorySelected(item) },
+                        RoundedCornerShape(17.dp)
                     ) {
-                        Icon(Icons.Default.Explore, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
-                        Spacer(Modifier.width(10.dp))
-                        Text(item, modifier = Modifier.weight(1f), fontWeight = FontWeight.Medium)
-                        Text("‹", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Row(
+                            Modifier.fillMaxWidth().padding(vertical = 11.dp, horizontal = 12.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(Icons.Default.Explore, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+                            Spacer(Modifier.width(10.dp))
+                            Text(item, modifier = Modifier.weight(1f), fontWeight = FontWeight.Medium)
+                            Text("‹", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
                 }
             }
