@@ -1,0 +1,21 @@
+# Native map renderer
+
+Bushehr Navigator hosts the MapLibre Native Android MapView beneath its Jetpack Compose interface.
+
+## Current foundation
+
+- MapLibre is initialized once in MainActivity before Compose creates a MapView.
+- The Compose host forwards start, resume, pause and stop lifecycle events and destroys the view when it leaves composition.
+- The initial camera targets Bushehr city.
+- Light and dark base styles are bundled as JSON and contain no network-backed sources.
+- Compose controls and Liquid Glass surfaces render above the native map view.
+
+## Important data status
+
+The bundled styles currently contain only a background layer. They prove that the native renderer is connected; they do **not** contain roads, labels, coastlines, POIs or routing data. The screen must continue to communicate that the offline map package is not installed.
+
+The next map-data milestone is to package a legally usable, reviewed Bushehr-province vector tile set and a matching local style. Do not add a remote tile URL as a shortcut: the app's offline-first promise and current no-INTERNET manifest must remain intact.
+
+## Lifecycle
+
+MapLibreMapSurface owns its MapView for the lifetime of the Compose destination. It forwards lifecycle events and releases the native view on disposal to avoid leaking its renderer when users switch tabs.
