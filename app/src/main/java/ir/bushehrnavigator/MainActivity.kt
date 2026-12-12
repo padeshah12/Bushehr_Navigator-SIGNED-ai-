@@ -150,8 +150,10 @@ private fun BushehrNavigatorApp(darkMode: Boolean, onDarkModeChange: (Boolean) -
                 .background(Brush.verticalGradient(listOf(MaterialTheme.colorScheme.background, MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))))
                 .padding(padding)
         ) {
-            Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
-                AppHeader(selectedTab)
+            Column(Modifier.fillMaxSize()) {
+                if (selectedTab != AppTab.MAP) {
+                    Column(Modifier.padding(horizontal = 20.dp)) { AppHeader(selectedTab) }
+                }
                 when (selectedTab) {
                     AppTab.MAP -> OfflineMapScreen(onOpenSearch = { selectedTab = AppTab.SEARCH }, onOpenExplore = { selectedTab = AppTab.EXPLORE }, showGuidancePreview = showGuidancePreview, onToggleGuidancePreview = { showGuidancePreview = !showGuidancePreview })
                     AppTab.SEARCH -> SearchScreen(query, { query = it }, results, savedNames, searchError, ::toggleSaved)
