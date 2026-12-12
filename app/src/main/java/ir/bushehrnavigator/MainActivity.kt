@@ -4,6 +4,9 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
@@ -11,6 +14,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
+import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -333,7 +337,12 @@ private fun GlassPanel(
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
 ) {
     GlassMaterial(modifier, RoundedCornerShape(30.dp)) {
-        Column(Modifier.padding(16.dp), content = content)
+        Column(
+            Modifier
+                .animateContentSize(animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessLow))
+                .padding(16.dp),
+            content = content
+        )
     }
 }
 
@@ -445,7 +454,14 @@ private fun OfflineMapScreen(onOpenSearch: () -> Unit, onOpenExplore: () -> Unit
                 }
             }
         }
-        if (showGuidancePreview) GuidancePreviewOverlay(Modifier.align(Alignment.TopCenter).padding(top = 82.dp, start = 12.dp, end = 12.dp))
+        AnimatedVisibility(
+            visible = showGuidancePreview,
+            modifier = Modifier.align(Alignment.TopCenter).padding(top = 82.dp, start = 12.dp, end = 12.dp),
+            enter = fadeIn(tween(240)) + slideInVertically(initialOffsetY = { -it / 5 }, animationSpec = tween(320)) + scaleIn(initialScale = 0.96f, animationSpec = tween(280)),
+            exit = fadeOut(tween(150)) + slideOutVertically(targetOffsetY = { -it / 7 }, animationSpec = tween(180))
+        ) {
+            GuidancePreviewOverlay(Modifier.fillMaxWidth())
+        }
     }
 }
 
