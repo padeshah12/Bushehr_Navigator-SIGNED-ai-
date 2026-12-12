@@ -80,6 +80,7 @@ import ir.bushehrnavigator.ui.glass.GlassSheet
 import ir.bushehrnavigator.ui.glass.GlassStyle
 import ir.bushehrnavigator.ui.glass.GlassSurface
 import ir.bushehrnavigator.ui.glass.LocalGlassQuality
+import ir.bushehrnavigator.ui.map.MapLibreMapSurface
 import ir.bushehrnavigator.ui.theme.BushehrNavigatorTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -100,6 +101,7 @@ private val placeCategories = listOf(
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        org.maplibre.android.MapLibre.getInstance(this)
         setContent { BushehrNavigatorRoot() }
     }
 }
@@ -197,6 +199,7 @@ private fun BushehrNavigatorApp(darkMode: Boolean, onDarkModeChange: (Boolean) -
                 ) { tab ->
                     when (tab) {
                         AppTab.MAP -> OfflineMapScreen(
+                            darkTheme = darkMode,
                             onOpenSearch = { selectedTab = AppTab.SEARCH },
                             onOpenExplore = { selectedTab = AppTab.EXPLORE },
                             showGuidancePreview = showGuidancePreview,
@@ -243,6 +246,7 @@ private fun AppHeader(tab: AppTab) {
 
 @Composable
 private fun OfflineMapScreen(
+    darkTheme: Boolean,
     onOpenSearch: () -> Unit,
     onOpenExplore: () -> Unit,
     showGuidancePreview: Boolean,
@@ -251,6 +255,7 @@ private fun OfflineMapScreen(
     val quality = LocalGlassQuality.current
     var sheetExpanded by rememberSaveable { mutableStateOf(true) }
     Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        MapLibreMapSurface(darkTheme = darkTheme, modifier = Modifier.fillMaxSize())
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.SpaceBetween) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
@@ -279,8 +284,8 @@ private fun OfflineMapScreen(
                         Icon(Icons.Default.WifiOff, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
                         Spacer(Modifier.width(12.dp))
                         Column(Modifier.weight(1f)) {
-                            Text("نقشهٔ بوشهر", fontWeight = FontWeight.Bold)
-                            Text("بستهٔ نقشهٔ آفلاین نصب نشده", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text("موتور نقشه فعال است", fontWeight = FontWeight.Bold)
+                            Text("بستهٔ دادهٔ آفلاین هنوز نصب نشده", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                         TextButton(onClick = onOpenSearch) { Text("جست‌وجو") }
                     }
