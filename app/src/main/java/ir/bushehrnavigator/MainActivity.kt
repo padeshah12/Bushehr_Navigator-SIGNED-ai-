@@ -3,6 +3,14 @@ package ir.bushehrnavigator
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.togetherWith
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
@@ -13,6 +21,8 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -67,6 +77,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
@@ -162,19 +173,28 @@ private fun BushehrNavigatorApp(darkMode: Boolean, onDarkModeChange: (Boolean) -
                 if (selectedTab != AppTab.MAP) {
                     Column(Modifier.padding(horizontal = 20.dp)) { AppHeader(selectedTab) }
                 }
-                when (selectedTab) {
-                    AppTab.MAP -> OfflineMapScreen(onOpenSearch = { selectedTab = AppTab.SEARCH }, onOpenExplore = { selectedTab = AppTab.EXPLORE }, showGuidancePreview = showGuidancePreview, onToggleGuidancePreview = { showGuidancePreview = !showGuidancePreview })
-                    AppTab.SEARCH -> SearchScreen(query, { query = it }, results, savedNames, searchError, ::toggleSaved)
-                    AppTab.EXPLORE -> ExploreScreen { selected ->
-                        query = selected
-                        selectedTab = AppTab.SEARCH
+                AnimatedContent(
+                    targetState = selectedTab,
+                    transitionSpec = {
+                        (fadeIn(tween(230)) + scaleIn(initialScale = 0.985f, animationSpec = tween(230)))
+                            .togetherWith(fadeOut(tween(130)))
+                    },
+                    label = "maps-tab-transition"
+                ) { tab ->
+                    when (tab) {
+                        AppTab.MAP -> OfflineMapScreen(onOpenSearch = { selectedTab = AppTab.SEARCH }, onOpenExplore = { selectedTab = AppTab.EXPLORE }, showGuidancePreview = showGuidancePreview, onToggleGuidancePreview = { showGuidancePreview = !showGuidancePreview })
+                        AppTab.SEARCH -> SearchScreen(query, { query = it }, results, savedNames, searchError, ::toggleSaved)
+                        AppTab.EXPLORE -> ExploreScreen { selected ->
+                            query = selected
+                            selectedTab = AppTab.SEARCH
+                        }
+                        AppTab.SAVED -> SavedScreen(savedNames) { name ->
+                            val updated = savedNames - name
+                            savedNames = updated
+                            preferences.edit().putStringSet("saved_places", updated).apply()
+                        }
+                        AppTab.SETTINGS -> SettingsScreen(darkMode, onDarkModeChange)
                     }
-                    AppTab.SAVED -> SavedScreen(savedNames) { name ->
-                        val updated = savedNames - name
-                        savedNames = updated
-                        preferences.edit().putStringSet("saved_places", updated).apply()
-                    }
-                    AppTab.SETTINGS -> SettingsScreen(darkMode, onDarkModeChange)
                 }
             }
         }
@@ -206,8 +226,16 @@ private fun AppHeader(tab: AppTab) {
 private fun GlassMaterial(
     modifier: Modifier = Modifier,
     shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(28.dp),
+    onClick: (() -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit
 ) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val pressed by interactionSource.collectIsPressedAsState()
+    val pressScale by animateFloatAsState(
+        targetValue = if (pressed) 0.975f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "glass-press-scale"
+    )
     val transition = rememberInfiniteTransition(label = "glass-light")
     val phase by transition.animateFloat(
         initialValue = 0f,
@@ -239,10 +267,26 @@ private fun GlassMaterial(
     )
     Box(
         modifier = modifier
-            .shadow(18.dp, shape, ambientColor = accent.copy(alpha = 0.12f), spotColor = Color.Black.copy(alpha = 0.16f))
+            .graphicsLayer {
+                scaleX = pressScale
+                scaleY = pressScale
+            }
+            .shadow(
+                if (pressed) 10.dp else 22.dp,
+                shape,
+                ambientColor = accent.copy(alpha = if (pressed) 0.20f else 0.15f),
+                spotColor = Color.Black.copy(alpha = if (pressed) 0.10f else 0.20f)
+            )
             .clip(shape)
             .background(glassFill)
             .border(1.dp, glassEdge, shape)
+            .then(
+                if (onClick != null) Modifier.clickable(
+                    interactionSource = interactionSource,
+                    indication = null,
+                    onClick = onClick
+                ) else Modifier
+            )
     ) {
         Box(
             Modifier
@@ -270,6 +314,14 @@ private fun GlassMaterial(
                 .fillMaxWidth(0.72f)
                 .height(1.dp)
                 .background(Brush.horizontalGradient(listOf(Color.Transparent, Color.White.copy(alpha = 0.62f), Color.Transparent)))
+        )
+        Box(
+            Modifier
+                .align(Alignment.CenterStart)
+                .width(54.dp)
+                .fillMaxSize()
+                .graphicsLayer { translationX = (phase * 520f) - 260f }
+                .background(Brush.horizontalGradient(listOf(Color.Transparent, Color.White.copy(alpha = 0.10f), Color.Transparent)))
         )
         content()
     }
@@ -302,18 +354,29 @@ private fun GlassBottomNavigation(selectedTab: AppTab, onSelect: (AppTab) -> Uni
                         AppTab.SETTINGS -> Icons.Default.Settings
                     }
                     val selected = selectedTab == tab
-                    Surface(
-                        onClick = { onSelect(tab) },
-                        shape = RoundedCornerShape(23.dp),
-                        color = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.17f) else Color.Transparent,
-                        modifier = Modifier.weight(1f)
+                    val iconScale by animateFloatAsState(
+                        targetValue = if (selected) 1.12f else 1f,
+                        animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMedium),
+                        label = "tab-icon-scale"
+                    )
+                    GlassMaterial(
+                        Modifier.weight(1f),
+                        RoundedCornerShape(23.dp),
+                        onClick = { onSelect(tab) }
                     ) {
                         Column(Modifier.padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                            Icon(icon, tab.label, modifier = Modifier.size(21.dp),
-                                tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
-                            Text(tab.label, style = MaterialTheme.typography.labelSmall,
+                            Icon(
+                                icon,
+                                tab.label,
+                                modifier = Modifier.graphicsLayer { scaleX = iconScale; scaleY = iconScale }.size(21.dp),
+                                tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                            Text(
+                                tab.label,
+                                style = MaterialTheme.typography.labelSmall,
                                 color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 1)
+                                maxLines = 1
+                            )
                         }
                     }
                 }
@@ -329,8 +392,9 @@ private fun OfflineMapScreen(onOpenSearch: () -> Unit, onOpenExplore: () -> Unit
             Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                     GlassMaterial(
-                        Modifier.weight(1f).clickable { onOpenSearch() },
-                        RoundedCornerShape(25.dp)
+                        Modifier.weight(1f),
+                        RoundedCornerShape(25.dp),
+                        onClick = onOpenSearch
                     ) {
                         Row(Modifier.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Default.Search, null, modifier = Modifier.size(21.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -344,7 +408,7 @@ private fun OfflineMapScreen(onOpenSearch: () -> Unit, onOpenExplore: () -> Unit
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("غذا و نوشیدنی", "پمپ بنزین", "پارکینگ").forEach { label ->
-                        GlassMaterial(Modifier.clickable(onClick = onOpenExplore), CircleShape) {
+                        GlassMaterial(shape = CircleShape, onClick = onOpenExplore) {
                         Text(label, Modifier.padding(horizontal = 15.dp, vertical = 9.dp), style = MaterialTheme.typography.labelMedium)
                     }
                     }
@@ -387,7 +451,7 @@ private fun OfflineMapScreen(onOpenSearch: () -> Unit, onOpenExplore: () -> Unit
 
 @Composable
 private fun GlassIconButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
-    GlassMaterial(Modifier.size(48.dp).clickable(onClick = onClick), CircleShape) {
+    GlassMaterial(Modifier.size(48.dp), CircleShape, onClick = onClick) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Icon(icon, contentDescription = label, modifier = Modifier.size(21.dp))
         }
@@ -502,8 +566,9 @@ private fun ExploreScreen(onCategorySelected: (String) -> Unit) {
                 Spacer(Modifier.height(10.dp))
                 category.items.forEach { item ->
                     GlassMaterial(
-                        Modifier.fillMaxWidth().clickable { onCategorySelected(item) },
-                        RoundedCornerShape(17.dp)
+                        Modifier.fillMaxWidth(),
+                        RoundedCornerShape(17.dp),
+                        onClick = { onCategorySelected(item) }
                     ) {
                         Row(
                             Modifier.fillMaxWidth().padding(vertical = 11.dp, horizontal = 12.dp),
