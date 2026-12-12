@@ -5,6 +5,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
@@ -29,9 +32,8 @@ fun MapLibreMapSurface(
 ) {
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
-    val mapView = remember(context.applicationContext) {
-        createMapView(context)
-    }
+    val mapView = remember(context) { createMapView(context) }
+    var cameraInitialized by remember(mapView) { mutableStateOf(false) }
 
     DisposableEffect(mapView, lifecycleOwner) {
         val observer = LifecycleEventObserver { _, event ->
@@ -53,10 +55,13 @@ fun MapLibreMapSurface(
     LaunchedEffect(mapView, darkTheme) {
         mapView.getMapAsync { map ->
             map.uiSettings.isCompassEnabled = false
-            map.cameraPosition = CameraPosition.Builder()
-                .target(LatLng(28.9234, 50.8203))
-                .zoom(9.5)
-                .build()
+            if (!cameraInitialized) {
+                map.cameraPosition = CameraPosition.Builder()
+                    .target(LatLng(28.9234, 50.8203))
+                    .zoom(9.5)
+                    .build()
+                cameraInitialized = true
+            }
             map.setStyle(
                 Style.Builder().fromJson(
                     if (darkTheme) DARK_EMPTY_STYLE else LIGHT_EMPTY_STYLE
@@ -72,7 +77,7 @@ fun MapLibreMapSurface(
 }
 
 private fun createMapView(context: Context): MapView =
-    MapView(context.applicationContext).apply {
+    MapView(context).apply {
         onCreate(null)
     }
 
