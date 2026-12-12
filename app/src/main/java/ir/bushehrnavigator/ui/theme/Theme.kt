@@ -7,7 +7,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.Color
 
-private val GlassLightColors = lightColorScheme(
+internal val GlassLightColors = lightColorScheme(
     primary = Color(0xFF087E78),
     onPrimary = Color.White,
     primaryContainer = Color(0xFFD4F2ED),
@@ -23,7 +23,7 @@ private val GlassLightColors = lightColorScheme(
     outline = Color(0xFF9AAEAA)
 )
 
-private val GlassDarkColors = darkColorScheme(
+internal val GlassDarkColors = darkColorScheme(
     primary = Color(0xFF75DCCF),
     onPrimary = Color(0xFF003731),
     primaryContainer = Color(0xFF15564F),
