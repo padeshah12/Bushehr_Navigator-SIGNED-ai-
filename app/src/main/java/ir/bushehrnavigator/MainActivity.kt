@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.matchParentSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -90,6 +91,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import ir.bushehrnavigator.ui.glass.LiquidGlassMotion
+import ir.bushehrnavigator.ui.glass.LiquidGlassRefraction
 import ir.bushehrnavigator.data.OfflinePlace
 import ir.bushehrnavigator.data.OfflinePlaceIndex
 import ir.bushehrnavigator.ui.theme.BushehrNavigatorTheme
@@ -237,7 +240,7 @@ private fun GlassMaterial(
     val pressed by interactionSource.collectIsPressedAsState()
     val pressScale by animateFloatAsState(
         targetValue = if (pressed) 0.975f else 1f,
-        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        animationSpec = LiquidGlassMotion.press,
         label = "glass-press-scale"
     )
     val transition = rememberInfiniteTransition(label = "glass-light")
@@ -319,13 +322,10 @@ private fun GlassMaterial(
                 .height(1.dp)
                 .background(Brush.horizontalGradient(listOf(Color.Transparent, Color.White.copy(alpha = 0.62f), Color.Transparent)))
         )
-        Box(
-            Modifier
-                .align(Alignment.CenterStart)
-                .width(54.dp)
-                .fillMaxSize()
-                .graphicsLayer { translationX = (phase * 520f) - 260f }
-                .background(Brush.horizontalGradient(listOf(Color.Transparent, Color.White.copy(alpha = 0.10f), Color.Transparent)))
+        LiquidGlassRefraction(
+            phase = phase,
+            modifier = Modifier.matchParentSize(),
+            shape = shape
         )
         content()
     }
@@ -339,7 +339,7 @@ private fun GlassPanel(
     GlassMaterial(modifier, RoundedCornerShape(30.dp)) {
         Column(
             Modifier
-                .animateContentSize(animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessLow))
+                .animateContentSize(animationSpec = LiquidGlassMotion.panelResize)
                 .padding(16.dp),
             content = content
         )
@@ -365,7 +365,7 @@ private fun GlassBottomNavigation(selectedTab: AppTab, onSelect: (AppTab) -> Uni
                     val selected = selectedTab == tab
                     val iconScale by animateFloatAsState(
                         targetValue = if (selected) 1.12f else 1f,
-                        animationSpec = spring(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessMedium),
+                        animationSpec = LiquidGlassMotion.selection,
                         label = "tab-icon-scale"
                     )
                     GlassMaterial(
