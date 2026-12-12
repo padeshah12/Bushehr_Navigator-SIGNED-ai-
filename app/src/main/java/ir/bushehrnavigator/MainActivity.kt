@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -15,21 +16,27 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Bookmark
 import androidx.compose.material.icons.filled.BookmarkBorder
+import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Map
+import androidx.compose.material.icons.filled.MyLocation
+import androidx.compose.material.icons.filled.Navigation
 import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material.icons.filled.WifiOff
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -37,10 +44,10 @@ import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Switch
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
@@ -51,9 +58,13 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import ir.bushehrnavigator.data.OfflinePlace
@@ -66,12 +77,19 @@ private enum class AppTab(val label: String) {
     MAP("نقشه"), SEARCH("جست‌وجو"), EXPLORE("اکتشاف"), SAVED("ذخیره‌ها"), SETTINGS("تنظیمات")
 }
 
+private data class PlaceCategory(val title: String, val items: List<String>)
+
+private val placeCategories = listOf(
+    PlaceCategory("Shopping", listOf("Groceries", "Shopping Centers", "Electronics", "Beauty Supplies", "Sporting Goods", "Convenience Stores", "Home & Garden", "Apparel")),
+    PlaceCategory("Things to do", listOf("Parks", "Gyms", "Arts & Attractions", "Nightlife", "Libraries", "Museums", "Movies", "Live Music")),
+    PlaceCategory("Food & Drink", listOf("Restaurants", "Cafés", "Takeout", "Delivery")),
+    PlaceCategory("Services", listOf("Hotels", "Gas Stations", "Beauty Salons", "Hospitals & Clinics", "Car Rental", "Car Wash", "Dry Cleaning", "EV Charging Stations", "Pharmacies", "Parking", "Mail & Shipping"))
+)
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContent {
-            BushehrNavigatorRoot()
-        }
+        setContent { BushehrNavigatorRoot() }
     }
 }
 
@@ -79,23 +97,14 @@ class MainActivity : ComponentActivity() {
 private fun BushehrNavigatorRoot() {
     var darkMode by rememberSaveable { mutableStateOf(false) }
     BushehrNavigatorTheme(darkTheme = darkMode) {
-        androidx.compose.runtime.CompositionLocalProvider(
-            LocalLayoutDirection provides LayoutDirection.Rtl
-        ) {
-            BushehrNavigatorApp(
-                darkMode = darkMode,
-                onDarkModeChange = { darkMode = it }
-            )
+        androidx.compose.runtime.CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
+            BushehrNavigatorApp(darkMode = darkMode, onDarkModeChange = { darkMode = it })
         }
     }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
-private fun BushehrNavigatorApp(
-    darkMode: Boolean,
-    onDarkModeChange: (Boolean) -> Unit
-) {
+private fun BushehrNavigatorApp(darkMode: Boolean, onDarkModeChange: (Boolean) -> Unit) {
     var selectedTab by rememberSaveable { mutableStateOf(AppTab.MAP) }
     val context = LocalContext.current
     val index = remember { OfflinePlaceIndex(context) }
@@ -103,19 +112,14 @@ private fun BushehrNavigatorApp(
     var query by rememberSaveable { mutableStateOf("") }
     var results by remember { mutableStateOf<List<OfflinePlace>>(emptyList()) }
     var searchError by remember { mutableStateOf<String?>(null) }
-    var savedNames by remember {
-        mutableStateOf(preferences.getStringSet("saved_places", emptySet()).orEmpty().toSet())
-    }
+    var savedNames by remember { mutableStateOf(preferences.getStringSet("saved_places", emptySet()).orEmpty().toSet()) }
 
-    DisposableEffect(index) {
-        onDispose { index.close() }
-    }
+    DisposableEffect(index) { onDispose { index.close() } }
 
     LaunchedEffect(query, selectedTab) {
         if (selectedTab == AppTab.SEARCH && query.isNotBlank()) {
             try {
-                val found = withContext(Dispatchers.IO) { index.search(query) }
-                results = found
+                results = withContext(Dispatchers.IO) { index.search(query) }
                 searchError = null
             } catch (error: Exception) {
                 results = emptyList()
@@ -127,7 +131,7 @@ private fun BushehrNavigatorApp(
         }
     }
 
-    fun savePlace(place: OfflinePlace) {
+    fun toggleSaved(place: OfflinePlace) {
         val updated = savedNames.toMutableSet()
         if (place.name in updated) updated.remove(place.name) else updated.add(place.name)
         savedNames = updated
@@ -135,116 +139,168 @@ private fun BushehrNavigatorApp(
     }
 
     Scaffold(
-        topBar = {
-            TopAppBar(
-                title = {
-                    Column {
-                        Text("بوشهر ناویگیتور", fontWeight = FontWeight.Bold)
-                        Text(
-                            "راهنمای سفر در استان بوشهر",
-                            style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    }
-                }
-            )
-        },
+        containerColor = MaterialTheme.colorScheme.background,
         bottomBar = {
-            NavigationBar {
-                AppTab.values().forEach { tab ->
-                    val icon = when (tab) {
-                        AppTab.MAP -> Icons.Default.Map
-                        AppTab.SEARCH -> Icons.Default.Search
-                        AppTab.EXPLORE -> Icons.Default.Explore
-                        AppTab.SAVED -> Icons.Default.Bookmark
-                        AppTab.SETTINGS -> Icons.Default.Settings
-                    }
-                    NavigationBarItem(
-                        selected = selectedTab == tab,
-                        onClick = { selectedTab = tab },
-                        icon = { Icon(icon, contentDescription = tab.label) },
-                        label = { Text(tab.label) }
-                    )
-                }
-            }
+            GlassBottomNavigation(selectedTab = selectedTab, onSelect = { selectedTab = it })
         }
     ) { padding ->
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(MaterialTheme.colorScheme.background)
+        Box(
+            modifier = Modifier.fillMaxSize()
+                .background(Brush.verticalGradient(listOf(MaterialTheme.colorScheme.background, MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.35f))))
                 .padding(padding)
-                .padding(horizontal = 16.dp)
         ) {
-            when (selectedTab) {
-                AppTab.MAP -> OfflineMapScreen(
-                    onOpenSearch = { selectedTab = AppTab.SEARCH }
-                )
-                AppTab.SEARCH -> SearchScreen(
-                    query = query,
-                    onQueryChange = { query = it },
-                    results = results,
-                    savedNames = savedNames,
-                    error = searchError,
-                    onToggleSaved = ::savePlace
-                )
-                AppTab.EXPLORE -> ExploreScreen(
-                    onCategorySelected = {
-                        query = it
+            Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+                AppHeader(selectedTab)
+                when (selectedTab) {
+                    AppTab.MAP -> OfflineMapScreen(onOpenSearch = { selectedTab = AppTab.SEARCH }, onOpenExplore = { selectedTab = AppTab.EXPLORE })
+                    AppTab.SEARCH -> SearchScreen(query, { query = it }, results, savedNames, searchError, ::toggleSaved)
+                    AppTab.EXPLORE -> ExploreScreen { selected ->
+                        query = selected
                         selectedTab = AppTab.SEARCH
                     }
-                )
-                AppTab.SAVED -> SavedScreen(
-                    names = savedNames,
-                    onRemove = { name ->
+                    AppTab.SAVED -> SavedScreen(savedNames) { name ->
                         val updated = savedNames - name
                         savedNames = updated
                         preferences.edit().putStringSet("saved_places", updated).apply()
                     }
-                )
-                AppTab.SETTINGS -> SettingsScreen(
-                    darkMode = darkMode,
-                    onDarkModeChange = onDarkModeChange
-                )
+                    AppTab.SETTINGS -> SettingsScreen(darkMode, onDarkModeChange)
+                }
             }
         }
     }
 }
 
 @Composable
-private fun OfflineMapScreen(onOpenSearch: () -> Unit) {
-    Spacer(Modifier.height(12.dp))
-    Text("نقشه استان بوشهر", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-    Spacer(Modifier.height(12.dp))
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface)
+private fun AppHeader(tab: AppTab) {
+    Row(
+        modifier = Modifier.fillMaxWidth().padding(top = 12.dp, bottom = 12.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
     ) {
-        Column(
-            modifier = Modifier.fillMaxWidth().padding(22.dp),
-            horizontalAlignment = Alignment.CenterHorizontally
-        ) {
-            Icon(Icons.Default.WifiOff, contentDescription = null, modifier = Modifier.size(42.dp), tint = MaterialTheme.colorScheme.primary)
-            Spacer(Modifier.height(12.dp))
-            Text("بسته نقشه آفلاین نصب نشده", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
-            Spacer(Modifier.height(8.dp))
-            Text(
-                "در این نسخه نقشه آنلاین آزمایشی حذف شده تا برنامه نقشه‌ای را به‌عنوان نقشه آفلاین جا نزند. برای نمایش نقشه باید بسته برداری استان تولید، بررسی و به برنامه متصل شود.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-            Spacer(Modifier.height(16.dp))
-            Button(onClick = onOpenSearch, modifier = Modifier.fillMaxWidth()) {
-                Icon(Icons.Default.Search, contentDescription = null)
-                Text("رفتن به جست‌وجوی آفلاین")
+        Column {
+            Text("BUSHEHR NAVIGATOR", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+            Text(tab.label, style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
+        }
+        Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primary.copy(alpha = 0.10f)) {
+            Row(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(7.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primary))
+                Spacer(Modifier.width(6.dp))
+                Text("OFFLINE FIRST", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
             }
         }
     }
-    Spacer(Modifier.height(16.dp))
-    StatusRow("محدوده هدف", "تمام استان بوشهر")
-    StatusRow("وضعیت نقشه", "بسته آفلاین هنوز آماده نیست")
-    StatusRow("مسیریابی خودرو", "هنوز پیاده‌سازی نشده")
+}
+
+@Composable
+private fun GlassPanel(
+    modifier: Modifier = Modifier,
+    content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
+) {
+    val shape = RoundedCornerShape(26.dp)
+    Column(
+        modifier = modifier
+            .clip(shape)
+            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.82f))
+            .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.22f), shape)
+            .padding(16.dp),
+        content = content
+    )
+}
+
+@Composable
+private fun GlassBottomNavigation(selectedTab: AppTab, onSelect: (AppTab) -> Unit) {
+    NavigationBar(
+        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
+        tonalElevation = 0.dp
+    ) {
+        AppTab.values().forEach { tab ->
+            val icon = when (tab) {
+                AppTab.MAP -> Icons.Default.Map
+                AppTab.SEARCH -> Icons.Default.Search
+                AppTab.EXPLORE -> Icons.Default.Explore
+                AppTab.SAVED -> Icons.Default.BookmarkBorder
+                AppTab.SETTINGS -> Icons.Default.Settings
+            }
+            NavigationBarItem(
+                selected = selectedTab == tab,
+                onClick = { onSelect(tab) },
+                icon = { Icon(icon, contentDescription = tab.label) },
+                label = { Text(tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
+            )
+        }
+    }
+}
+
+@Composable
+private fun OfflineMapScreen(onOpenSearch: () -> Unit, onOpenExplore: () -> Unit) {
+    Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        OutlinedTextField(
+            value = "",
+            onValueChange = {},
+            readOnly = true,
+            modifier = Modifier.fillMaxWidth().clickable { onOpenSearch() },
+            singleLine = true,
+            shape = RoundedCornerShape(24.dp),
+            placeholder = { Text("جست‌وجوی مکان، نشانی یا دسته…") },
+            leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
+            trailingIcon = { Icon(Icons.Default.Tune, contentDescription = "فیلترها") }
+        )
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            Box(
+                Modifier.fillMaxSize().clip(RoundedCornerShape(30.dp))
+                    .background(Brush.linearGradient(listOf(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.85f), MaterialTheme.colorScheme.surface.copy(alpha = 0.96f))))
+                    .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f), RoundedCornerShape(30.dp))
+            )
+            Column(
+                Modifier.align(Alignment.Center).padding(24.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)) {
+                    Icon(Icons.Default.WifiOff, contentDescription = null, modifier = Modifier.padding(18.dp).size(34.dp), tint = MaterialTheme.colorScheme.primary)
+                }
+                Spacer(Modifier.height(14.dp))
+                Text("نقشه آفلاین هنوز نصب نشده", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(8.dp))
+                Text(
+                    "به‌محض آماده‌شدن بسته نقشه استان، این بخش به نقشه واقعی متصل می‌شود. در حال حاضر نقشه نمایشی یا آنلاین را به‌جای نقشه آفلاین نشان نمی‌دهیم.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(16.dp))
+                Button(onClick = onOpenSearch) { Icon(Icons.Default.Search, null); Spacer(Modifier.width(8.dp)); Text("جست‌وجوی آفلاین") }
+            }
+            Surface(
+                modifier = Modifier.align(Alignment.TopEnd).padding(12.dp),
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
+                shadowElevation = 5.dp
+            ) {
+                IconButton(onClick = onOpenExplore) { Icon(Icons.Default.Category, contentDescription = "دسته‌بندی مکان‌ها") }
+            }
+            Surface(
+                modifier = Modifier.align(Alignment.BottomEnd).padding(12.dp),
+                shape = CircleShape,
+                color = MaterialTheme.colorScheme.surface.copy(alpha = 0.9f),
+                shadowElevation = 5.dp
+            ) {
+                IconButton(onClick = {}) { Icon(Icons.Default.MyLocation, contentDescription = "موقعیت من") }
+            }
+        }
+        GlassPanel(Modifier.fillMaxWidth()) {
+            Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                Column(Modifier.weight(1f)) {
+                    Text("کجا می‌خوای بری؟", fontWeight = FontWeight.Bold)
+                    Text("دسته‌های محبوب استان بوشهر", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                TextButton(onClick = onOpenExplore) { Text("همه دسته‌ها") }
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                listOf("غذا و کافه", "سوخت", "درمان").forEach {
+                    FilterChip(selected = false, onClick = onOpenExplore, label = { Text(it) })
+                }
+            }
+        }
+    }
 }
 
 @Composable
@@ -256,29 +312,32 @@ private fun SearchScreen(
     error: String?,
     onToggleSaved: (OfflinePlace) -> Unit
 ) {
-    Spacer(Modifier.height(12.dp))
-    Text("جست‌وجوی مکان", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-    Spacer(Modifier.height(10.dp))
-    OutlinedTextField(
-        value = query,
-        onValueChange = onQueryChange,
-        modifier = Modifier.fillMaxWidth(),
-        singleLine = true,
-        shape = RoundedCornerShape(16.dp),
-        placeholder = { Text("نام شهر، روستا، خیابان یا مکان را بنویس…") },
-        leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) }
-    )
-    Spacer(Modifier.height(12.dp))
-    when {
-        error != null -> Text(error, color = MaterialTheme.colorScheme.error)
-        query.isBlank() -> Text("جست‌وجو روی داده‌های ذخیره‌شده در گوشی انجام می‌شود.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-        results.isEmpty() -> Text(
-            "نتیجه‌ای پیدا نشد. پایگاه داده مکان‌های استان هنوز در این نسخه بارگذاری نشده است.",
-            color = MaterialTheme.colorScheme.onSurfaceVariant
+    Column(Modifier.fillMaxSize()) {
+        OutlinedTextField(
+            value = query,
+            onValueChange = onQueryChange,
+            modifier = Modifier.fillMaxWidth(),
+            singleLine = true,
+            shape = RoundedCornerShape(24.dp),
+            placeholder = { Text("نام شهر، روستا، خیابان یا مکان…") },
+            leadingIcon = { Icon(Icons.Default.Search, null) },
+            trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { onQueryChange("") }) { Text("×") } }
         )
-        else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            items(results, key = { "${it.name}|${it.category}|${it.latitude}" }) { place ->
-                PlaceResultCard(place, place.name in savedNames) { onToggleSaved(place) }
+        Spacer(Modifier.height(14.dp))
+        when {
+            error != null -> GlassPanel(Modifier.fillMaxWidth()) { Text(error, color = MaterialTheme.colorScheme.error) }
+            query.isBlank() -> GlassPanel(Modifier.fillMaxWidth()) {
+                Text("جست‌وجوی آفلاین", fontWeight = FontWeight.Bold)
+                Text("جست‌وجو روی داده‌های ذخیره‌شده در گوشی انجام می‌شود.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            results.isEmpty() -> GlassPanel(Modifier.fillMaxWidth()) {
+                Text("نتیجه‌ای پیدا نشد", fontWeight = FontWeight.Bold)
+                Text("داده‌های واقعی مکان‌های استان هنوز به این نسخه وارد نشده‌اند.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                items(results, key = { "${it.name}|${it.category}|${it.latitude}" }) { place ->
+                    PlaceResultCard(place, place.name in savedNames) { onToggleSaved(place) }
+                }
             }
         }
     }
@@ -286,24 +345,18 @@ private fun SearchScreen(
 
 @Composable
 private fun PlaceResultCard(place: OfflinePlace, isSaved: Boolean, onToggleSaved: () -> Unit) {
-    Card(shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(14.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
+    GlassPanel(Modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primary.copy(alpha = 0.10f)) {
+                Icon(Icons.Default.Navigation, null, modifier = Modifier.padding(12.dp), tint = MaterialTheme.colorScheme.primary)
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
                 Text(place.name, fontWeight = FontWeight.SemiBold)
-                Text(
-                    listOf(place.category, place.city).filter { it.isNotBlank() }.joinToString(" · "),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
-                )
+                Text(listOf(place.category, place.city).filter { it.isNotBlank() }.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             IconButton(onClick = onToggleSaved) {
-                Icon(
-                    if (isSaved) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
-                    contentDescription = if (isSaved) "حذف از ذخیره‌ها" else "ذخیره مکان"
-                )
+                Icon(if (isSaved) Icons.Default.Bookmark else Icons.Default.BookmarkBorder, contentDescription = if (isSaved) "حذف از ذخیره‌ها" else "ذخیره مکان")
             }
         }
     }
@@ -311,34 +364,31 @@ private fun PlaceResultCard(place: OfflinePlace, isSaved: Boolean, onToggleSaved
 
 @Composable
 private fun ExploreScreen(onCategorySelected: (String) -> Unit) {
-    Spacer(Modifier.height(12.dp))
-    Text("اکتشاف استان", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-    Spacer(Modifier.height(8.dp))
-    Text(
-        "یک دسته را انتخاب کن تا در داده‌های آفلاین جست‌وجو شود. نمایش نتایج به نصب داده‌های مکان وابسته است.",
-        color = MaterialTheme.colorScheme.onSurfaceVariant
-    )
-    Spacer(Modifier.height(14.dp))
-    val categories = listOf(
-        "سوخت و شارژ" to "fuel",
-        "درمان و داروخانه" to "hospital",
-        "غذا و کافه" to "restaurant",
-        "اقامت" to "hotel",
-        "جاذبه‌های گردشگری" to "tourism",
-        "پارکینگ" to "parking"
-    )
-    categories.forEach { (label, query) ->
-        Card(
-            modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp).clickable { onCategorySelected(query) },
-            shape = RoundedCornerShape(16.dp)
-        ) {
-            Row(
-                modifier = Modifier.fillMaxWidth().padding(16.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.SpaceBetween
-            ) {
-                Text(label, fontWeight = FontWeight.Medium)
-                Text("جست‌وجو ←", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
+    LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item {
+            Text("مکان‌ها را کشف کن", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        items(placeCategories) { category ->
+            GlassPanel(Modifier.fillMaxWidth()) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)) {
+                        Icon(Icons.Default.Category, null, modifier = Modifier.padding(10.dp), tint = MaterialTheme.colorScheme.primary)
+                    }
+                    Spacer(Modifier.width(10.dp))
+                    Text(category.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                }
+                Spacer(Modifier.height(10.dp))
+                category.items.forEach { item ->
+                    Row(
+                        Modifier.fillMaxWidth().clip(RoundedCornerShape(14.dp)).clickable { onCategorySelected(item) }.padding(vertical = 11.dp, horizontal = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(Icons.Default.Explore, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
+                        Spacer(Modifier.width(10.dp))
+                        Text(item, modifier = Modifier.weight(1f), fontWeight = FontWeight.Medium)
+                        Text("‹", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
             }
         }
     }
@@ -346,23 +396,24 @@ private fun ExploreScreen(onCategorySelected: (String) -> Unit) {
 
 @Composable
 private fun SavedScreen(names: Set<String>, onRemove: (String) -> Unit) {
-    Spacer(Modifier.height(12.dp))
-    Text("مکان‌های ذخیره‌شده", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-    Spacer(Modifier.height(10.dp))
     if (names.isEmpty()) {
-        Text("هنوز مکانی ذخیره نکرده‌ای. از نتایج جست‌وجو می‌توانی مکان‌ها را نشان‌دار کنی.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+            GlassPanel(Modifier.fillMaxWidth()) {
+                Icon(Icons.Default.BookmarkBorder, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(34.dp))
+                Spacer(Modifier.height(10.dp))
+                Text("هنوز مکانی ذخیره نکرده‌ای", fontWeight = FontWeight.Bold)
+                Text("مکان‌های موردعلاقه‌ات بعد از ذخیره در اینجا نمایش داده می‌شوند.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
     } else {
-        LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
             items(names.toList(), key = { it }) { name ->
-                Card(shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
-                    Row(
-                        modifier = Modifier.fillMaxWidth().padding(14.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Text(name, modifier = Modifier.weight(1f), fontWeight = FontWeight.Medium)
-                        IconButton(onClick = { onRemove(name) }) {
-                            Icon(Icons.Default.Bookmark, contentDescription = "حذف از ذخیره‌ها")
-                        }
+                GlassPanel(Modifier.fillMaxWidth()) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(Icons.Default.Bookmark, null, tint = MaterialTheme.colorScheme.primary)
+                        Spacer(Modifier.width(12.dp))
+                        Text(name, Modifier.weight(1f), fontWeight = FontWeight.Medium)
+                        TextButton(onClick = { onRemove(name) }) { Text("حذف") }
                     }
                 }
             }
@@ -372,37 +423,43 @@ private fun SavedScreen(names: Set<String>, onRemove: (String) -> Unit) {
 
 @Composable
 private fun SettingsScreen(darkMode: Boolean, onDarkModeChange: (Boolean) -> Unit) {
-    Spacer(Modifier.height(12.dp))
-    Text("تنظیمات", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-    Spacer(Modifier.height(12.dp))
-    Card(shape = RoundedCornerShape(16.dp), modifier = Modifier.fillMaxWidth()) {
-        Row(
-            modifier = Modifier.fillMaxWidth().padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text("حالت تاریک", fontWeight = FontWeight.SemiBold)
-                Text("تغییر ظاهر برنامه", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        item {
+            GlassPanel(Modifier.fillMaxWidth()) {
+                Text("ظاهر برنامه", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Spacer(Modifier.height(10.dp))
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("حالت تاریک", fontWeight = FontWeight.SemiBold)
+                        Text("تغییر ظاهر برنامه", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    Switch(checked = darkMode, onCheckedChange = onDarkModeChange)
+                }
             }
-            Switch(checked = darkMode, onCheckedChange = onDarkModeChange)
+        }
+        item {
+            GlassPanel(Modifier.fillMaxWidth()) {
+                Text("نقشه و مسیریابی", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                SettingLine("نقشه آفلاین", "بسته استان هنوز آماده نیست")
+                SettingLine("مسیریابی خودرو", "در دست توسعه")
+                SettingLine("راهنمای صوتی", "زبان هدف: انگلیسی")
+            }
+        }
+        item {
+            GlassPanel(Modifier.fillMaxWidth()) {
+                Text("درباره برنامه", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                SettingLine("نسخه", "0.1.1 آزمایشی")
+                SettingLine("جست‌وجو", "زیرساخت آماده؛ داده استان در انتظار ورود")
+            }
         }
     }
-    Spacer(Modifier.height(16.dp))
-    StatusRow("نسخه", "0.1.1 آزمایشی")
-    StatusRow("جست‌وجو", "زیرساخت آماده؛ داده استان هنوز وارد نشده")
-    StatusRow("نقشه آفلاین", "در دست توسعه")
-    StatusRow("مسیریابی", "در دست توسعه")
 }
 
 @Composable
-private fun StatusRow(label: String, value: String) {
-    Row(
-        modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        Text(label, style = MaterialTheme.typography.bodyMedium, fontWeight = FontWeight.Medium)
+private fun SettingLine(label: String, value: String) {
+    Row(Modifier.fillMaxWidth().padding(top = 12.dp), horizontalArrangement = Arrangement.SpaceBetween, verticalAlignment = Alignment.CenterVertically) {
+        Text(label, fontWeight = FontWeight.Medium)
+        Spacer(Modifier.width(12.dp))
         Text(value, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     }
 }
