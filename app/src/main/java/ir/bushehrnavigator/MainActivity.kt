@@ -3,6 +3,14 @@ package ir.bushehrnavigator
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.foundation.layout.BoxScope
+import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -195,26 +203,81 @@ private fun AppHeader(tab: AppTab) {
 }
 
 @Composable
+private fun GlassMaterial(
+    modifier: Modifier = Modifier,
+    shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(28.dp),
+    content: @Composable BoxScope.() -> Unit
+) {
+    val transition = rememberInfiniteTransition(label = "glass-light")
+    val phase by transition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(animation = tween(5200), repeatMode = RepeatMode.Reverse),
+        label = "glass-light-phase"
+    )
+    val surface = MaterialTheme.colorScheme.surface
+    val accent = MaterialTheme.colorScheme.primary
+    val glassFill = Brush.linearGradient(
+        colors = listOf(
+            surface.copy(alpha = 0.88f),
+            accent.copy(alpha = 0.105f),
+            surface.copy(alpha = 0.76f),
+            Color.White.copy(alpha = 0.18f)
+        ),
+        start = Offset(0f, 0f),
+        end = Offset(760f, 980f)
+    )
+    val glassEdge = Brush.linearGradient(
+        colors = listOf(
+            Color.White.copy(alpha = 0.88f),
+            accent.copy(alpha = 0.38f),
+            MaterialTheme.colorScheme.outline.copy(alpha = 0.16f),
+            Color.White.copy(alpha = 0.56f)
+        ),
+        start = Offset(phase * 620f, 0f),
+        end = Offset(phase * 620f + 520f, 900f)
+    )
+    Box(
+        modifier = modifier
+            .shadow(18.dp, shape, ambientColor = accent.copy(alpha = 0.12f), spotColor = Color.Black.copy(alpha = 0.16f))
+            .clip(shape)
+            .background(glassFill)
+            .border(1.dp, glassEdge, shape)
+    ) {
+        Box(
+            Modifier
+                .align(Alignment.TopStart)
+                .fillMaxWidth()
+                .height(1.dp)
+                .background(Brush.horizontalGradient(listOf(Color.White.copy(alpha = 0.92f), accent.copy(alpha = 0.20f), Color.Transparent)))
+        )
+        Box(
+            Modifier
+                .align(Alignment.TopEnd)
+                .size(132.dp)
+                .background(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.19f), Color.Transparent)))
+        )
+        content()
+    }
+}
+
+@Composable
 private fun GlassPanel(
     modifier: Modifier = Modifier,
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
 ) {
-    val shape = RoundedCornerShape(26.dp)
-    Column(
-        modifier = modifier
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.82f))
-            .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.22f), shape)
-            .padding(16.dp),
-        content = content
-    )
+    GlassMaterial(modifier, RoundedCornerShape(30.dp)) {
+        Column(Modifier.padding(16.dp), content = content)
+    }
 }
 
 @Composable
 private fun GlassBottomNavigation(selectedTab: AppTab, onSelect: (AppTab) -> Unit) {
-    Box(Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 9.dp), contentAlignment = Alignment.Center) {
-        Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surface.copy(alpha = 0.91f),
-            shadowElevation = 12.dp, modifier = Modifier.border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.22f), RoundedCornerShape(28.dp))) {
+    Box(Modifier.fillMaxWidth().padding(horizontal = 18.dp, vertical = 8.dp), contentAlignment = Alignment.Center) {
+        GlassMaterial(
+            Modifier.fillMaxWidth(),
+            RoundedCornerShape(30.dp)
+        ) {
             Row(Modifier.padding(horizontal = 5.dp, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
                 AppTab.values().forEach { tab ->
                     val icon = when (tab) {
@@ -225,10 +288,14 @@ private fun GlassBottomNavigation(selectedTab: AppTab, onSelect: (AppTab) -> Uni
                         AppTab.SETTINGS -> Icons.Default.Settings
                     }
                     val selected = selectedTab == tab
-                    Surface(onClick = { onSelect(tab) }, shape = RoundedCornerShape(22.dp),
-                        color = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.13f) else Color.Transparent) {
-                        Column(Modifier.width(58.dp).padding(vertical = 7.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                            Icon(icon, tab.label, modifier = Modifier.size(20.dp),
+                    Surface(
+                        onClick = { onSelect(tab) },
+                        shape = RoundedCornerShape(23.dp),
+                        color = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.17f) else Color.Transparent,
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Column(Modifier.padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(icon, tab.label, modifier = Modifier.size(21.dp),
                                 tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
                             Text(tab.label, style = MaterialTheme.typography.labelSmall,
                                 color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -247,11 +314,9 @@ private fun OfflineMapScreen(onOpenSearch: () -> Unit, onOpenExplore: () -> Unit
         Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.SpaceBetween) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-                    Surface(
-                        modifier = Modifier.weight(1f).clickable { onOpenSearch() },
-                        shape = RoundedCornerShape(25.dp),
-                        color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
-                        shadowElevation = 8.dp
+                    GlassMaterial(
+                        Modifier.weight(1f).clickable { onOpenSearch() },
+                        RoundedCornerShape(25.dp)
                     ) {
                         Row(Modifier.padding(horizontal = 16.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                             Icon(Icons.Default.Search, null, modifier = Modifier.size(21.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -309,9 +374,8 @@ private fun OfflineMapScreen(onOpenSearch: () -> Unit, onOpenExplore: () -> Unit
 
 @Composable
 private fun GlassIconButton(icon: androidx.compose.ui.graphics.vector.ImageVector, label: String, onClick: () -> Unit) {
-    Surface(onClick = onClick, shape = CircleShape, color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
-        shadowElevation = 7.dp, modifier = Modifier.size(46.dp).border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.2f), CircleShape)) {
-        Box(contentAlignment = Alignment.Center) {
+    GlassMaterial(Modifier.size(48.dp).clickable(onClick = onClick), CircleShape) {
+        Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Icon(icon, contentDescription = label, modifier = Modifier.size(21.dp))
         }
     }
