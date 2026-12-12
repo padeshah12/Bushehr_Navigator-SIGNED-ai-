@@ -21,6 +21,7 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.ui.draw.shadow
 import androidx.compose.foundation.background
@@ -35,7 +36,6 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.matchParentSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -339,7 +339,7 @@ private fun GlassPanel(
     GlassMaterial(modifier, RoundedCornerShape(30.dp)) {
         Column(
             Modifier
-                .animateContentSize(animationSpec = LiquidGlassMotion.panelResize)
+                .animateContentSize(animationSpec = spring<IntSize>(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessLow))
                 .padding(16.dp),
             content = content
         )
