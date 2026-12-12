@@ -110,6 +110,7 @@ private fun BushehrNavigatorApp(darkMode: Boolean, onDarkModeChange: (Boolean) -
     val index = remember { OfflinePlaceIndex(context) }
     val preferences = remember { context.getSharedPreferences("bushehr_navigator", 0) }
     var query by rememberSaveable { mutableStateOf("") }
+    var showGuidancePreview by rememberSaveable { mutableStateOf(false) }
     var results by remember { mutableStateOf<List<OfflinePlace>>(emptyList()) }
     var searchError by remember { mutableStateOf<String?>(null) }
     var savedNames by remember { mutableStateOf(preferences.getStringSet("saved_places", emptySet()).orEmpty().toSet()) }
@@ -152,7 +153,7 @@ private fun BushehrNavigatorApp(darkMode: Boolean, onDarkModeChange: (Boolean) -
             Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
                 AppHeader(selectedTab)
                 when (selectedTab) {
-                    AppTab.MAP -> OfflineMapScreen(onOpenSearch = { selectedTab = AppTab.SEARCH }, onOpenExplore = { selectedTab = AppTab.EXPLORE })
+                    AppTab.MAP -> OfflineMapScreen(onOpenSearch = { selectedTab = AppTab.SEARCH }, onOpenExplore = { selectedTab = AppTab.EXPLORE }, showGuidancePreview = showGuidancePreview, onToggleGuidancePreview = { showGuidancePreview = !showGuidancePreview })
                     AppTab.SEARCH -> SearchScreen(query, { query = it }, results, savedNames, searchError, ::toggleSaved)
                     AppTab.EXPLORE -> ExploreScreen { selected ->
                         query = selected
@@ -232,7 +233,7 @@ private fun GlassBottomNavigation(selectedTab: AppTab, onSelect: (AppTab) -> Uni
 }
 
 @Composable
-private fun OfflineMapScreen(onOpenSearch: () -> Unit, onOpenExplore: () -> Unit) {
+private fun OfflineMapScreen(onOpenSearch: () -> Unit, onOpenExplore: () -> Unit, showGuidancePreview: Boolean, onToggleGuidancePreview: () -> Unit) {
     Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(12.dp)) {
         OutlinedTextField(
             value = "",
@@ -269,6 +270,9 @@ private fun OfflineMapScreen(onOpenSearch: () -> Unit, onOpenExplore: () -> Unit
                 Spacer(Modifier.height(16.dp))
                 Button(onClick = onOpenSearch) { Icon(Icons.Default.Search, null); Spacer(Modifier.width(8.dp)); Text("جست‌وجوی آفلاین") }
             }
+            if (showGuidancePreview) {
+                GuidancePreviewOverlay(Modifier.align(Alignment.TopCenter).padding(12.dp))
+            }
             Surface(
                 modifier = Modifier.align(Alignment.TopEnd).padding(12.dp),
                 shape = CircleShape,
@@ -299,6 +303,33 @@ private fun OfflineMapScreen(onOpenSearch: () -> Unit, onOpenExplore: () -> Unit
                     FilterChip(selected = false, onClick = onOpenExplore, label = { Text(it) })
                 }
             }
+            TextButton(onClick = onToggleGuidancePreview) {
+                Icon(Icons.Default.Navigation, contentDescription = null)
+                Spacer(Modifier.width(6.dp))
+                Text(if (showGuidancePreview) "بستن پیش‌نمایش مسیر" else "پیش‌نمایش نوار راهنمای مسیر")
+            }
+        }
+    }
+}
+
+@Composable
+private fun GuidancePreviewOverlay(modifier: Modifier = Modifier) {
+    GlassPanel(modifier.fillMaxWidth()) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primary) {
+                Icon(Icons.Default.Navigation, contentDescription = null, modifier = Modifier.padding(12.dp), tint = MaterialTheme.colorScheme.onPrimary)
+            }
+            Spacer(Modifier.width(12.dp))
+            Column(Modifier.weight(1f)) {
+                Text("راهنمای مانور بعدی", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                Text("در تقاطع بعدی به راست بپیچید", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                Text("نمونه نمایشی رابط؛ مسیریابی هنوز فعال نیست", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        Row(horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
+            Text("فاصله تا مانور", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text("—", fontWeight = FontWeight.Bold)
         }
     }
 }
