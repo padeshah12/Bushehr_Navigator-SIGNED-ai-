@@ -6,6 +6,8 @@ on:
       - 'data/boundaries/*.geojson'
       - 'scripts/audit-bushehr-boundary.py'
       - 'scripts/fetch-boundary-sources.py'
+      - 'scripts/convert-osm-places.py'
+      - 'scripts/test-convert-osm-places.py'
       - '.github/workflows/boundary-audit.yml'
 jobs:
   audit:
@@ -17,6 +19,8 @@ jobs:
           python-version: '3.12'
       - name: Install boundary QA dependencies
         run: pip install -r requirements-boundary.txt
+      - name: Test OSM place conversion using synthetic features
+        run: python scripts/test-convert-osm-places.py
       - name: Fetch current independent boundary candidates
         run: SKIP_OVERPASS=1 python scripts/fetch-boundary-sources.py
       - name: Compare committed OSM-derived province outline with OCHA reference
