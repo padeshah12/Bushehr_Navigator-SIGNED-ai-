@@ -212,24 +212,31 @@ private fun GlassPanel(
 
 @Composable
 private fun GlassBottomNavigation(selectedTab: AppTab, onSelect: (AppTab) -> Unit) {
-    NavigationBar(
-        containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f),
-        tonalElevation = 0.dp
-    ) {
-        AppTab.values().forEach { tab ->
-            val icon = when (tab) {
-                AppTab.MAP -> Icons.Default.Map
-                AppTab.SEARCH -> Icons.Default.Search
-                AppTab.EXPLORE -> Icons.Default.Explore
-                AppTab.SAVED -> Icons.Default.BookmarkBorder
-                AppTab.SETTINGS -> Icons.Default.Settings
+    Box(Modifier.fillMaxWidth().padding(horizontal = 22.dp, vertical = 9.dp), contentAlignment = Alignment.Center) {
+        Surface(shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surface.copy(alpha = 0.91f),
+            shadowElevation = 12.dp, modifier = Modifier.border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.22f), RoundedCornerShape(28.dp))) {
+            Row(Modifier.padding(horizontal = 5.dp, vertical = 5.dp), horizontalArrangement = Arrangement.spacedBy(2.dp)) {
+                AppTab.values().forEach { tab ->
+                    val icon = when (tab) {
+                        AppTab.MAP -> Icons.Default.Map
+                        AppTab.SEARCH -> Icons.Default.Search
+                        AppTab.EXPLORE -> Icons.Default.Explore
+                        AppTab.SAVED -> Icons.Default.BookmarkBorder
+                        AppTab.SETTINGS -> Icons.Default.Settings
+                    }
+                    val selected = selectedTab == tab
+                    Surface(onClick = { onSelect(tab) }, shape = RoundedCornerShape(22.dp),
+                        color = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.13f) else Color.Transparent) {
+                        Column(Modifier.width(58.dp).padding(vertical = 7.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                            Icon(icon, tab.label, modifier = Modifier.size(20.dp),
+                                tint = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(tab.label, style = MaterialTheme.typography.labelSmall,
+                                color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
+                                maxLines = 1)
+                        }
+                    }
+                }
             }
-            NavigationBarItem(
-                selected = selectedTab == tab,
-                onClick = { onSelect(tab) },
-                icon = { Icon(icon, contentDescription = tab.label) },
-                label = { Text(tab.label, maxLines = 1, overflow = TextOverflow.Ellipsis) }
-            )
         }
     }
 }
