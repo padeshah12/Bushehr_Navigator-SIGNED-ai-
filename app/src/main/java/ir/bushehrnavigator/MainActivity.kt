@@ -254,8 +254,22 @@ private fun GlassMaterial(
         Box(
             Modifier
                 .align(Alignment.TopEnd)
-                .size(132.dp)
-                .background(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.19f), Color.Transparent)))
+                .size(150.dp)
+                .background(Brush.radialGradient(listOf(Color.White.copy(alpha = 0.25f), accent.copy(alpha = 0.07f), Color.Transparent)))
+        )
+        Box(
+            Modifier
+                .align(Alignment.BottomCenter)
+                .fillMaxWidth()
+                .height(30.dp)
+                .background(Brush.verticalGradient(listOf(Color.Transparent, accent.copy(alpha = 0.055f), Color.White.copy(alpha = 0.09f))))
+        )
+        Box(
+            Modifier
+                .align(Alignment.BottomStart)
+                .fillMaxWidth(0.72f)
+                .height(1.dp)
+                .background(Brush.horizontalGradient(listOf(Color.Transparent, Color.White.copy(alpha = 0.62f), Color.Transparent)))
         )
         content()
     }
@@ -330,10 +344,9 @@ private fun OfflineMapScreen(onOpenSearch: () -> Unit, onOpenExplore: () -> Unit
                 Spacer(Modifier.height(10.dp))
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf("غذا و نوشیدنی", "پمپ بنزین", "پارکینگ").forEach { label ->
-                        Surface(onClick = onOpenExplore, shape = CircleShape,
-                            color = MaterialTheme.colorScheme.surface.copy(alpha = 0.94f), shadowElevation = 3.dp) {
-                            Text(label, Modifier.padding(horizontal = 13.dp, vertical = 9.dp), style = MaterialTheme.typography.labelMedium)
-                        }
+                        GlassMaterial(Modifier.clickable(onClick = onOpenExplore), CircleShape) {
+                        Text(label, Modifier.padding(horizontal = 15.dp, vertical = 9.dp), style = MaterialTheme.typography.labelMedium)
+                    }
                     }
                 }
             }
@@ -390,8 +403,10 @@ private fun DividerGlass() {
 private fun GuidancePreviewOverlay(modifier: Modifier = Modifier) {
     GlassPanel(modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primary) {
-                Icon(Icons.Default.Navigation, contentDescription = null, modifier = Modifier.padding(12.dp), tint = MaterialTheme.colorScheme.onPrimary)
+            GlassMaterial(shape = CircleShape) {
+                Box(Modifier.padding(11.dp)) {
+                    Icon(Icons.Default.Navigation, contentDescription = null, modifier = Modifier.size(24.dp), tint = MaterialTheme.colorScheme.primary)
+                }
             }
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
@@ -418,16 +433,18 @@ private fun SearchScreen(
     onToggleSaved: (OfflinePlace) -> Unit
 ) {
     Column(Modifier.fillMaxSize()) {
-        OutlinedTextField(
-            value = query,
-            onValueChange = onQueryChange,
-            modifier = Modifier.fillMaxWidth(),
-            singleLine = true,
-            shape = RoundedCornerShape(24.dp),
-            placeholder = { Text("نام شهر، روستا، خیابان یا مکان…") },
-            leadingIcon = { Icon(Icons.Default.Search, null) },
-            trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { onQueryChange("") }) { Text("×") } }
-        )
+        GlassMaterial(Modifier.fillMaxWidth(), RoundedCornerShape(26.dp)) {
+            OutlinedTextField(
+                value = query,
+                onValueChange = onQueryChange,
+                modifier = Modifier.fillMaxWidth().padding(3.dp),
+                singleLine = true,
+                shape = RoundedCornerShape(23.dp),
+                placeholder = { Text("نام شهر، روستا، خیابان یا مکان…") },
+                leadingIcon = { Icon(Icons.Default.Search, null) },
+                trailingIcon = { if (query.isNotEmpty()) IconButton(onClick = { onQueryChange("") }) { Text("×") } }
+            )
+        }
         Spacer(Modifier.height(14.dp))
         when {
             error != null -> GlassPanel(Modifier.fillMaxWidth()) { Text(error, color = MaterialTheme.colorScheme.error) }
@@ -452,7 +469,7 @@ private fun SearchScreen(
 private fun PlaceResultCard(place: OfflinePlace, isSaved: Boolean, onToggleSaved: () -> Unit) {
     GlassPanel(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primary.copy(alpha = 0.10f)) {
+            GlassMaterial(shape = CircleShape) {
                 Icon(Icons.Default.Navigation, null, modifier = Modifier.padding(12.dp), tint = MaterialTheme.colorScheme.primary)
             }
             Spacer(Modifier.width(12.dp))
@@ -476,7 +493,7 @@ private fun ExploreScreen(onCategorySelected: (String) -> Unit) {
         items(placeCategories) { category ->
             GlassPanel(Modifier.fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Surface(shape = CircleShape, color = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)) {
+                    GlassMaterial(shape = CircleShape) {
                         Icon(Icons.Default.Category, null, modifier = Modifier.padding(10.dp), tint = MaterialTheme.colorScheme.primary)
                     }
                     Spacer(Modifier.width(10.dp))
