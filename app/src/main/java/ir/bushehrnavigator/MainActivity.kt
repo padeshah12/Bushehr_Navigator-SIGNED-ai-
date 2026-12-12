@@ -232,14 +232,14 @@ private fun AppHeader(tab: AppTab) {
 @Composable
 private fun GlassMaterial(
     modifier: Modifier = Modifier,
-    shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(28.dp),
+    shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(LiquidGlassTokens.cardRadius),
     onClick: (() -> Unit)? = null,
     content: @Composable BoxScope.() -> Unit
 ) {
     val interactionSource = remember { MutableInteractionSource() }
     val pressed by interactionSource.collectIsPressedAsState()
     val pressScale by animateFloatAsState(
-        targetValue = if (pressed) 0.975f else 1f,
+        targetValue = if (pressed) LiquidGlassTokens.pressScale else 1f,
         animationSpec = LiquidGlassMotion.press,
         label = "glass-press-scale"
     )
@@ -286,7 +286,7 @@ private fun GlassMaterial(
             )
             .clip(shape)
             .background(glassFill)
-            .border(1.dp, glassEdge, shape)
+            .border(LiquidGlassTokens.edgeWidth, glassEdge, shape)
             .then(
                 if (onClick != null) Modifier.clickable(
                     interactionSource = interactionSource,
@@ -336,10 +336,10 @@ private fun GlassPanel(
     modifier: Modifier = Modifier,
     content: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit
 ) {
-    GlassMaterial(modifier, RoundedCornerShape(30.dp)) {
+    GlassMaterial(modifier, RoundedCornerShape(LiquidGlassTokens.cardRadius)) {
         Column(
             Modifier
-                .animateContentSize(animationSpec = spring<IntSize>(dampingRatio = Spring.DampingRatioNoBouncy, stiffness = Spring.StiffnessLow))
+                .animateContentSize(animationSpec = LiquidGlassMotion.panelResize)
                 .padding(16.dp),
             content = content
         )
