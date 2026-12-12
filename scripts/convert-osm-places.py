@@ -86,8 +86,8 @@ def main() -> int:
     polygons = [shape(f["geometry"]) for f in features if f.get("geometry")]
     if not polygons:
         parser.error("boundary contains no polygon geometry")
-    from shapely.geometry import GeometryCollection
-    boundary = GeometryCollection(polygons).union_all()
+    from shapely.ops import unary_union
+    boundary = unary_union(polygons)
     if boundary.is_empty or not boundary.is_valid:
         parser.error("boundary geometry must be non-empty and valid")
     prepared_boundary = prep(boundary)
