@@ -1,0 +1,58 @@
+name: Capture Android UI screenshots
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - feat/android-foundation
+    paths:
+      - 'app/**'
+      - 'scripts/capture-ui-screenshots.py'
+      - '.github/workflows/ui-screenshots.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  capture:
+    name: Build, launch and capture all app tabs
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.11.1'
+
+      - name: Build debug APK
+        run: gradle --no-daemon assembleDebug
+
+      - name: Launch emulator and capture screenshots
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_2
+          emulator-boot-timeout: 600
+          disable-animations: true
+          script: |
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            python3 scripts/capture-ui-screenshots.py
+
+      - name: Upload real UI screenshots
+        uses: actions/upload-artifact@v4
+        with:
+          name: bushehr-navigator-ui-screenshots
+          path: artifacts/ui-screenshots/
+          if-no-files-found: error
+          retention-days: 3
