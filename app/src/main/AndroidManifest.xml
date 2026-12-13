@@ -1,5 +1,7 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Location is only used to show the user on the map. There is deliberately no INTERNET permission. -->
+    <!-- Location is only used to show the user on the map. This file declares no network permission, but the MapLibre
+         SDK's own manifest adds INTERNET, ACCESS_NETWORK_STATE and ACCESS_WIFI_STATE to the merged APK. The app only
+         configures local pmtiles://file:// sources (enforced by the package validator). -->
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION" />
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
 

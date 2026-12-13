@@ -39,6 +39,10 @@ Install policy: **release builds install only packages whose manifest declares a
 
 The production package is built by Planetiler's OpenMapTiles profile, so features follow that schema (`map/schema/TileSchema.kt`): `transportation` (`class`, `oneway`, `brunnel`), `transportation_name` (`name`, `name:latin`, `ref`), `place` (`class`, `name`, `rank`), `poi`. `TileFeatureMapper` converts raw properties to `RoadFeature` and `PlaceFeature`; unknown classes become `OTHER` or are dropped rather than guessed. Tile features are for display and lookup only; a routing graph must come from the separate `routingGraph` layer and must keep the 15 km buffer around the province edge.
 
+## Network permission (verified in CI)
+
+The merged debug APK declares `INTERNET`, `ACCESS_NETWORK_STATE` and `ACCESS_WIFI_STATE`; they come from the MapLibre SDK's manifest, not from the app's own manifest. Offline behaviour therefore rests on the app never configuring a network source (styles with any network address are rejected by the validator and tiles load from `pmtiles://file://`), not on the OS blocking the network. Removing `INTERNET` with a manifest merge rule would enforce it, but must be tested on a device first because the SDK also reads connectivity state.
+
 ## Not done yet
 
 - A production Bushehr street package: needs the boundary decision from GIS review, then `scripts/build-street-map.sh`.

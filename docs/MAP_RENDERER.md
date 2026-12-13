@@ -21,7 +21,7 @@ The empty background styles below are used only when no package is installed.
 
 The bundled styles currently contain only a background layer. They prove that the native renderer is connected; they do **not** contain roads, labels, coastlines, POIs or routing data. The screen must continue to communicate that the offline map package is not installed.
 
-The next map-data milestone is to package a legally usable, reviewed Bushehr-province vector tile set and a matching local style. Do not add a remote tile URL as a shortcut: the app's offline-first promise and current no-INTERNET manifest must remain intact.
+The next map-data milestone is to package a legally usable, reviewed Bushehr-province vector tile set and a matching local style. Do not add a remote tile URL as a shortcut: the app's offline-first promise must remain intact. Note that the merged APK still receives the INTERNET permission from the MapLibre SDK; see `OFFLINE_MAP_PACKAGE.md`.
 
 ## Lifecycle
 
