@@ -11,11 +11,22 @@ import java.io.File
 object MapStyleBuilder {
     const val TILES_PLACEHOLDER = "{{TILES_URL}}"
 
+    /** Replaced with a local glyph URL template; `{fontstack}` and `{range}` stay for the renderer. */
+    const val GLYPHS_PLACEHOLDER = "{{GLYPHS_URL}}"
+
     fun tilesUrl(tilesFile: File): String = "pmtiles://file://" + tilesFile.absolutePath
 
-    fun build(template: String, tilesFile: File): String {
+    /** Glyph files are flat in the package directory, so one template covers every font and range. */
+    fun glyphsUrl(directory: File): String = "file://" + directory.absolutePath + "/glyph-{fontstack}-{range}.pbf"
+
+    fun build(template: String, tilesFile: File, glyphsDirectory: File? = tilesFile.absoluteFile.parentFile): String {
         require(template.contains(TILES_PLACEHOLDER)) { "style has no $TILES_PLACEHOLDER placeholder" }
-        return template.replace(TILES_PLACEHOLDER, escapeForJsonString(tilesUrl(tilesFile)))
+        var result = template.replace(TILES_PLACEHOLDER, escapeForJsonString(tilesUrl(tilesFile)))
+        if (result.contains(GLYPHS_PLACEHOLDER)) {
+            requireNotNull(glyphsDirectory) { "style needs glyphs but no directory was given" }
+            result = result.replace(GLYPHS_PLACEHOLDER, escapeForJsonString(glyphsUrl(glyphsDirectory)))
+        }
+        return result
     }
 
     fun build(pkg: InstalledPackage, theme: MapTheme): String =

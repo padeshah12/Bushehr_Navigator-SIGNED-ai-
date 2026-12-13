@@ -37,6 +37,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -95,6 +96,21 @@ fun OfflineMapScreen(
         status is MapPackageStatus.Damaged -> MapProblem.Damaged(status.issues.size)
         loadState is MapLoadState.Failed -> MapProblem.RenderFailed((loadState as MapLoadState.Failed).message)
         else -> null
+    }
+
+    // Debug builds only: `am start --ed dbg_lat .. --ed dbg_lon .. --ed dbg_zoom ..` frames a place for
+    // the emulator screenshots. Release builds ignore it.
+    val debuggable = remember { (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0 }
+    LaunchedEffect(loadState) {
+        val intent = (context as? android.app.Activity)?.intent
+        if (debuggable && loadState is MapLoadState.Ready && intent != null && intent.hasExtra("dbg_zoom")) {
+            kotlinx.coroutines.delay(1500)
+            controller.jumpTo(
+                intent.getDoubleExtra("dbg_lat", 0.0),
+                intent.getDoubleExtra("dbg_lon", 0.0),
+                intent.getDoubleExtra("dbg_zoom", 0.0)
+            )
+        }
     }
 
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
@@ -218,7 +234,11 @@ private fun SheetPeek(mapPackage: InstalledPackage?, status: MapPackageStatus?, 
     val (title, subtitle) = when {
         mapPackage != null -> {
             val manifest = mapPackage.manifest
-            val coverage = if (manifest.coverageKind == CoverageKind.SAMPLE) "نمونهٔ آزمایشی، بدون جاده و مکان" else "پوشش استان"
+            val coverage = when {
+                manifest.coverageKind == CoverageKind.SAMPLE -> "نمونهٔ آزمایشی، بدون جاده و مکان"
+                manifest.readiness == ir.bushehrnavigator.map.pack.ProductionReadiness.READY -> "پوشش استان"
+                else -> "پوشش استان · مرز در انتظار تأیید GIS"
+            }
             (manifest.nameFa ?: manifest.name) to "نسخهٔ ${manifest.version} · داده ${manifest.dataDate} · $coverage"
         }
         status is MapPackageStatus.Damaged -> "بستهٔ نقشه آسیب دیده است" to "از تنظیمات بررسی یا دوباره نصب کنید"

@@ -45,11 +45,33 @@ class MapPackageManager(private val context: Context) {
         runCatching { context.assets.list(SAMPLE_ROOT)?.contains(SAMPLE_ID) == true }.getOrDefault(false)
     }
 
+    /** The full street package ships only in debug builds produced by the map CI pipeline. */
+    val streetAvailable: Boolean by lazy {
+        runCatching { context.assets.list(STREET_ROOT)?.contains(STREET_ID) == true }.getOrDefault(false)
+    }
+
     val readyPackage: InstalledPackage?
         get() = (status as? MapPackageStatus.Ready)?.pkg
 
     suspend fun refresh(level: VerifyLevel = VerifyLevel.QUICK) {
         status = withContext(Dispatchers.IO) { store.status(level) }
+        // Debug builds carry the real province package; install or upgrade it without a tap.
+        // Production builds never get here with a bundled package (policy would refuse it anyway).
+        if (streetAvailable && debuggable) installBundledStreet(manual = false)
+    }
+
+    suspend fun installBundledStreet(manual: Boolean = true) = runExclusive {
+        val result = withContext(Dispatchers.IO) {
+            store.install(AssetPackageSource(context.assets, "$STREET_ROOT/$STREET_ID"), allowReinstall = manual)
+        }
+        when (result) {
+            is InstallResult.Success -> message = "بستهٔ نقشهٔ استان بوشهر نصب شد."
+            is InstallResult.Failure ->
+                if (manual || result.reason != ir.bushehrnavigator.map.pack.InstallFailureReason.DOWNGRADE) {
+                    message = "نصب انجام نشد: ${describe(result)}"
+                }
+        }
+        status = withContext(Dispatchers.IO) { store.status(VerifyLevel.QUICK) }
     }
 
     suspend fun installSample() = runExclusive {
@@ -111,5 +133,7 @@ class MapPackageManager(private val context: Context) {
     companion object {
         const val SAMPLE_ROOT = "map-sample"
         const val SAMPLE_ID = "bushehr-sample"
+        const val STREET_ROOT = "map-bushehr"
+        const val STREET_ID = "bushehr-street"
     }
 }

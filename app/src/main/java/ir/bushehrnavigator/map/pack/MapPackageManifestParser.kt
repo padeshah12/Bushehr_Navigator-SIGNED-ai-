@@ -91,8 +91,19 @@ object MapPackageManifestParser {
                 places = layers.layer("places"),
                 roads = layers.layer("roads"),
                 routingGraph = layers.layer("routingGraph")
-            )
+            ),
+            glyphs = readGlyphs(root)
         )
+    }
+
+    private fun readGlyphs(root: JSONObject): List<GlyphFile> {
+        if (!root.has("glyphs") || root.isNull("glyphs")) return emptyList()
+        val files = root.obj("glyphs").array("files")
+        return List(files.length()) { index ->
+            val entry = files.get(index) as? JSONObject
+                ?: throw ManifestFormatException("glyphs.files[$index] must be an object")
+            GlyphFile(file = entry.string("file"), sha256 = entry.string("sha256"))
+        }
     }
 
     private fun JSONObject.style() = StyleSpec(file = string("file"), sha256 = string("sha256"))

@@ -66,6 +66,11 @@ fun OfflineMapsPanel(mapPackages: MapPackageManager, modifier: Modifier = Modifi
 
         Spacer(Modifier.height(6.dp))
         Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
+            if (mapPackages.streetAvailable) {
+                TextButton(onClick = { scope.launch { mapPackages.installBundledStreet() } }, enabled = !busy) {
+                    Text(if (status is MapPackageStatus.Ready) "نصب مجدد بستهٔ نقشهٔ بوشهر" else "نصب بستهٔ نقشهٔ بوشهر")
+                }
+            }
             if (mapPackages.sampleAvailable) {
                 TextButton(onClick = { scope.launch { mapPackages.installSample() } }, enabled = !busy) {
                     Text(if (status is MapPackageStatus.Ready) "نصب مجدد بستهٔ نمونه (آزمایشی)" else "نصب بستهٔ نمونه (آزمایشی)")

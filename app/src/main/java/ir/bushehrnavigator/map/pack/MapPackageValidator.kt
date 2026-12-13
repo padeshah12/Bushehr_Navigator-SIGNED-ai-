@@ -62,6 +62,7 @@ class MapPackageValidator {
         for (layer in listOf(manifest.layers.places, manifest.layers.roads, manifest.layers.routingGraph)) {
             if (layer.included) checkFile(directory, layer.file!!, null, layer.sha256!!, level, issues)
         }
+        for (glyph in manifest.glyphs) checkFile(directory, glyph.file, null, glyph.sha256, level, issues)
         return ValidationReport(manifest, issues)
     }
 
@@ -90,7 +91,7 @@ class MapPackageValidator {
         }
         val hashes = listOf(tiles.sha256, manifest.lightStyle.sha256, manifest.darkStyle.sha256) +
             listOf(manifest.layers.places, manifest.layers.roads, manifest.layers.routingGraph)
-                .mapNotNull { if (it.included) it.sha256 else null }
+                .mapNotNull { if (it.included) it.sha256 else null } + manifest.glyphs.map { it.sha256 }
         if (hashes.any { !SHA256.matches(it) }) {
             issues += PackageIssue(IssueCode.MANIFEST_INVALID, "sha256 values must be 64 lowercase hex characters")
         }
@@ -192,6 +193,9 @@ class MapPackageValidator {
             return
         }
         if (json.optInt("version") != 8) issues += PackageIssue(IssueCode.STYLE_INVALID, "$label must be a version 8 style")
+        if (text.contains(MapStyleBuilder.GLYPHS_PLACEHOLDER) && manifest.glyphs.isEmpty()) {
+            issues += PackageIssue(IssueCode.STYLE_GLYPHS_MISSING, "$label uses local glyphs but the manifest lists none")
+        }
         val occurrences = text.split(MapStyleBuilder.TILES_PLACEHOLDER).size - 1
         if (occurrences != 1) {
             issues += PackageIssue(

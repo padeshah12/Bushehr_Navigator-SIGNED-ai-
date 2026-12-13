@@ -12,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.core.content.ContextCompat
 import ir.bushehrnavigator.map.pack.GeoBounds
 import org.maplibre.android.camera.CameraUpdateFactory
+import org.maplibre.android.geometry.LatLng
 import org.maplibre.android.geometry.LatLngBounds
 import org.maplibre.android.location.LocationComponentActivationOptions
 import org.maplibre.android.location.modes.CameraMode
@@ -79,6 +80,11 @@ class MapController {
 
     fun resetNorth() {
         map?.animateCamera(CameraUpdateFactory.bearingTo(0.0))
+    }
+
+    /** Moves the camera without animation. Used by the debug-only camera hook for emulator checks. */
+    fun jumpTo(latitude: Double, longitude: Double, zoom: Double) {
+        map?.moveCamera(CameraUpdateFactory.newLatLngZoom(LatLng(latitude, longitude), zoom))
     }
 
     /** Frames the whole package area. */

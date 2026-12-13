@@ -61,6 +61,12 @@ data class TileArchiveSpec(
 
 data class StyleSpec(val file: String, val sha256: String)
 
+/**
+ * One Mapbox/MapLibre glyph range (`glyph-<fontstack>-<start>-<end>.pbf`). Text labels need local
+ * glyphs: without them the renderer would ask a server for fonts, which an offline map must never do.
+ */
+data class GlyphFile(val file: String, val sha256: String)
+
 data class BoundaryInfo(
     val status: BoundaryStatus,
     val source: String?,
@@ -107,13 +113,14 @@ data class MapPackageManifest(
     val darkStyle: StyleSpec,
     val boundary: BoundaryInfo,
     val license: LicenseInfo,
-    val layers: DataLayers
+    val layers: DataLayers,
+    val glyphs: List<GlyphFile> = emptyList()
 ) {
     fun style(theme: MapTheme): StyleSpec = if (theme == MapTheme.DARK) darkStyle else lightStyle
 
     /** Every file the package must contain, besides manifest.json. */
     fun payloadFiles(): List<String> =
-        listOf(tiles.file, lightStyle.file, darkStyle.file) + layers.files()
+        listOf(tiles.file, lightStyle.file, darkStyle.file) + layers.files() + glyphs.map { it.file }
 
     val readiness: ProductionReadiness
         get() = when {
@@ -152,7 +159,8 @@ enum class IssueCode {
     PMTILES_MISMATCH,
     STYLE_INVALID,
     STYLE_REMOTE_REFERENCE,
-    STYLE_TILE_SOURCE_MISSING
+    STYLE_TILE_SOURCE_MISSING,
+    STYLE_GLYPHS_MISSING
 }
 
 data class PackageIssue(val code: IssueCode, val detail: String)

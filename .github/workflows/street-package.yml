@@ -1,0 +1,186 @@
+name: Bushehr street package and APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      maxzoom:
+        description: Highest tile zoom to generate
+        default: '14'
+      cache_bust:
+        description: Change to rebuild tiles instead of reusing the cached ones
+        default: ''
+  push:
+    branches: [feat/bushehr-street-map]
+    paths:
+      - 'scripts/street/**'
+      - 'scripts/download-iran-osm.sh'
+      - 'data/boundaries/bushehr-osm-admin4.geojson'
+      - 'app/**'
+      - '.github/workflows/street-package.yml'
+
+permissions:
+  contents: write   # publish screenshots to ci-screenshots and the APK/package to a pre-release
+
+env:
+  CACHE_VERSION: v1
+  MAXZOOM: ${{ inputs.maxzoom || '14' }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  street:
+    name: Build real tiles, glyphs, styles, APK, emulator check
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /opt/hostedtoolcache/CodeQL
+          df -h / | tail -1
+
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+
+      # ---------------------------------------------------------------- tiles
+      - name: Restore tile cache
+        id: tiles-cache
+        uses: actions/cache@v4
+        with:
+          path: .map-data/tiles-cache
+          key: street-tiles-${{ env.CACHE_VERSION }}-z${{ env.MAXZOOM }}-${{ hashFiles('scripts/street/build_tiles.sh', 'scripts/street/province_bbox.py', 'data/boundaries/bushehr-osm-admin4.geojson') }}-${{ inputs.cache_bust }}
+      - name: Build tiles (OSM -> Planetiler -> PMTiles)
+        if: steps.tiles-cache.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          bash scripts/street/build_tiles.sh
+
+      # --------------------------------------------------------------- glyphs
+      - name: Restore glyph cache
+        id: glyph-cache
+        uses: actions/cache@v4
+        with:
+          path: .map-data/glyphs
+          key: street-glyphs-${{ env.CACHE_VERSION }}-${{ hashFiles('scripts/street/flatten_glyphs.py', 'scripts/street/check_font_coverage.py') }}
+      - name: Restore cargo tools
+        if: steps.glyph-cache.outputs.cache-hit != 'true'
+        id: cargo-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cargo/bin
+          key: cargo-build-pbf-glyphs-v1
+      - name: Build local glyphs (Vazirmatn, OFL)
+        if: steps.glyph-cache.outputs.cache-hit != 'true'
+        run: |
+          pip install fonttools
+          if ! command -v build_pbf_glyphs >/dev/null && [ ! -x "$HOME/.cargo/bin/build_pbf_glyphs" ]; then
+            cargo install build_pbf_glyphs
+          fi
+          export PATH="$HOME/.cargo/bin:$PATH"
+          mkdir -p .map-data/fonts && cd .map-data/fonts
+          gh release download --repo rastikerdar/vazirmatn --pattern 'Vazirmatn-font-*.zip' --clobber
+          unzip -q -o Vazirmatn-font-*.zip
+          REG=$(find . -name 'Vazirmatn-Regular.ttf' | head -1)
+          BOLD=$(find . -name 'Vazirmatn-Bold.ttf' | head -1)
+          echo "fonts: $REG $BOLD"
+          mkdir -p ttf && cp "$REG" "$BOLD" ttf/
+          python3 ../../scripts/street/check_font_coverage.py ttf/Vazirmatn-Regular.ttf ttf/Vazirmatn-Bold.ttf
+          build_pbf_glyphs --help | head -20 || true
+          rm -rf raw && mkdir raw
+          build_pbf_glyphs ttf raw
+          ls raw
+          python3 ../../scripts/street/flatten_glyphs.py raw ../glyphs
+
+      # ------------------------------------------------- styles + package + checks
+      - name: Styles, package, verification report
+        run: |
+          python3 scripts/street/build_styles.py --out dist/styles --maxzoom "$MAXZOOM"
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path('.map-data/tiles-cache/provenance.json')
+          d = json.loads(p.read_text())
+          d['font_stacks'] = Path('.map-data/glyphs/stacks.txt').read_text().split()
+          Path('dist').mkdir(exist_ok=True)
+          Path('dist/provenance.json').write_text(json.dumps(d, indent=2, ensure_ascii=False))
+          PY
+          python3 scripts/street/assemble_package.py --tiles .map-data/tiles-cache/bushehr.pmtiles \
+            --styles dist/styles --glyphs .map-data/glyphs --provenance dist/provenance.json --out dist/package
+          set +e
+          python3 scripts/street/verify_package.py dist/package/bushehr-street --report dist/report/package-report
+          echo "VERIFY_RC=$?" >> "$GITHUB_ENV"
+          set -e
+          cat dist/report/package-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Fail on a bad package
+        if: env.VERIFY_RC != '0'
+        run: |
+          echo "package verification failed; see the report above"
+          cat dist/report/package-report.json | head -120
+          exit 1
+
+      # ----------------------------------------------------------- app + APK
+      - name: Embed package in the debug APK
+        run: |
+          mkdir -p app/src/debug/assets/map-bushehr
+          cp -r dist/package/bushehr-street app/src/debug/assets/map-bushehr/
+          du -sh app/src/debug/assets/map-bushehr
+      - name: Unit tests
+        run: gradle --no-daemon testDebugUnitTest
+      - name: Build debug APK
+        run: |
+          gradle --no-daemon assembleDebug
+          APK=$(ls app/build/outputs/apk/debug/*.apk | head -1)
+          ls -l "$APK"
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/aapt" dump permissions "$APK" | tee dist/report/permissions.txt
+
+      # ---------------------------------------------------------- emulator
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Free disk again for the AVD
+        run: |
+          rm -rf .map-data/planetiler-tmp .map-data/*.osm.pbf 2>/dev/null || true
+          sudo rm -rf /usr/local/lib/android/sdk/ndk /usr/local/share/powershell /usr/share/swift 2>/dev/null || true
+          df -h / | tail -1
+      - name: Emulator check (Airplane Mode, no network)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 3072M
+          emulator-boot-timeout: 900
+          disable-animations: true
+          script: |
+            adb install -r app/build/outputs/apk/debug/app-debug.apk
+            python3 scripts/street/emulator_check.py
+
+      # ----------------------------------------------------------- publish
+      - name: Publish screenshots and report to ci-screenshots
+        if: always()
+        run: |
+          [ -d artifacts/street-emulator ] || [ -d dist/report ] || exit 0
+          d=$(mktemp -d); mkdir -p "$d/run-${{ github.run_id }}"
+          cp -r artifacts/street-emulator/. "$d/run-${{ github.run_id }}/" 2>/dev/null || true
+          cp -r dist/report/. "$d/run-${{ github.run_id }}/" 2>/dev/null || true
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          git checkout --orphan ci-shots-street
+          git rm -rf . >/dev/null 2>&1 || true
+          cp -r "$d"/run-* . && git add run-* && git commit -qm "Street package run ${{ github.run_id }} (${{ github.sha }})"
+          git push -f origin ci-shots-street:ci-screenshots-street
+      - name: Release the APK and the package (no artifact quota involved)
+        if: success()
+        run: |
+          cd dist/package && zip -qr ../bushehr-street-package.zip bushehr-street && cd ../..
+          cp app/build/outputs/apk/debug/app-debug.apk dist/bushehr-navigator-street-debug.apk
+          gh release create "street-${{ github.run_id }}" --prerelease --target "${{ github.sha }}" \
+            --title "Bushehr street map build ${{ github.run_id }}" \
+            --notes "Debug APK with the real Bushehr street package embedded. Boundary status: unapproved-candidate (not for production). See package-report.md." \
+            dist/bushehr-navigator-street-debug.apk dist/bushehr-street-package.zip dist/report/package-report.md dist/report/package-report.json
