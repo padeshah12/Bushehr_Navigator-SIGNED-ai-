@@ -39,8 +39,9 @@ jobs:
           sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /opt/hostedtoolcache/CodeQL
           df -h / | tail -1
 
+      # Planetiler 0.11 needs Java 25; Gradle/AGP in this project use Java 17 (set again below).
       - uses: actions/setup-java@v4
-        with: { distribution: temurin, java-version: '17' }
+        with: { distribution: temurin, java-version: '25' }
       - uses: actions/setup-python@v5
         with: { python-version: '3.12' }
       - uses: gradle/actions/setup-gradle@v4
@@ -123,6 +124,8 @@ jobs:
           exit 1
 
       # ----------------------------------------------------------- app + APK
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
       - name: Embed package in the debug APK
         run: |
           mkdir -p app/src/debug/assets/map-bushehr

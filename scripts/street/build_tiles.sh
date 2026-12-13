@@ -22,7 +22,12 @@ PBF="$DATA_DIR/iran-latest.osm.pbf"
 echo "== cut rectangle"
 osmium extract --overwrite --strategy=smart --bbox="$BBOX" "$PBF" --output "$DATA_DIR/bushehr-bbox.osm.pbf"
 ls -l "$DATA_DIR/bushehr-bbox.osm.pbf"
-REPL="$(osmium fileinfo -g header.option.osmosis_replication_timestamp "$DATA_DIR/bushehr-bbox.osm.pbf" || true)"
+REPL=""
+for key in header.option.osmosis_replication_timestamp header.option.timestamp; do
+  REPL="$(osmium fileinfo -g "$key" "$PBF" 2>/dev/null || true)"
+  [[ -n "$REPL" ]] && break
+done
+if [[ -z "$REPL" ]]; then REPL="$(osmium fileinfo -e -g data.timestamp.last "$DATA_DIR/bushehr-bbox.osm.pbf" 2>/dev/null || true)"; fi
 echo "replication timestamp: ${REPL:-unknown}"
 
 echo "== Planetiler"
