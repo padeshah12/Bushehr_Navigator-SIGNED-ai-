@@ -1,0 +1,99 @@
+{
+  "version": 8,
+  "name": "Bushehr Navigator · Sample package (dark)",
+  "metadata": {
+    "bushehr:package": "bushehr-sample-boundary",
+    "bushehr:note": "Sample data only. No roads, places or labels."
+  },
+  "sources": {
+    "bushehr-sample": {
+      "type": "vector",
+      "url": "{{TILES_URL}}",
+      "minzoom": 0,
+      "maxzoom": 10,
+      "attribution": "© OpenStreetMap contributors"
+    }
+  },
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#0F1A1F"
+      }
+    },
+    {
+      "id": "sample-province-area",
+      "type": "fill",
+      "source": "bushehr-sample",
+      "source-layer": "sample_province_area",
+      "paint": {
+        "fill-color": "#1E3B3C",
+        "fill-opacity": 0.75
+      }
+    },
+    {
+      "id": "sample-graticule",
+      "type": "line",
+      "source": "bushehr-sample",
+      "source-layer": "sample_graticule",
+      "paint": {
+        "line-color": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "major"
+            ],
+            true
+          ],
+          "#3C5C68",
+          "#2C4650"
+        ],
+        "line-width": [
+          "case",
+          [
+            "==",
+            [
+              "get",
+              "major"
+            ],
+            true
+          ],
+          1.0,
+          0.6
+        ]
+      }
+    },
+    {
+      "id": "sample-province-outline",
+      "type": "line",
+      "source": "bushehr-sample",
+      "source-layer": "sample_province_outline",
+      "layout": {
+        "line-join": "round"
+      },
+      "paint": {
+        "line-color": "#5FD3C6",
+        "line-dasharray": [
+          3,
+          2
+        ],
+        "line-width": [
+          "interpolate",
+          [
+            "linear"
+          ],
+          [
+            "zoom"
+          ],
+          6,
+          1.2,
+          10,
+          2.4
+        ]
+      }
+    }
+  ]
+}

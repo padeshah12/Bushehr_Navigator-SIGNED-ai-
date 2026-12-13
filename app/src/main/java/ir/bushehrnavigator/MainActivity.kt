@@ -80,7 +80,9 @@ import ir.bushehrnavigator.ui.glass.GlassSheet
 import ir.bushehrnavigator.ui.glass.GlassStyle
 import ir.bushehrnavigator.ui.glass.GlassSurface
 import ir.bushehrnavigator.ui.glass.LocalGlassQuality
-import ir.bushehrnavigator.ui.map.MapLibreMapSurface
+import ir.bushehrnavigator.ui.map.MapPackageManager
+import ir.bushehrnavigator.ui.map.OfflineMapScreen
+import ir.bushehrnavigator.ui.map.OfflineMapsPanel
 import ir.bushehrnavigator.ui.theme.BushehrNavigatorTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -131,6 +133,9 @@ private fun BushehrNavigatorApp(darkMode: Boolean, onDarkModeChange: (Boolean) -
     var results by remember { mutableStateOf<List<OfflinePlace>>(emptyList()) }
     var searchError by remember { mutableStateOf<String?>(null) }
     var savedNames by remember { mutableStateOf(preferences.getStringSet("saved_places", emptySet()).orEmpty().toSet()) }
+
+    val mapPackages = remember { MapPackageManager(context) }
+    LaunchedEffect(mapPackages) { mapPackages.refresh() }
 
     DisposableEffect(index) { onDispose { index.close() } }
 
@@ -200,8 +205,10 @@ private fun BushehrNavigatorApp(darkMode: Boolean, onDarkModeChange: (Boolean) -
                     when (tab) {
                         AppTab.MAP -> OfflineMapScreen(
                             darkTheme = darkMode,
+                            mapPackages = mapPackages,
                             onOpenSearch = { selectedTab = AppTab.SEARCH },
                             onOpenExplore = { selectedTab = AppTab.EXPLORE },
+                            onOpenMapSettings = { selectedTab = AppTab.SETTINGS },
                             showGuidancePreview = showGuidancePreview,
                             onToggleGuidancePreview = { showGuidancePreview = !showGuidancePreview }
                         )
@@ -215,7 +222,7 @@ private fun BushehrNavigatorApp(darkMode: Boolean, onDarkModeChange: (Boolean) -
                             savedNames = updated
                             preferences.edit().putStringSet("saved_places", updated).apply()
                         }
-                        AppTab.SETTINGS -> SettingsScreen(darkMode, onDarkModeChange)
+                        AppTab.SETTINGS -> SettingsScreen(darkMode, onDarkModeChange, mapPackages)
                     }
                 }
             }
@@ -240,95 +247,6 @@ private fun AppHeader(tab: AppTab) {
                 Spacer(Modifier.width(6.dp))
                 Text("OFFLINE FIRST", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
             }
-        }
-    }
-}
-
-@Composable
-private fun OfflineMapScreen(
-    darkTheme: Boolean,
-    onOpenSearch: () -> Unit,
-    onOpenExplore: () -> Unit,
-    showGuidancePreview: Boolean,
-    onToggleGuidancePreview: () -> Unit
-) {
-    val quality = LocalGlassQuality.current
-    var sheetExpanded by rememberSaveable { mutableStateOf(true) }
-    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-        MapLibreMapSurface(darkTheme = darkTheme, modifier = Modifier.fillMaxSize())
-        Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.SpaceBetween) {
-            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
-                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
-                    GlassSearchBar("جست‌وجو در نقشه", onOpenSearch, Modifier.weight(1f))
-                    GlassIconButton(Icons.Default.Category, "دسته‌بندی مکان‌ها", onOpenExplore)
-                }
-                Spacer(Modifier.height(10.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("غذا و نوشیدنی", "پمپ بنزین", "پارکینگ").forEach { label ->
-                        GlassChip(label, onOpenExplore)
-                    }
-                }
-            }
-            Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), horizontalArrangement = Arrangement.End) {
-                Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
-                    GlassIconButton(Icons.Default.MyLocation, "موقعیت من", {})
-                    GlassIconButton(Icons.Default.Explore, "جهت‌یاب", {})
-                }
-            }
-            GlassSheet(
-                expanded = sheetExpanded,
-                onExpandedChange = { sheetExpanded = it },
-                modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp).padding(bottom = 8.dp),
-                peek = {
-                    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.WifiOff, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(28.dp))
-                        Spacer(Modifier.width(12.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text("موتور نقشه فعال است", fontWeight = FontWeight.Bold)
-                            Text("بستهٔ دادهٔ آفلاین هنوز نصب نشده", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        TextButton(onClick = onOpenSearch) { Text("جست‌وجو") }
-                    }
-                },
-                detail = {
-                    GlassDivider()
-                    Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
-                        Column {
-                            Text("کشف مکان‌های اطراف", fontWeight = FontWeight.SemiBold)
-                            Text("شهرها، روستاها و جاذبه‌های استان", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                        TextButton(onClick = onOpenExplore) { Text("همه") }
-                    }
-                    TextButton(onClick = onToggleGuidancePreview) {
-                        Icon(Icons.Default.Navigation, null, modifier = Modifier.size(17.dp))
-                        Spacer(Modifier.width(6.dp))
-                        Text(if (showGuidancePreview) "بستن پیش‌نمایش مسیر" else "پیش‌نمایش نوار مسیریابی")
-                    }
-                }
-            )
-        }
-        AnimatedVisibility(
-            visible = showGuidancePreview,
-            modifier = Modifier.align(Alignment.TopCenter).padding(top = 82.dp, start = 12.dp, end = 12.dp),
-            enter = if (quality.reduceMotion) {
-                fadeIn(tween(120))
-            } else {
-                fadeIn(tween(240)) + slideInVertically(initialOffsetY = { -it / 5 }, animationSpec = tween(320)) + scaleIn(initialScale = 0.96f, animationSpec = tween(280))
-            },
-            exit = if (quality.reduceMotion) {
-                fadeOut(tween(100))
-            } else {
-                fadeOut(tween(150)) + slideOutVertically(targetOffsetY = { -it / 7 }, animationSpec = tween(180))
-            }
-        ) {
-            GlassGuidanceBanner(
-                caption = "راهنمای مانور بعدی",
-                instruction = "در تقاطع بعدی به راست بپیچید",
-                detail = "نمونه نمایشی رابط؛ مسیریابی هنوز فعال نیست",
-                distanceLabel = "فاصله تا مانور",
-                distanceValue = "—",
-                modifier = Modifier.fillMaxWidth()
-            )
         }
     }
 }
@@ -459,7 +377,7 @@ private fun SavedScreen(names: Set<String>, onRemove: (String) -> Unit) {
 }
 
 @Composable
-private fun SettingsScreen(darkMode: Boolean, onDarkModeChange: (Boolean) -> Unit) {
+private fun SettingsScreen(darkMode: Boolean, onDarkModeChange: (Boolean) -> Unit, mapPackages: MapPackageManager) {
     LazyColumn(
         modifier = Modifier.padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
@@ -477,10 +395,10 @@ private fun SettingsScreen(darkMode: Boolean, onDarkModeChange: (Boolean) -> Uni
                 }
             }
         }
+        item { OfflineMapsPanel(mapPackages, Modifier.fillMaxWidth()) }
         item {
             GlassPanel(Modifier.fillMaxWidth()) {
-                Text("نقشه و مسیریابی", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
-                SettingLine("نقشه آفلاین", "بسته استان هنوز آماده نیست")
+                Text("مسیریابی", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 SettingLine("مسیریابی خودرو", "در دست توسعه")
                 SettingLine("راهنمای صوتی", "زبان هدف: انگلیسی")
             }

@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "packageId": "bushehr-sample-boundary",
+  "name": "Bushehr sample package",
+  "nameFa": "بستهٔ نمونهٔ بوشهر (آزمایشی)",
+  "version": 1,
+  "dataDate": "2026-12-11",
+  "createdAt": "2026-12-12T00:00:00Z",
+  "kind": "street",
+  "coverage": {
+    "kind": "sample",
+    "description": "Unapproved OSM-derived province boundary candidate plus a graticule. Not a street map: no roads, places, labels or imagery."
+  },
+  "bounds": [
+    50.0,
+    27.0,
+    53.0,
+    30.5
+  ],
+  "center": [
+    51.5,
+    28.75,
+    7
+  ],
+  "tiles": {
+    "file": "tiles.pmtiles",
+    "format": "pmtiles",
+    "tileType": "mvt",
+    "sizeBytes": 62322,
+    "sha256": "45ee657f722ac3bbe85a1691324e882591b129f6f180c15f03c3268fdde58aab",
+    "minZoom": 0,
+    "maxZoom": 10
+  },
+  "styles": {
+    "light": {
+      "file": "style-light.json",
+      "sha256": "22e9de09b4e76c489087816da8e832dbff2a9db531b7ed330e2fa0be09d616db"
+    },
+    "dark": {
+      "file": "style-dark.json",
+      "sha256": "d075dc7f413e1cd9af6b67f687f91b761143455afcfd2c9d6b23364286e8366e"
+    }
+  },
+  "boundary": {
+    "status": "unapproved-candidate",
+    "source": "data/boundaries/bushehr-osm-admin4.geojson",
+    "auditReport": "data/boundaries/audits/2026-12-11-ocha-osm-comparison.json",
+    "note": "Differs materially from the OCHA reference; awaiting GIS review."
+  },
+  "license": {
+    "dataLicense": "ODbL-1.0",
+    "attribution": "© OpenStreetMap contributors",
+    "redistributionReviewed": false
+  },
+  "layers": {
+    "places": {
+      "status": "not-included"
+    },
+    "roads": {
+      "status": "not-included"
+    },
+    "routingGraph": {
+      "status": "not-included"
+    }
+  },
+  "generator": {
+    "name": "scripts/make-sample-package.py",
+    "version": "1"
+  }
+}

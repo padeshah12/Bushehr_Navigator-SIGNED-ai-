@@ -43,6 +43,7 @@ import androidx.compose.material.icons.filled.Search
 import androidx.compose.material.icons.filled.Tune
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -54,6 +55,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.rotate
 import androidx.compose.ui.geometry.CornerRadius
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.graphicsLayer
@@ -99,11 +101,12 @@ fun GlassIconButton(
     label: String,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    style: GlassStyle = GlassStyle.Clear
+    style: GlassStyle = GlassStyle.Clear,
+    tint: Color? = null
 ) {
     GlassSurface(modifier.size(48.dp), CircleShape, style, onClick = onClick, onClickLabel = label) {
         Box(Modifier.matchParentSize(), contentAlignment = Alignment.Center) {
-            Icon(icon, contentDescription = label, modifier = Modifier.size(21.dp))
+            Icon(icon, contentDescription = label, modifier = Modifier.size(21.dp), tint = tint ?: LocalContentColor.current)
         }
     }
 }

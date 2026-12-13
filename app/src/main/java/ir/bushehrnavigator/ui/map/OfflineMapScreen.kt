@@ -1,0 +1,304 @@
+package ir.bushehrnavigator.ui.map
+
+import android.Manifest
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Category
+import androidx.compose.material.icons.filled.Explore
+import androidx.compose.material.icons.filled.Map
+import androidx.compose.material.icons.filled.MyLocation
+import androidx.compose.material.icons.filled.Navigation
+import androidx.compose.material.icons.filled.Remove
+import androidx.compose.material.icons.filled.WifiOff
+import androidx.compose.material.icons.filled.ZoomOutMap
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import ir.bushehrnavigator.map.pack.CoverageKind
+import ir.bushehrnavigator.map.pack.InstalledPackage
+import ir.bushehrnavigator.map.pack.MapPackageStatus
+import ir.bushehrnavigator.ui.glass.GlassChip
+import ir.bushehrnavigator.ui.glass.GlassDivider
+import ir.bushehrnavigator.ui.glass.GlassGuidanceBanner
+import ir.bushehrnavigator.ui.glass.GlassIconButton
+import ir.bushehrnavigator.ui.glass.GlassPanel
+import ir.bushehrnavigator.ui.glass.GlassSearchBar
+import ir.bushehrnavigator.ui.glass.GlassSheet
+import ir.bushehrnavigator.ui.glass.GlassStyle
+import ir.bushehrnavigator.ui.glass.GlassSurface
+import ir.bushehrnavigator.ui.glass.LocalGlassQuality
+import kotlin.math.abs
+
+/** Why the map area cannot show a map right now. Shown instead of pretending there is one. */
+private sealed interface MapProblem {
+    data object NotInstalled : MapProblem
+    data class Damaged(val issueCount: Int) : MapProblem
+    data class RenderFailed(val message: String) : MapProblem
+}
+
+@Composable
+fun OfflineMapScreen(
+    darkTheme: Boolean,
+    mapPackages: MapPackageManager,
+    onOpenSearch: () -> Unit,
+    onOpenExplore: () -> Unit,
+    onOpenMapSettings: () -> Unit,
+    showGuidancePreview: Boolean,
+    onToggleGuidancePreview: () -> Unit
+) {
+    val quality = LocalGlassQuality.current
+    val context = LocalContext.current
+    val controller = remember { MapController() }
+    var loadState by remember { mutableStateOf<MapLoadState>(MapLoadState.Loading) }
+    var sheetExpanded by rememberSaveable { mutableStateOf(false) }
+
+    val status = mapPackages.status
+    val mapPackage = (status as? MapPackageStatus.Ready)?.pkg
+    val problem: MapProblem? = when {
+        status == null -> null
+        status is MapPackageStatus.NotInstalled -> MapProblem.NotInstalled
+        status is MapPackageStatus.Damaged -> MapProblem.Damaged(status.issues.size)
+        loadState is MapLoadState.Failed -> MapProblem.RenderFailed((loadState as MapLoadState.Failed).message)
+        else -> null
+    }
+
+    val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
+        if (grants.values.any { it }) controller.startLocation(context) else controller.onPermissionDenied()
+    }
+    val onLocate = {
+        if (controller.hasLocationPermission(context)) {
+            controller.startLocation(context)
+        } else {
+            permissionLauncher.launch(arrayOf(Manifest.permission.ACCESS_FINE_LOCATION, Manifest.permission.ACCESS_COARSE_LOCATION))
+        }
+    }
+
+    Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+        MapLibreMapSurface(
+            darkTheme = darkTheme,
+            mapPackage = if (status is MapPackageStatus.Damaged) null else mapPackage,
+            controller = controller,
+            onLoadState = { loadState = it },
+            modifier = Modifier.fillMaxSize()
+        )
+        Column(Modifier.fillMaxSize(), verticalArrangement = Arrangement.SpaceBetween) {
+            Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
+                    GlassSearchBar("جست‌وجو در نقشه", onOpenSearch, Modifier.weight(1f))
+                    GlassIconButton(Icons.Default.Category, "دسته‌بندی مکان‌ها", onOpenExplore)
+                }
+                Spacer(Modifier.height(10.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("غذا و نوشیدنی", "پمپ بنزین", "پارکینگ").forEach { label ->
+                        GlassChip(label, onOpenExplore)
+                    }
+                }
+            }
+            Row(
+                Modifier.fillMaxWidth().padding(horizontal = 16.dp),
+                verticalAlignment = Alignment.Bottom,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Column(Modifier.weight(1f).padding(end = 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                    LocationNotice(controller.locationStatus)
+                    if (mapPackage != null) AttributionChip(mapPackage)
+                }
+                if (mapPackage != null) {
+                    Column(verticalArrangement = Arrangement.spacedBy(9.dp)) {
+                        GlassIconButton(Icons.Default.Add, "بزرگ‌نمایی", controller::zoomIn)
+                        GlassIconButton(Icons.Default.Remove, "کوچک‌نمایی", controller::zoomOut)
+                        CompassButton(controller)
+                        GlassIconButton(Icons.Default.ZoomOutMap, "نمایش کل محدودهٔ نقشه", controller::fitPackage)
+                        GlassIconButton(
+                            Icons.Default.MyLocation,
+                            "موقعیت من",
+                            onLocate,
+                            tint = if (controller.locationStatus == LocationStatus.TRACKING) MaterialTheme.colorScheme.primary else null
+                        )
+                    }
+                }
+            }
+            Spacer(Modifier.height(10.dp))
+            GlassSheet(
+                expanded = sheetExpanded,
+                onExpandedChange = { sheetExpanded = it },
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 10.dp).padding(bottom = 8.dp),
+                peek = { SheetPeek(mapPackage, status, onOpenSearch) },
+                detail = {
+                    GlassDivider()
+                    Row(Modifier.fillMaxWidth().padding(top = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween) {
+                        Column {
+                            Text("کشف مکان‌های اطراف", fontWeight = FontWeight.SemiBold)
+                            Text("نیازمند لایهٔ مکان‌ها در بستهٔ نقشه", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
+                        TextButton(onClick = onOpenExplore) { Text("همه") }
+                    }
+                    TextButton(onClick = onOpenMapSettings) { Text("مدیریت نقشهٔ آفلاین") }
+                    TextButton(onClick = onToggleGuidancePreview) {
+                        Icon(Icons.Default.Navigation, null, modifier = Modifier.size(17.dp))
+                        Spacer(Modifier.width(6.dp))
+                        Text(if (showGuidancePreview) "بستن پیش‌نمایش مسیر" else "پیش‌نمایش نوار مسیریابی")
+                    }
+                }
+            )
+        }
+
+        if (problem != null) {
+            ProblemCard(
+                problem = problem,
+                onOpenMapSettings = onOpenMapSettings,
+                modifier = Modifier.align(Alignment.Center).padding(horizontal = 24.dp)
+            )
+        }
+
+        AnimatedVisibility(
+            visible = showGuidancePreview,
+            modifier = Modifier.align(Alignment.TopCenter).padding(top = 82.dp, start = 12.dp, end = 12.dp),
+            enter = if (quality.reduceMotion) {
+                fadeIn(tween(120))
+            } else {
+                fadeIn(tween(240)) + slideInVertically(initialOffsetY = { -it / 5 }, animationSpec = tween(320)) + scaleIn(initialScale = 0.96f, animationSpec = tween(280))
+            },
+            exit = if (quality.reduceMotion) {
+                fadeOut(tween(100))
+            } else {
+                fadeOut(tween(150)) + slideOutVertically(targetOffsetY = { -it / 7 }, animationSpec = tween(180))
+            }
+        ) {
+            GlassGuidanceBanner(
+                caption = "راهنمای مانور بعدی",
+                instruction = "در تقاطع بعدی به راست بپیچید",
+                detail = "نمونه نمایشی رابط؛ مسیریابی هنوز فعال نیست",
+                distanceLabel = "فاصله تا مانور",
+                distanceValue = "—",
+                modifier = Modifier.fillMaxWidth()
+            )
+        }
+    }
+}
+
+@Composable
+private fun SheetPeek(mapPackage: InstalledPackage?, status: MapPackageStatus?, onOpenSearch: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val (title, subtitle) = when {
+        mapPackage != null -> {
+            val manifest = mapPackage.manifest
+            val coverage = if (manifest.coverageKind == CoverageKind.SAMPLE) "نمونهٔ آزمایشی، بدون جاده و مکان" else "پوشش استان"
+            (manifest.nameFa ?: manifest.name) to "نسخهٔ ${manifest.version} · داده ${manifest.dataDate} · $coverage"
+        }
+        status is MapPackageStatus.Damaged -> "بستهٔ نقشه آسیب دیده است" to "از تنظیمات بررسی یا دوباره نصب کنید"
+        status == null -> "در حال بررسی بستهٔ نقشه…" to "نقشهٔ آفلاین"
+        else -> "بستهٔ نقشهٔ آفلاین نصب نشده" to "نقشه تا نصب بستهٔ معتبر نمایش داده نمی‌شود"
+    }
+    Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+        Icon(
+            if (mapPackage != null) Icons.Default.Map else Icons.Default.WifiOff,
+            null,
+            tint = colors.primary,
+            modifier = Modifier.size(28.dp)
+        )
+        Spacer(Modifier.width(12.dp))
+        Column(Modifier.weight(1f)) {
+            Text(title, fontWeight = FontWeight.Bold)
+            Text(subtitle, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+        }
+        TextButton(onClick = onOpenSearch) { Text("جست‌وجو") }
+    }
+}
+
+@Composable
+private fun AttributionChip(mapPackage: InstalledPackage) {
+    val manifest = mapPackage.manifest
+    val sample = if (manifest.coverageKind == CoverageKind.SAMPLE) " · نمونهٔ آزمایشی" else ""
+    GlassSurface(shape = CircleShape, style = GlassStyle.Clear) {
+        Text(
+            manifest.license.attribution + sample,
+            Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+            style = MaterialTheme.typography.labelSmall,
+            maxLines = 1
+        )
+    }
+}
+
+@Composable
+private fun LocationNotice(status: LocationStatus) {
+    val text = when (status) {
+        LocationStatus.PERMISSION_DENIED -> "دسترسی به موقعیت داده نشد"
+        LocationStatus.UNAVAILABLE -> "موقعیت در دسترس نیست؛ GPS را روشن کنید"
+        else -> null
+    } ?: return
+    GlassSurface(shape = CircleShape, style = GlassStyle.Regular) {
+        Text(text, Modifier.padding(horizontal = 12.dp, vertical = 6.dp), style = MaterialTheme.typography.labelSmall)
+    }
+}
+
+/** Separate composable so only the compass recomposes while the map rotates. */
+@Composable
+private fun CompassButton(controller: MapController) {
+    val rotated = abs(controller.bearing) > 0.5
+    AnimatedVisibility(visible = rotated, enter = fadeIn(tween(150)), exit = fadeOut(tween(150))) {
+        GlassSurface(Modifier.size(48.dp), CircleShape, GlassStyle.Clear, onClick = controller::resetNorth, onClickLabel = "جهت شمال") {
+            Box(Modifier.matchParentSize(), contentAlignment = Alignment.Center) {
+                Icon(
+                    Icons.Default.Explore,
+                    contentDescription = "قطب‌نما",
+                    modifier = Modifier.size(21.dp).graphicsLayer { rotationZ = -controller.bearing.toFloat() }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun ProblemCard(problem: MapProblem, onOpenMapSettings: () -> Unit, modifier: Modifier = Modifier) {
+    val (title, body) = when (problem) {
+        MapProblem.NotInstalled -> "بستهٔ نقشهٔ آفلاین نصب نشده" to
+            "برای دیدن نقشه یک بستهٔ معتبر لازم است. به‌جای نقشه، داده‌ای ساختگی نشان داده نمی‌شود."
+        is MapProblem.Damaged -> "بستهٔ نقشه آسیب دیده است" to
+            "${problem.issueCount} مشکل در بسته پیدا شد. بسته را بررسی یا دوباره نصب کنید."
+        is MapProblem.RenderFailed -> "نمایش نقشه ناموفق بود" to problem.message
+    }
+    GlassPanel(modifier.fillMaxWidth(), GlassStyle.Prominent) {
+        Icon(Icons.Default.WifiOff, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(30.dp))
+        Spacer(Modifier.height(8.dp))
+        Text(title, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+        Spacer(Modifier.height(4.dp))
+        Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        TextButton(onClick = onOpenMapSettings) { Text("مدیریت نقشهٔ آفلاین") }
+    }
+}

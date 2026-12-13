@@ -10,7 +10,14 @@ Bushehr Navigator hosts the MapLibre Native Android MapView beneath its Jetpack 
 - Light and dark base styles are bundled as JSON and contain no network-backed sources.
 - Compose controls and Liquid Glass surfaces render above the native map view.
 
+## Offline package rendering
+
+When a valid package is installed the style comes from the package and tiles are read from its local PMTiles file (`pmtiles://file://`). See `OFFLINE_MAP_PACKAGE.md`. Without a package the map shows only a background and the screen states that the package is missing.
+
 ## Important data status
+
+The empty background styles below are used only when no package is installed.
+
 
 The bundled styles currently contain only a background layer. They prove that the native renderer is connected; they do **not** contain roads, labels, coastlines, POIs or routing data. The screen must continue to communicate that the offline map package is not installed.
 
