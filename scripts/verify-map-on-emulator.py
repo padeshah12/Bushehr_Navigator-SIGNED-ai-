@@ -18,8 +18,23 @@ def adb(*a, capture=False, check=True):
     return r.stdout if capture else b""
 
 def tree():
-    adb("shell", "uiautomator", "dump", "/sdcard/w.xml")
-    return ET.fromstring(adb("exec-out", "cat", "/sdcard/w.xml", capture=True))
+    # The CI emulator is slow; system "isn't responding" dialogs are dismissed
+    # with "Wait" so they do not hide the app. The app itself is never skipped.
+    for _ in range(6):
+        adb("shell", "uiautomator", "dump", "/sdcard/w.xml")
+        root = ET.fromstring(adb("exec-out", "cat", "/sdcard/w.xml", capture=True))
+        wait = None
+        for n in root.iter("node"):
+            if n.attrib.get("text") == "Wait":
+                m = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.attrib.get("bounds", ""))
+                if m:
+                    l, t, r, b = map(int, m.groups()); wait = ((l + r) // 2, (t + b) // 2)
+        if not wait:
+            return root
+        print("dismissing ANR dialog with 'Wait'")
+        adb("shell", "input", "tap", str(wait[0]), str(wait[1]))
+        time.sleep(3)
+    return root
 
 def find(root, label):
     for n in root.iter("node"):
@@ -54,12 +69,19 @@ def visible_text():
     return {n.attrib.get("text", "") for n in tree().iter("node")} | \
            {n.attrib.get("content-desc", "") for n in tree().iter("node")}
 
+adb("shell", "settings", "put", "global", "window_animation_scale", "0", check=False)
+adb("shell", "settings", "put", "global", "transition_animation_scale", "0", check=False)
+adb("shell", "settings", "put", "global", "animator_duration_scale", "0", check=False)
+time.sleep(30)  # let the freshly booted system settle before launching
 adb("logcat", "-c")
 adb("shell", "am", "force-stop", PKG)
 adb("shell", "pm", "clear", PKG)
 adb("shell", "pm", "grant", PKG, "android.permission.ACCESS_FINE_LOCATION", check=False)
 adb("shell", "monkey", "-p", PKG, "-c", "android.intent.category.LAUNCHER", "1")
-time.sleep(8)
+for _ in range(12):  # wait up to ~60 s for the app UI
+    time.sleep(5)
+    if find(tree(), "نقشه") or find(tree(), "تنظیمات"):
+        break
 
 # 1) before install: the map must say no package, not draw a fake map
 tap_label("نقشه"); time.sleep(3); shot("01-map-before-install")
