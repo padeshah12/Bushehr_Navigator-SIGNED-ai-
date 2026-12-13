@@ -1,0 +1,3 @@
+airplane_mode_on=1
+app_alive=True
+error_lines=0
