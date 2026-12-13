@@ -83,11 +83,16 @@ jobs:
           fi
           export PATH="$HOME/.cargo/bin:$PATH"
           mkdir -p .map-data/fonts && cd .map-data/fonts
-          gh release download --repo rastikerdar/vazirmatn --pattern 'Vazirmatn-font-*.zip' --clobber
-          unzip -q -o Vazirmatn-font-*.zip
+          gh release view --repo rastikerdar/vazirmatn --json tagName,assets -q '.tagName, (.assets[]|.name)' || true
+          gh release download --repo rastikerdar/vazirmatn --pattern '*.zip' --clobber || true
+          for z in *.zip; do [ -f "$z" ] && unzip -q -o "$z" || true; done
+          if ! find . -name 'Vazirmatn-Regular.ttf' | grep -q .; then
+            git clone --depth 1 https://github.com/rastikerdar/vazirmatn.git vazirmatn-repo
+          fi
           REG=$(find . -name 'Vazirmatn-Regular.ttf' | head -1)
           BOLD=$(find . -name 'Vazirmatn-Bold.ttf' | head -1)
           echo "fonts: $REG $BOLD"
+          [ -n "$REG" ] && [ -n "$BOLD" ] || { echo "Vazirmatn TTF files not found"; find . -maxdepth 4 | head -50; exit 1; }
           mkdir -p ttf && cp "$REG" "$BOLD" ttf/
           python3 ../../scripts/street/check_font_coverage.py ttf/Vazirmatn-Regular.ttf ttf/Vazirmatn-Bold.ttf
           build_pbf_glyphs --help | head -20 || true
