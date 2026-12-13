@@ -50,7 +50,7 @@ jobs:
       # ---------------------------------------------------------------- tiles
       - name: Restore tile cache
         id: tiles-cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: .map-data/tiles-cache
           key: street-tiles-${{ env.CACHE_VERSION }}-z${{ env.MAXZOOM }}-${{ hashFiles('scripts/street/build_tiles.sh', 'scripts/street/province_bbox.py', 'data/boundaries/bushehr-osm-admin4.geojson') }}-${{ inputs.cache_bust }}
@@ -59,11 +59,17 @@ jobs:
         run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
           bash scripts/street/build_tiles.sh
+      - name: Save tile cache
+        if: steps.tiles-cache.outputs.cache-hit != 'true' && hashFiles('.map-data/tiles-cache/bushehr.pmtiles') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .map-data/tiles-cache
+          key: ${{ steps.tiles-cache.outputs.cache-primary-key }}
 
       # --------------------------------------------------------------- glyphs
       - name: Restore glyph cache
         id: glyph-cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: .map-data/glyphs
           key: street-glyphs-${{ env.CACHE_VERSION }}-${{ hashFiles('scripts/street/flatten_glyphs.py', 'scripts/street/check_font_coverage.py') }}
@@ -100,6 +106,12 @@ jobs:
           build_pbf_glyphs ttf raw
           ls raw
           python3 ../../scripts/street/flatten_glyphs.py raw ../glyphs
+      - name: Save glyph cache
+        if: steps.glyph-cache.outputs.cache-hit != 'true' && hashFiles('.map-data/glyphs/stacks.txt') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: .map-data/glyphs
+          key: ${{ steps.glyph-cache.outputs.cache-primary-key }}
 
       # ------------------------------------------------- styles + package + checks
       - name: Styles, package, verification report

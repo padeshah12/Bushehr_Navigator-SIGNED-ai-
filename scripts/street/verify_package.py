@@ -18,7 +18,7 @@ from pmtiles_reader import PMTiles, decode_mvt, lonlat_to_tile, tileid_to_zxy  #
 
 # Cities that exist in Bushehr province. A real province package must have tiles at all of them.
 CITY_POINTS = {
-    "Bushehr": (50.8386, 28.9684), "Borazjan": (51.2166, 29.2667), "Kangan": (50.1411, 27.8373),
+    "Bushehr": (50.8386, 28.9684), "Borazjan": (51.2166, 29.2667), "Kangan": (52.0632, 27.8375),
     "Asaluyeh": (52.6119, 27.4767), "Genaveh": (50.5170, 29.5780), "Khormoj": (51.3908, 28.6563),
     "Dayyer": (51.9380, 27.8420), "Jam": (52.3250, 27.8260), "Deylam": (50.1650, 30.0860),
     "Kharg Island": (50.3190, 29.2590),
@@ -139,7 +139,7 @@ def main():
     names = [k[1] for k in places if k[1]]
     persian = sum(1 for n_ in names if PERSIAN.search(n_))
     with_en = sum(1 for k in places if k[2])
-    need(by_class.get("city", 0) >= 3, f"only {by_class.get('city', 0)} cities at z10")
+    need(by_class.get("city", 0) + by_class.get("town", 0) >= 20, f"only {by_class.get('city', 0)} cities and {by_class.get('town', 0)} towns at z10")
     need(by_class.get("village", 0) >= 50, f"only {by_class.get('village', 0)} villages at z10")
     need(names and persian / len(names) >= 0.7, "Persian names are missing from most places")
     need(any("بوشهر" in n_ for n_ in names), "city of Bushehr not found by its Persian name")
@@ -181,7 +181,8 @@ def main():
         "cities": city_rows,
         "places": {"tilesScannedZ10": tiles_seen, "byClass": dict(by_class), "withPersianName": persian,
                    "namedPlaces": len(names), "withEnglishName": with_en,
-                   "examples": sorted({k[1] for k in places if k[0] in ("city", "town") and k[1]})[:40]},
+                   "examples": sorted({k[1] for k in places if k[0] in ("city", "town") and k[1]})[:40],
+                   "namePairs": sorted({(k[1], k[2]) for k in places if k[0] in ("city", "town") and k[1]})[:40]},
         "roads": dict(road_classes),
     }
     base = Path(a.report)
