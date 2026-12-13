@@ -21,8 +21,18 @@ def tree():
     # The CI emulator is slow; system "isn't responding" dialogs are dismissed
     # with "Wait" so they do not hide the app. The app itself is never skipped.
     for _ in range(6):
-        adb("shell", "uiautomator", "dump", "/sdcard/w.xml")
-        root = ET.fromstring(adb("exec-out", "cat", "/sdcard/w.xml", capture=True))
+        root = None
+        for attempt in range(8):  # uiautomator can fail while the map is animating
+            adb("shell", "rm", "-f", "/sdcard/w.xml", check=False)
+            adb("shell", "uiautomator", "dump", "/sdcard/w.xml", check=False)
+            raw = adb("exec-out", "cat", "/sdcard/w.xml", capture=True, check=False)
+            try:
+                root = ET.fromstring(raw)
+                break
+            except ET.ParseError:
+                time.sleep(2)
+        if root is None:
+            return ET.fromstring("<hierarchy/>")
         wait = None
         for n in root.iter("node"):
             if n.attrib.get("text") == "Wait":
