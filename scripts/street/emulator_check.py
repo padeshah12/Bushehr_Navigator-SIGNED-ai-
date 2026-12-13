@@ -114,6 +114,7 @@ def check(name, ok, detail=""):
 
 for key in ("window_animation_scale", "transition_animation_scale", "animator_duration_scale"):
     adb("shell", "settings", "put", "global", key, "0", check=False)
+adb("shell", "settings", "put", "global", "hide_error_dialogs", "1", check=False)
 time.sleep(30)  # let the fresh emulator settle
 adb("logcat", "-c")
 sh("am", "force-stop", PKG)
@@ -165,10 +166,8 @@ for name, lat, lon, zoom, dark in SHOTS:
     time.sleep(1)
     start(lat, lon, zoom)
     time.sleep(16)
-    for _ in range(3):
-        if "Wait" in texts():
-            continue
-        break
+    texts()  # dismisses a system "isn't responding" dialog if one slipped through
+    time.sleep(3)
     shot(name)
     check(f"{name}: app alive", alive())
 

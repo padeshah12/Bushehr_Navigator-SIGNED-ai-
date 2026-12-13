@@ -76,7 +76,7 @@ jobs:
       - name: Restore cargo tools
         if: steps.glyph-cache.outputs.cache-hit != 'true'
         id: cargo-cache
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: ~/.cargo/bin
           key: cargo-build-pbf-glyphs-v1
@@ -106,6 +106,12 @@ jobs:
           build_pbf_glyphs ttf raw
           ls raw
           python3 ../../scripts/street/flatten_glyphs.py raw ../glyphs
+      - name: Save cargo tools
+        if: steps.glyph-cache.outputs.cache-hit != 'true' && steps.cargo-cache.outputs.cache-hit != 'true' && hashFiles('~/.cargo/bin/build_pbf_glyphs') != ''
+        uses: actions/cache/save@v4
+        with:
+          path: ~/.cargo/bin
+          key: cargo-build-pbf-glyphs-v1
       - name: Save glyph cache
         if: steps.glyph-cache.outputs.cache-hit != 'true' && hashFiles('.map-data/glyphs/stacks.txt') != ''
         uses: actions/cache/save@v4
