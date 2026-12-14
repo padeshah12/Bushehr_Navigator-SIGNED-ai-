@@ -91,6 +91,12 @@ class MapController {
     fun cameraDescription(): String =
         map?.cameraPosition?.let { "lat=${it.target?.latitude} lon=${it.target?.longitude} zoom=${it.zoom}" } ?: "no-map"
 
+    fun cameraAt(latitude: Double, longitude: Double, zoom: Double): Boolean {
+        val c = map?.cameraPosition ?: return false
+        val t = c.target ?: return false
+        return Math.abs(t.latitude - latitude) < 1e-3 && Math.abs(t.longitude - longitude) < 1e-3 && Math.abs(c.zoom - zoom) < 0.05
+    }
+
     /** Frames the whole package area. */
     fun fitPackage() {
         val bounds = fitBounds ?: return

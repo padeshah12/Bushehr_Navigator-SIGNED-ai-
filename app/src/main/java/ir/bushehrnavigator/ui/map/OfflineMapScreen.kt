@@ -104,13 +104,18 @@ fun OfflineMapScreen(
     LaunchedEffect(loadState) {
         val intent = (context as? android.app.Activity)?.intent
         if (debuggable && loadState is MapLoadState.Ready && intent != null && intent.hasExtra("dbg_zoom")) {
-            kotlinx.coroutines.delay(1500)
-            controller.jumpTo(
-                intent.getDoubleExtra("dbg_lat", 0.0),
-                intent.getDoubleExtra("dbg_lon", 0.0),
-                intent.getDoubleExtra("dbg_zoom", 0.0)
-            )
-            kotlinx.coroutines.delay(2500)
+            val lat = intent.getDoubleExtra("dbg_lat", 0.0)
+            val lon = intent.getDoubleExtra("dbg_lon", 0.0)
+            val zoom = intent.getDoubleExtra("dbg_zoom", 0.0)
+            // A slow device can still be running the initial fit-to-package animation; keep jumping
+            // until the camera really stays where it was asked to be (the log below reports the truth).
+            for (attempt in 1..8) {
+                kotlinx.coroutines.delay(1500)
+                controller.jumpTo(lat, lon, zoom)
+                kotlinx.coroutines.delay(1500)
+                if (controller.cameraAt(lat, lon, zoom)) break
+            }
+            kotlinx.coroutines.delay(1500) // let tiles for the final view draw before the "final" line
             android.util.Log.i("BushehrDbg", "final " + controller.cameraDescription())
         }
     }
