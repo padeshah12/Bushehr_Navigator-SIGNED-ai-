@@ -297,7 +297,10 @@ crash = [l for l in log.splitlines() if "FATAL EXCEPTION" in l or ("AndroidRunti
 mbgl_err = [l for l in log.splitlines()
             if "Mbgl" in l and re.search(r"\bE/|rror|ailed|nable to", l) and "VkDevice" not in l]
 remote = [l for l in log.splitlines() if re.search(r"(?i)\b(https?|wss?)://", l) and "Mbgl" in l]
-network = [l for l in log.splitlines() if re.search(r"(?i)HttpRequest|Mbgl-HTTP|UnknownHost|ConnectException", l)]
+# Only this app and its map engine count; Google Play services on the emulator image retry its own
+# servers while offline, which says nothing about Bushehr Navigator.
+network = [l for l in log.splitlines()
+           if re.search(r"(?i)HttpRequest|Mbgl-HTTP|UnknownHost|ConnectException", l) and ("Mbgl" in l or PKG in l)]
 results["logcat"] = {"crash_lines": crash[:20], "mbgl_error_lines": mbgl_err[:40], "remote_request_lines": remote[:20],
                      "network_lines": network[:20]}
 check("no crash in the log", not crash, f"{len(crash)} lines")

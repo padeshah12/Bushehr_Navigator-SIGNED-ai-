@@ -43,13 +43,66 @@ rebuilding for that decision.
 3. `build_styles.py`, `assemble_package.py` (manifest, SHA-256 of every file), `verify_package.py` (report; hard failures stop the build).
 4. Debug APK with the package under `assets/map-bushehr/` (never committed), unit tests, emulator check, pre-release with APK + package + report.
 
-## What was verified
+## What was verified (CI run 49206919740, API 34 emulator, Airplane Mode + Wi-Fi + data off)
 
-Unit tests (including new glyph-manifest and glyph-style tests) pass. On an API 34 emulator with
-Airplane Mode on (`airplane_mode_on=1`, no route to 8.8.8.8): the package installs itself on first run
-(20.9 s, including full SHA-256 validation), the map draws province, city (z13, z15), village (z10),
-island and refinery-port views in light and dark, labels render with correct Arabic shaping, no crash,
-no MapLibre style/glyph/tile error and no remote URL in the log. Screenshots: branch `ci-screenshots-street`.
+| Check | Evidence |
+|---|---|
+| No route to the internet | `airplane_mode_on=1`; ping to 8.8.8.8 and DNS lookup of tile.openstreetmap.org both fail |
+| Bundled package installs and validates on first launch | 18.2 s; map screen names "نقشهٔ خیابانی استان بوشهر" |
+| Package survives closing the app | `tiles.pmtiles` listing (size 30,997,629 B, mtime) identical before/after; offline cold start 4.1 s, package named again after 6.8 s with no reinstall |
+| Each screenshot shows the place it claims | the app logs its own camera after the jump (`BushehrDbg final lat/lon/zoom`); the script compares it with the cited coordinate (±0.001°) and the requested zoom (±0.05) for every shot: 23/23 match |
+| No duplicate evidence | 23 screenshots, 23 distinct SHA-256 values (list in `results.json`); the script fails on any identical pair |
+| Interaction | zoom-in button, pan swipe, zoom-out button, live light→dark switch: 5 distinct frames, app alive |
+| Logs | no crash, no MapLibre style/glyph/tile error, no remote URL in the app's logs |
+
+Earlier run 49158745370 had a wrong Kangan coordinate (50.1411 E is in the Persian Gulf). The coordinate
+is now 27.83917 N, 52.06083 E (Wikipedia "Bandar Kangan"); the new screenshot shows "بندر کنگان / Bander Kangan".
+
+### Zoom evidence
+
+The tiles hold real data for zoom 0–14. Separate shots at z12, z13 and z14 exist for Bushehr
+(`02`, `03`, `04`), z12 and z14 for Kangan (`09`, `10`). **Zoom 15 (`05-…OVERZOOM-of-z14`) is the renderer
+enlarging z14 tiles; it adds no detail and is not evidence of independent data.**
+
+## Coverage report (`coverage-report.md/json`, from the tiles themselves)
+
+Each area is the Wikipedia coordinate (sources in `scripts/street/reference_places.py`); the nearest OSM
+place with the Persian name is found in the archive and its distance reported. All 12 were found within 0.9 km:
+
+| Area | OSM place found (distance) | z12 roads | z14 roads | z14 buildings | z14 POI |
+|---|---|---|---|---|---|
+| Bushehr | بوشهر (0.75 km) | 660 | 474 | 17 | 866 |
+| Borazjan | برازجان (0.85) | 651 | 415 | 16 | 577 |
+| Ganaveh | بندر گناوه (0.15) | 438 | 410 | 18 | 1606 |
+| Deylam | بندر دیلم (0.35) | 122 | 146 | 6 | 167 |
+| Kangan | بندر کنگان (0.36) | 696 | 427 | 4 | 384 |
+| Asaluyeh | عسلویه (0.47) | 497 | 220 | 6 | 178 |
+| Jam | جم (0.71) | 616 | 455 | 18 | 630 |
+| Dayyer | بندر دیر (0.30) | 309 | 129 | 2 | 153 |
+| Khormoj (coordinate from a map link) | خورموج (0.61) | 177 | 189 | 14 | 304 |
+| Ahram | اهرم (0.13) | 191 | 147 | 6 | 89 |
+| Bandar Rig (coordinate from a map link) | بندر ریگ (0.13) | 219 | 95 | 4 | 120 |
+| Shabankareh | شبانکاره (0.28) | 168 | 125 | 5 | 285 |
+
+Counts are features in the 3×3 tiles around the point. Low building counts (Kangan 4, Dayyer 2) are
+real: those areas are sparsely mapped as building polygons in OSM; roads and POIs are present.
+
+- Inter-city corridors (straight line between towns, a major road within ~7 km of each ~8 km sample): 9 of 10 pairs 100%; **Bushehr–Ganaveh 7/10** (the straight line crosses the coast; recorded as a warning, not hidden).
+- Villages: 60 random villages sampled; all 60 have roads at z14, 30 also have building polygons, none are empty.
+- Not a proof of completeness: OSM itself is incomplete in rural areas, and this report samples; it cannot find roads that are missing from OSM.
+
+## Release blockers
+
+1. **Province boundary (blocks final release).** OSM vs OCHA differ by 8.08% (symmetric difference), Hausdorff 10.95 km. No human GIS approval exists. The package stays `unapproved-candidate`; production builds refuse it; nothing here sets `BOUNDARY_AUDIT_APPROVED`. Cutting method: a rectangle around both boundaries plus 0.2°, so tiles include parts of Khuzestan, Fars, Kohgiluyeh and Boyer-Ahmad, Hormozgan and the Gulf.
+2. **ODbL review (blocks redistribution).** Data © OpenStreetMap contributors, ODbL 1.0; the attribution is shown on the map and recorded in the manifest. `license.redistributionReviewed = false`: nobody has reviewed ODbL obligations (share-alike for the published tile database, notice of changes) for distributing this APK or package. Treat the pre-release as internal.
+3. **Real-device validation (not blocking the package, blocks claims about speed).** Frame rate and a real phone have not been tested.
+
+## Installing on an Android phone
+
+1. Download `bushehr-navigator-street-debug.apk` from the pre-release (GitHub → Releases → `street-<run id>`).
+2. Open it on the phone and allow "install unknown apps" for the browser/file manager when asked (Android 8+).
+3. Start the app. The first start copies and validates the embedded package (about 20 s on the emulator; keep ~80 MB free). The map then works with no internet.
+4. Settings → Offline maps shows status, "full verify" and removal. The APK is a **debug** build: it is debuggable and only a debug build installs a package whose boundary is unapproved.
 
 ## Measurements and what they do not show
 

@@ -147,7 +147,8 @@ def main():
                 if f["props"].get("class") == "village":
                     for (px, py) in f.get("points", []):
                         plon, plat = tile_point_to_lonlat(10, x, y, px, py, f["extent"])
-                        villages.append((plon, plat, f["props"].get("name")))
+                        villages.append((round(plon, 4), round(plat, 4), f["props"].get("name")))
+    villages = sorted(set(villages))  # tile buffers repeat features across neighbouring tiles
     random.Random(2026).shuffle(villages)
     sample = villages[:60]
     v_roads = v_build = v_none = 0
@@ -157,7 +158,7 @@ def main():
         v_roads += bool(counts.get("transportation"))
         v_build += bool(counts.get("building"))
         v_none += not (counts.get("transportation") or counts.get("building"))
-    village_report = {"total_villages_z10": len(villages), "sampled": len(sample),
+    village_report = {"distinct_villages_z10": len(villages), "sampled": len(sample),
                       f"with_roads_z{pm.max_zoom}": v_roads, f"with_buildings_z{pm.max_zoom}": v_build,
                       "with_neither": v_none}
     if sample and v_none / len(sample) > 0.5:
