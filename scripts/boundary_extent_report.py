@@ -73,10 +73,10 @@ if Path(a.ocha_all).is_file():
     for f in json.load(open(a.ocha_all))["features"]:
         g = shape(f["geometry"])
         pr = f.get("properties") or {}
-        name = next((pr[k] for k in pr if k.lower() in ("adm1_en", "admin1name_en", "admin1name", "adm1name") and pr[k]), "?")
+        name = {k: v for k, v in pr.items() if "name" in k.lower() and v}
         part = g.intersection(rect).difference(ocha)
         if km2(part) > 1:
-            neigh.append({"province": name, "rectangle_area_outside_bushehr_km2": round(km2(part), 1)})
+            neigh.append({"province_name_fields": name, "rectangle_area_outside_bushehr_km2": round(km2(part), 1)})
     rep["ocha_admin1_overlapping_rectangle_outside_bushehr"] = sorted(
         neigh, key=lambda x: -x["rectangle_area_outside_bushehr_km2"])
 Path(a.out).write_text(json.dumps(rep, indent=2, ensure_ascii=False), encoding="utf-8")
