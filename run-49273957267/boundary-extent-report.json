@@ -237,23 +237,41 @@
   "note": "'Outside both' includes sea (the Gulf) and neighbouring provinces; the rectangle was chosen so that neither candidate is clipped, so no boundary decision is baked into the tiles.",
   "ocha_admin1_overlapping_rectangle_outside_bushehr": [
     {
-      "province": "?",
+      "province_name_fields": {
+        "adm0_name": "Iran (Islamic Republic of)"
+      },
       "rectangle_area_outside_bushehr_km2": 52621.2
     },
     {
-      "province": "?",
+      "province_name_fields": {
+        "adm1_name": "Fars",
+        "adm1_name1": "فارس",
+        "adm0_name": "Iran (Islamic Republic of)"
+      },
       "rectangle_area_outside_bushehr_km2": 46433.0
     },
     {
-      "province": "?",
+      "province_name_fields": {
+        "adm1_name": "Kohgiluyeh and Boyer-Ahmad",
+        "adm1_name1": "کهگیلویه و بویراحمد",
+        "adm0_name": "Iran (Islamic Republic of)"
+      },
       "rectangle_area_outside_bushehr_km2": 3425.5
     },
     {
-      "province": "?",
+      "province_name_fields": {
+        "adm1_name": "Khuzestan",
+        "adm1_name1": "خوزستان",
+        "adm0_name": "Iran (Islamic Republic of)"
+      },
       "rectangle_area_outside_bushehr_km2": 1903.5
     },
     {
-      "province": "?",
+      "province_name_fields": {
+        "adm1_name": "Hormozgan",
+        "adm1_name1": "هرمزگان",
+        "adm0_name": "Iran (Islamic Republic of)"
+      },
       "rectangle_area_outside_bushehr_km2": 632.6
     }
   ]
