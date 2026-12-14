@@ -1,0 +1,75 @@
+{
+  "candidate_properties": {
+    "name": "بوشهر‎",
+    "name:de": "Buschehr",
+    "name:en": "Bushehr",
+    "name:ja": "ブーシェフル",
+    "name:pl": "Buszehr",
+    "name:ru": "Бушир",
+    "name:uk": "Бушер",
+    "boundary": "administrative",
+    "wikidata": "Q132945",
+    "ISO3166-2": "IR-06",
+    "wikipedia": "en:Bushehr Province",
+    "admin_level": "4"
+  },
+  "reference_properties": {
+    "adm1_pcode": "IRN.003",
+    "adm1_name": "Bushehr",
+    "adm1_name1": "بوشهر",
+    "adm1_name2": null,
+    "adm1_name3": null,
+    "adm1_type": null,
+    "adm1_srcid": "IR003",
+    "adm0_pcode": "IRN",
+    "adm0_name": "Iran (Islamic Republic of)",
+    "adm0_name1": null,
+    "adm0_name2": null,
+    "adm0_name3": null,
+    "adm0_type": null,
+    "adm0_srcid": "242",
+    "version": 1,
+    "updated": null,
+    "valid_from": "2019-05-14",
+    "valid_to": null,
+    "lang": "en",
+    "lang1": "fa",
+    "lang2": null,
+    "lang3": null,
+    "area_sqkm": 22590.79289749807,
+    "level": 1
+  },
+  "candidate": {
+    "geometry_type": "MultiPolygon",
+    "valid": true,
+    "validity_reason": "Valid Geometry",
+    "parts": 5,
+    "area_km2": 23763.034,
+    "bounds_lonlat": [
+      50.04282,
+      27.312917000000002,
+      52.97089,
+      30.279341999999996
+    ]
+  },
+  "reference": {
+    "geometry_type": "MultiPolygon",
+    "valid": true,
+    "validity_reason": "Valid Geometry",
+    "parts": 7,
+    "area_km2": 22575.327,
+    "bounds_lonlat": [
+      50.11427390900002,
+      27.27431233599998,
+      52.943843300000026,
+      30.29496240100002
+    ]
+  },
+  "comparison": {
+    "symmetric_difference_km2": 1951.953,
+    "symmetric_difference_pct_of_union": 8.0842,
+    "hausdorff_distance_m": 10948.91,
+    "intersection_over_union": 0.919158
+  },
+  "warning": "This is a geometric comparison, not a legal boundary determination or satellite validation. Differences must be reviewed against authoritative records and dated imagery."
+}
