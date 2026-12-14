@@ -110,6 +110,8 @@ fun OfflineMapScreen(
                 intent.getDoubleExtra("dbg_lon", 0.0),
                 intent.getDoubleExtra("dbg_zoom", 0.0)
             )
+            kotlinx.coroutines.delay(2500)
+            android.util.Log.i("BushehrDbg", "final " + controller.cameraDescription())
         }
     }
 

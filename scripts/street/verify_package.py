@@ -17,12 +17,10 @@ sys.path.insert(0, str(Path(__file__).parent))
 from pmtiles_reader import PMTiles, decode_mvt, lonlat_to_tile, tileid_to_zxy  # noqa: E402
 
 # Cities that exist in Bushehr province. A real province package must have tiles at all of them.
-CITY_POINTS = {
-    "Bushehr": (50.8386, 28.9684), "Borazjan": (51.2166, 29.2667), "Kangan": (52.0632, 27.8375),
-    "Asaluyeh": (52.6119, 27.4767), "Genaveh": (50.5170, 29.5780), "Khormoj": (51.3908, 28.6563),
-    "Dayyer": (51.9380, 27.8420), "Jam": (52.3250, 27.8260), "Deylam": (50.1650, 30.0860),
-    "Kharg Island": (50.3190, 29.2590),
-}
+from reference_places import EXTRA_VIEWS, PLACES  # noqa: E402
+
+CITY_POINTS = {name: (v[1], v[0]) for name, v in PLACES.items()}  # name -> (lon, lat), cited coordinates
+CITY_POINTS.update({name: (lon, lat) for name, (lat, lon) in EXTRA_VIEWS.items()})
 PERSIAN = re.compile(r"[؀-ۿ]")
 REMOTE = re.compile(r"(?i)\b(https?|wss?|ftp)://")
 
@@ -114,7 +112,7 @@ def main():
     for layer in ("transportation", "transportation_name", "water", "place", "building", "landcover"):
         need(layer_hits[layer] > 0 or layer == "landcover", f"layer '{layer}' empty at city tiles z{pm.max_zoom}")
     need(sum(city_rows[c].get(f"z{pm.max_zoom}", {}) and city_rows[c][f"z{pm.max_zoom}"].get("transportation", 0)
-             for c in ("Bushehr", "Borazjan", "Kangan", "Genaveh")) > 50, "too few roads in the four main cities")
+             for c in ("Bushehr", "Borazjan", "Kangan", "Ganaveh")) > 50, "too few roads in the four main cities")
 
     # ---- places across the province at z10
     w, s, e, n = pm.bounds

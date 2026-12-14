@@ -137,8 +137,10 @@ jobs:
           set +e
           python3 scripts/street/verify_package.py dist/package/bushehr-street --report dist/report/package-report
           echo "VERIFY_RC=$?" >> "$GITHUB_ENV"
+          python3 scripts/street/coverage_report.py dist/package/bushehr-street --report dist/report/coverage-report
+          echo "COVERAGE_RC=$?" >> "$GITHUB_ENV"
           set -e
-          cat dist/report/package-report.md >> "$GITHUB_STEP_SUMMARY"
+          cat dist/report/package-report.md dist/report/coverage-report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Fail on a bad package
         if: env.VERIFY_RC != '0'
         run: |
@@ -175,6 +177,7 @@ jobs:
           sudo rm -rf /usr/local/lib/android/sdk/ndk /usr/local/share/powershell /usr/share/swift 2>/dev/null || true
           df -h / | tail -1
       - name: Emulator check (Airplane Mode, no network)
+        id: emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 34
@@ -202,11 +205,16 @@ jobs:
           cp -r "$d"/run-* . && git add run-* && git commit -qm "Street package run ${{ github.run_id }} (${{ github.sha }})"
           git push -f origin ci-shots-street:ci-screenshots-street
       - name: Release the APK and the package (no artifact quota involved)
-        if: success()
+        if: ${{ !cancelled() && steps.emulator.outcome == 'success' }}
         run: |
           cd dist/package && zip -qr ../bushehr-street-package.zip bushehr-street && cd ../..
           cp app/build/outputs/apk/debug/app-debug.apk dist/bushehr-navigator-street-debug.apk
           gh release create "street-${{ github.run_id }}" --prerelease --target "${{ github.sha }}" \
             --title "Bushehr street map build ${{ github.run_id }}" \
             --notes "Debug APK with the real Bushehr street package embedded. Boundary status: unapproved-candidate (not for production). See package-report.md." \
-            dist/bushehr-navigator-street-debug.apk dist/bushehr-street-package.zip dist/report/package-report.md dist/report/package-report.json
+            dist/bushehr-navigator-street-debug.apk dist/bushehr-street-package.zip dist/report/package-report.md dist/report/package-report.json dist/report/coverage-report.md dist/report/coverage-report.json
+      - name: Fail the job if the coverage report found hard gaps
+        if: ${{ !cancelled() && env.COVERAGE_RC != '0' }}
+        run: |
+          echo "::error title=Coverage gaps::coverage-report found hard failures; see the job summary and the release assets"
+          exit 1

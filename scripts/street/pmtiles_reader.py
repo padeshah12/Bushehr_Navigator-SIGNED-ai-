@@ -242,13 +242,41 @@ def _value(data):
     return None
 
 
+def _zigzag(n):
+    return (n >> 1) ^ -(n & 1)
+
+
+def _points(geometry):
+    """Decode a MVT point geometry to [(x, y)] in tile units."""
+    vals, out, x, y, i = _packed_varints(geometry), [], 0, 0, 0
+    while i < len(vals):
+        cmd, count = vals[i] & 7, vals[i] >> 3
+        i += 1
+        if cmd == 1:
+            for _ in range(count):
+                x += _zigzag(vals[i])
+                y += _zigzag(vals[i + 1])
+                i += 2
+                out.append((x, y))
+        else:
+            break
+    return out
+
+
+def tile_point_to_lonlat(z, tx, ty, x, y, extent=4096):
+    n = 1 << z
+    lon = (tx + x / extent) / n * 360.0 - 180.0
+    lat = math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * (ty + y / extent) / n))))
+    return lon, lat
+
+
 def decode_mvt(data):
-    """Return {layer: [{'type': int, 'props': dict}]}; geometry is not decoded."""
+    """Return {layer: [{'type': int, 'props': dict, 'points': [(x, y)] (type 1 only)}]}; extents in 'extent'."""
     layers = {}
     for num, _, body in _fields(data):
         if num != 3:
             continue
-        name, keys, values, feats = None, [], [], []
+        name, keys, values, feats, extent = None, [], [], [], 4096
         for n2, _, v2 in _fields(body):
             if n2 == 1:
                 name = v2.decode("utf-8")
@@ -258,15 +286,22 @@ def decode_mvt(data):
                 keys.append(v2.decode("utf-8"))
             elif n2 == 4:
                 values.append(_value(v2))
+            elif n2 == 5:
+                extent = v2
         out = []
         for f in feats:
-            gtype, tags = 0, []
+            gtype, tags, geom = 0, [], b""
             for n3, _, v3 in _fields(f):
                 if n3 == 3:
                     gtype = v3
                 elif n3 == 2:
                     tags = _packed_varints(v3)
+                elif n3 == 4:
+                    geom = v3
             props = {keys[tags[i]]: values[tags[i + 1]] for i in range(0, len(tags) - 1, 2)}
-            out.append({"type": gtype, "props": props})
+            item = {"type": gtype, "props": props, "extent": extent}
+            if gtype == 1:
+                item["points"] = _points(geom)
+            out.append(item)
         layers[name] = out
     return layers

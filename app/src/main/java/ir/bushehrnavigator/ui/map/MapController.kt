@@ -87,6 +87,10 @@ class MapController {
         map?.moveCamera(CameraUpdateFactory.newLatLngZoom(LatLng(latitude, longitude), zoom))
     }
 
+    /** Debug-only: where the camera really is, so emulator checks can prove which place a screenshot shows. */
+    fun cameraDescription(): String =
+        map?.cameraPosition?.let { "lat=${it.target?.latitude} lon=${it.target?.longitude} zoom=${it.zoom}" } ?: "no-map"
+
     /** Frames the whole package area. */
     fun fitPackage() {
         val bounds = fitBounds ?: return
