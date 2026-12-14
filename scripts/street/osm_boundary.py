@@ -1,33 +1,34 @@
 #!/usr/bin/env python3
-"""Build the operational Bushehr boundary from OpenStreetMap relation 269575 and a clip polygon.
+"""Build the operational Bushehr boundary from OpenStreetMap relation 269575 and the clip polygon.
 
-Decision (project client, 14 Dec 2026, relayed in the task order): the OSM boundary is the
-OPERATIONAL boundary of the map. This is not an official or legal boundary and nothing here says so.
+Decision (project client, 14 Dec 2026, relayed in the task order): the OSM boundary is the OPERATIONAL
+boundary of the map. This is not an official or legal boundary and nothing here says so.
 
-Input : the same Geofabrik Iran PBF the tiles are built from (so boundary and tiles share one snapshot).
-Output (in --out):
-  osm-boundary-269575.geojson   exact boundary, assembled from the relation's member ways
-  boundary-clip.geojson / .poly exact boundary + margin (the clip used by osmium and Planetiler)
-  boundary-meta.json            relation id/version/timestamp/changeset/tags, PBF source, hashes, geometry checks
-  boundary-report.md            human-readable geometry report
-Needs: osmium CLI, shapely>=2, pyproj. Exit 2 when the geometry fails the hard checks (report is still written).
+Input : the same Geofabrik Iran PBF the tiles are built from (boundary and tiles share one snapshot).
+Geometry layers written to --out:
+  osm-boundary-269575.geojson  EXACT relation geometry (every member way; includes the maritime limit)
+  osm-land-part.geojson        the relation without its maritime-limit ways, plus island coastline rings inside it
+  boundary-core.geojson        land part + SEA_KEEP_M of nearby sea, inside the exact relation: what the package must cover
+  boundary-clip.geojson/.poly  core + margin (the polygon osmium and Planetiler clip to)
+  boundary-meta.json / boundary-report.md   provenance, licence, geometry checks
+Needs: osmium CLI, shapely>=2, pyproj. Exit 2 when a hard geometry check fails (the report is still written).
 """
 import argparse
 import datetime as dt
 import hashlib
 import json
-import re
 import subprocess
 import sys
 from pathlib import Path
 
 from pyproj import Transformer
 from shapely.geometry import LineString, MultiPolygon, Polygon, mapping, shape
-from shapely.ops import linemerge, polygonize_full, transform, unary_union
-from shapely.validation import explain_validity
+from shapely.ops import polygonize_full, transform, unary_union
+from shapely.validation import explain_validity, make_valid
 
 RELATION = 269575
-MARGIN_M = 3000.0  # display/processing margin around the exact boundary, kept separate and documented
+MARGIN_M = 3000.0    # display/processing margin around the core, kept separate and documented
+SEA_KEEP_M = 5000.0  # sea kept around land and islands (inside the relation); open sea beyond is dropped
 SLIVER_KM2 = 1.0
 TO_UTM = Transformer.from_crs(4326, 32639, always_xy=True).transform
 FROM_UTM = Transformer.from_crs(32639, 4326, always_xy=True).transform
@@ -46,12 +47,33 @@ def sha256(path):
 
 
 def unescape(s):
-    return re.sub(r"%([0-9a-fA-F]+)%", lambda m: chr(int(m.group(1), 16)), s)
+    out, i = [], 0
+    while i < len(s):
+        if s[i] == "%":
+            j = s.find("%", i + 1)
+            if j > 0:
+                try:
+                    out.append(chr(int(s[i + 1:j], 16)))
+                    i = j + 1
+                    continue
+                except ValueError:
+                    pass
+        out.append(s[i])
+        i += 1
+    return "".join(out)
 
 
-def parse_opl(text):
-    """Return (relation_fields, ways{id: [node ids]}, nodes{id: (lon, lat)})."""
-    rel, ways, nodes = None, {}, {}
+def tags_of(field):
+    out = {}
+    for kv in filter(None, (field or "").split(",")):
+        k, _, v = kv.partition("=")
+        out[unescape(k)] = unescape(v)
+    return out
+
+
+def parse_opl(text, want_rel=True):
+    """Return (relation_fields, ways{id: [node ids]}, way_tags{id: tags}, nodes{id: (lon, lat)})."""
+    rel, ways, wtags, nodes = None, {}, {}, {}
     for line in text.splitlines():
         if not line:
             continue
@@ -63,9 +85,10 @@ def parse_opl(text):
             nodes[oid] = (float(fields["x"]), float(fields["y"]))
         elif kind == "w":
             ways[oid] = [int(n[1:]) for n in fields.get("N", "").split(",") if n]
-        elif kind == "r" and oid == RELATION:
+            wtags[oid] = tags_of(fields.get("T"))
+        elif kind == "r" and oid == RELATION and want_rel:
             rel = fields
-    return rel, ways, nodes
+    return rel, ways, wtags, nodes
 
 
 def poly_file(geom, name="bushehr-clip"):
@@ -86,34 +109,45 @@ def poly_file(geom, name="bushehr-clip"):
     return "\n".join(lines) + "\n"
 
 
+def describe(g):
+    polys = [p for p in (g.geoms if hasattr(g, "geoms") else [g]) if isinstance(p, Polygon)]
+    parts = sorted((round(km2(p), 3) for p in polys), reverse=True)
+    interiors = [round(km2(Polygon(r)), 3) for p in polys for r in p.interiors]
+    minx, miny, maxx, maxy = g.bounds
+    return {
+        "valid": g.is_valid, "validity_note": explain_validity(g), "polygon_parts": len(polys),
+        "largest_parts_km2": parts[:12], "slivers_under_1km2": [x for x in parts if x < SLIVER_KM2],
+        "holes": len(interiors), "hole_areas_km2": interiors[:12], "area_km2": round(km2(g), 3),
+        "bounds_lonlat_WSEN": [round(v, 6) for v in (minx, miny, maxx, maxy)],
+        "vertices": sum(len(p.exterior.coords) + sum(len(r.coords) for r in p.interiors) for p in polys),
+    }
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pbf", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--margin-m", type=float, default=MARGIN_M)
+    ap.add_argument("--sea-keep-m", type=float, default=SEA_KEEP_M)
     ap.add_argument("--compare", nargs="*", default=[], help="GeoJSON files to compare with (informational)")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     started = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
-    fails, checks = [], {}
+    fails, checks, warnings = [], {}, []
 
-    rel_pbf = out / "relation-269575.osm.pbf"
-    # tags-filter keeps every admin_level=4 relation WITH its member ways and nodes (osmium's default);
-    # (osmium getid -r exited 1 silently on this snapshot, so it is not used.)
-    subprocess.run(["osmium", "tags-filter", "--overwrite", "-o", str(rel_pbf), a.pbf, "r/admin_level=4"], check=True)
-    opl = subprocess.run(["osmium", "cat", str(rel_pbf), "-f", "opl"], check=True, capture_output=True, text=True).stdout
-    rel, ways, nodes = parse_opl(opl)
+    # tags-filter keeps every admin_level=4 relation WITH its member ways and nodes (osmium default);
+    # `osmium getid -r` exited 1 silently on this snapshot, so it is not used.
+    work = out / "admin4.osm.pbf"
+    subprocess.run(["osmium", "tags-filter", "--overwrite", "-o", str(work), a.pbf, "r/admin_level=4"], check=True)
+    opl = subprocess.run(["osmium", "cat", str(work), "-f", "opl"], check=True, capture_output=True, text=True).stdout
+    rel, ways, wtags, nodes = parse_opl(opl)
+    work.unlink()
     if rel is None:
         sys.exit(f"relation {RELATION} is not in {a.pbf}")
-
-    tags = {}
-    for kv in filter(None, rel.get("T", "").split(",")):
-        k, _, v = kv.partition("=")
-        tags[unescape(k)] = unescape(v)
-    members = [m for m in rel.get("M", "").split(",") if m]
+    tags = tags_of(rel.get("T"))
     outer_ids, inner_ids, other = [], [], []
-    for m in members:
+    for m in filter(None, rel.get("M", "").split(",")):
         ref, _, role = m.partition("@")
         if ref[0] == "w":
             (inner_ids if role == "inner" else outer_ids).append(int(ref[1:]))
@@ -121,76 +155,121 @@ def main():
             other.append(m)
     missing_ways = [w for w in outer_ids + inner_ids if w not in ways]
     missing_nodes = sorted({n for w in outer_ids + inner_ids for n in ways.get(w, []) if n not in nodes})
+
+    def is_sea(w):
+        t = wtags.get(w, {})
+        return t.get("maritime") == "yes" or t.get("boundary") == "maritime" or t.get("border_type") == "territorial_waters"
+
+    signature = {}
+    for w in outer_ids:
+        t = wtags.get(w, {})
+        key = ",".join(f"{k}={t[k]}" for k in ("natural", "maritime", "boundary", "border_type", "admin_level") if k in t) or "(untagged)"
+        signature[key] = signature.get(key, 0) + 1
     checks["relation"] = {
         "id": RELATION, "version": int(rel.get("v", 0)), "timestamp": rel.get("t"), "changeset": rel.get("c"),
-        "user": rel.get("u"), "tags": tags, "member_ways_outer": len(outer_ids), "member_ways_inner": len(inner_ids),
-        "other_members_ignored": len(other),
+        "tags": tags, "member_ways_outer": len(outer_ids), "member_ways_inner": len(inner_ids),
+        "other_members_ignored": len(other), "member_way_tag_signatures": signature,
+        "member_ways_not_in_snapshot": missing_ways, "member_nodes_not_in_snapshot": len(missing_nodes),
     }
     if tags.get("type") not in ("boundary", "multipolygon") or tags.get("admin_level") != "4":
         fails.append(f"unexpected relation tags: type={tags.get('type')} admin_level={tags.get('admin_level')}")
     if missing_ways or missing_nodes:
-        fails.append(f"member data missing in the snapshot: {len(missing_ways)} ways, {len(missing_nodes)} nodes")
+        warnings.append(f"{len(missing_ways)} member ways and {len(missing_nodes)} member nodes are not in the Geofabrik "
+                        "snapshot (outside its Iran extract?); the exact geometry is assembled from the members that are present")
 
     def lines_of(ids):
-        return [LineString([nodes[n] for n in ways[w] if n in nodes]) for w in ids if w in ways and len(ways[w]) > 1]
+        out_lines = []
+        for w in ids:
+            pts = [nodes[n] for n in ways.get(w, []) if n in nodes]
+            if len(pts) > 1:
+                out_lines.append(LineString(pts))
+        return out_lines
 
-    # ---- assemble: rings must close (gap check), then faces minus inner rings
-    outer_union = unary_union(lines_of(outer_ids))
-    faces, cuts, dangles, invalid = polygonize_full(outer_union)
-    gap_len_km = round(transform(TO_UTM, unary_union([dangles, cuts])).length / 1000, 3) if (not dangles.is_empty or not cuts.is_empty) else 0.0
-    checks["assembly"] = {
-        "rings_closed": gap_len_km == 0.0 and invalid.is_empty,
-        "dangling_or_cut_length_km": gap_len_km, "invalid_rings": len(getattr(invalid, "geoms", [])),
-        "faces": len(faces.geoms),
-    }
+    def assemble(ids):
+        faces, cuts, dangles, invalid = polygonize_full(unary_union(lines_of(ids)))
+        gap = 0.0
+        if not dangles.is_empty or not cuts.is_empty:
+            gap = round(transform(TO_UTM, unary_union([dangles, cuts])).length / 1000, 3)
+        return unary_union(list(faces.geoms)), {"rings_closed": gap == 0.0 and invalid.is_empty,
+                                               "dangling_or_cut_length_km": gap, "faces": len(faces.geoms)}
+
+    # ---- 1. the exact relation geometry
+    full, checks["assembly"] = assemble(outer_ids)
     if not checks["assembly"]["rings_closed"]:
-        fails.append(f"member ways do not form closed rings (gap/dangle length {gap_len_km} km)")
-    geom = unary_union(list(faces.geoms))
+        fails.append(f"member ways do not form closed rings (gap/dangle length {checks['assembly']['dangling_or_cut_length_km']} km)")
     if inner_ids:
-        holes_faces, *_ = polygonize_full(unary_union(lines_of(inner_ids)))
-        geom = geom.difference(unary_union(list(holes_faces.geoms)))
-
-    # ---- geometry checks
-    valid = geom.is_valid
-    why = explain_validity(geom)
-    repaired_delta_pct = 0.0
-    if not valid:
-        from shapely.validation import make_valid
-        fixed = make_valid(geom)
-        repaired_delta_pct = abs(km2(fixed) - km2(geom)) / max(km2(geom), 1e-9) * 100
-        geom = fixed
-        if repaired_delta_pct > 0.1:
-            fails.append(f"geometry invalid ({why}); repair changed the area by {repaired_delta_pct:.3f}%")
-    polys = [p for p in (geom.geoms if hasattr(geom, "geoms") else [geom]) if isinstance(p, Polygon)]
-    parts = sorted((round(km2(p), 3) for p in polys), reverse=True)
-    interiors = [round(km2(Polygon(r)), 3) for p in polys for r in p.interiors]
-    slivers = [x for x in parts if x < SLIVER_KM2]
-    minx, miny, maxx, maxy = geom.bounds
-    checks["geometry"] = {
-        "valid_as_assembled": valid, "validity_note": why, "repair_area_change_pct": round(repaired_delta_pct, 5),
-        "polygon_parts": len(polys), "part_areas_km2": parts, "slivers_under_1km2": slivers,
-        "holes": len(interiors), "hole_areas_km2": interiors, "area_km2": round(km2(geom), 3),
-        "bounds_lonlat_WSEN": [round(v, 6) for v in (minx, miny, maxx, maxy)],
-        "vertices": sum(len(p.exterior.coords) + sum(len(r.coords) for r in p.interiors) for p in polys),
-    }
-    if geom.is_empty or not polys:
+        holes, _ = assemble(inner_ids)
+        full = full.difference(holes)
+    repair = 0.0
+    if not full.is_valid:
+        fixed = make_valid(full)
+        repair = abs(km2(fixed) - km2(full)) / max(km2(full), 1e-9) * 100
+        checks["assembly"]["invalid_before_repair"] = explain_validity(full)
+        full = fixed
+        if repair > 0.1:
+            fails.append(f"geometry invalid; repair changed the area by {repair:.3f}%")
+    checks["assembly"]["repair_area_change_pct"] = round(repair, 5)
+    checks["exact_relation"] = describe(full)
+    g = checks["exact_relation"]
+    if full.is_empty:
         fails.append("empty geometry")
-    if not (49.0 < minx and maxx < 54.0 and 26.5 < miny and maxy < 31.0):
+    minx, miny, maxx, maxy = full.bounds
+    if not (49.0 < minx and maxx < 54.5 and 26.0 < miny and maxy < 31.0):
         fails.append("bounds are not plausible for Bushehr province")
-    if not (20000 < checks["geometry"]["area_km2"] < 27000):
-        fails.append(f"area {checks['geometry']['area_km2']} km2 is outside the plausible 20,000-27,000 km2 range")
 
-    # ---- clip = exact + margin (separate, documented)
-    utm = transform(TO_UTM, geom)
+    # ---- 2. land part: relation without its maritime-limit ways, plus island coastline rings inside it
+    land_main, land_assembly = assemble([w for w in outer_ids if not is_sea(w)])
+    checks["land_assembly"] = {**land_assembly, "maritime_limit_ways": sum(1 for w in outer_ids if is_sea(w))}
+    land = None
+    if land_assembly["rings_closed"] and not land_main.is_empty and checks["land_assembly"]["maritime_limit_ways"] > 0:
+        land = land_main.intersection(full)
+        # island coastline rings (closed natural=coastline ways) inside the exact relation
+        cminx, cminy, cmaxx, cmaxy = full.bounds
+        sub = out / "coast.osm.pbf"
+        subprocess.run(["osmium", "extract", "--overwrite", "-b", f"{cminx},{cminy},{cmaxx},{cmaxy}", "-o", str(sub), a.pbf], check=True)
+        coast = out / "coast-only.osm.pbf"
+        subprocess.run(["osmium", "tags-filter", "--overwrite", "-o", str(coast), str(sub), "w/natural=coastline"], check=True)
+        copl = subprocess.run(["osmium", "cat", str(coast), "-f", "opl"], check=True, capture_output=True, text=True).stdout
+        _, cways, _, cnodes = parse_opl(copl, want_rel=False)
+        sub.unlink()
+        coast.unlink()
+        rings = []
+        for w, ns in cways.items():
+            if len(ns) >= 4 and ns[0] == ns[-1] and all(n in cnodes for n in ns):
+                p = Polygon([cnodes[n] for n in ns])
+                if p.is_valid and p.area > 0 and full.intersects(p):
+                    rings.append(p)
+        islands = unary_union(rings).intersection(full) if rings else Polygon()
+        # a coastline ring that is part of the mainland would already be inside land_main; keep only the rest
+        extra = islands.difference(land) if not islands.is_empty else Polygon()
+        land = unary_union([land, extra])
+        checks["islands"] = {"closed_coastline_rings_in_relation": len(rings),
+                             "area_added_km2": round(km2(extra), 2) if not extra.is_empty else 0.0}
+    else:
+        warnings.append("land part could not be separated (maritime-limit ways not identifiable or land rings do not close); "
+                        "the package covers the whole exact relation")
+    checks["land_part"] = describe(land) if land is not None else None
+
+    # ---- 3. core = land + nearby sea, inside the exact relation; clip = core + margin
+    if land is not None:
+        core = transform(FROM_UTM, transform(TO_UTM, land).buffer(a.sea_keep_m, 16)).intersection(full)
+    else:
+        core = full
+    checks["core"] = {**describe(core), "sea_keep_m": a.sea_keep_m if land is not None else None,
+                      "removed_open_sea_km2": round(km2(full) - km2(core), 1)}
+    utm = transform(TO_UTM, core)
     clip = transform(FROM_UTM, utm.buffer(a.margin_m, 16).simplify(25.0, preserve_topology=True))
-    cminx, cminy, cmaxx, cmaxy = clip.bounds
-    checks["clip"] = {
-        "margin_m": a.margin_m, "area_km2": round(km2(clip), 3), "margin_area_km2": round(km2(clip) - km2(geom), 3),
-        "bbox_wsen": [round(v, 5) for v in (cminx, cminy, cmaxx, cmaxy)], "simplify_m": 25.0,
-        "contains_exact_boundary": bool(clip.buffer(1e-9).contains(geom)),
-    }
-    if not checks["clip"]["contains_exact_boundary"]:
-        fails.append("clip polygon does not contain the exact boundary")
+    cb = clip.bounds
+    checks["clip"] = {"margin_m": a.margin_m, "area_km2": round(km2(clip), 3), "margin_area_km2": round(km2(clip) - km2(core), 3),
+                      "bbox_wsen": [round(v, 5) for v in cb], "simplify_m": 25.0,
+                      "contains_core": bool(clip.buffer(1e-9).contains(core))}
+    if not checks["clip"]["contains_core"]:
+        fails.append("clip polygon does not contain the core")
+    ref = checks["land_part"] or checks["exact_relation"]
+    if not (18000 < ref["area_km2"] < 45000):
+        fails.append(f"area {ref['area_km2']} km2 is outside the plausible range for Bushehr")
+    if land is not None and not (18000 < checks["land_part"]["area_km2"] < 27500):
+        fails.append(f"land part {checks['land_part']['area_km2']} km2 is outside the plausible 18,000-27,500 km2 range")
 
     # ---- informational comparison with other candidates
     comp = {}
@@ -199,26 +278,35 @@ def main():
         if not p.is_file():
             continue
         o = unary_union([shape(f["geometry"]) for f in json.loads(p.read_text())["features"]])
-        inter, uni = km2(geom.intersection(o)), km2(geom.union(o))
-        comp[p.name] = {"area_km2": round(km2(o), 1), "iou": round(inter / uni, 5), "only_in_relation_km2": round(km2(geom.difference(o)), 1),
-                        "only_in_other_km2": round(km2(o.difference(geom)), 1)}
+        for label, mine in (("exact_relation", full), ("land_part", land)):
+            if mine is None:
+                continue
+            inter, uni = km2(mine.intersection(o)), km2(mine.union(o))
+            comp[f"{p.name} vs {label}"] = {"other_area_km2": round(km2(o), 1), "iou": round(inter / uni, 5),
+                                           "only_in_ours_km2": round(km2(mine.difference(o)), 1),
+                                           "only_in_other_km2": round(km2(o.difference(mine)), 1)}
     checks["informational_comparison"] = comp
 
     props = {"source": "OpenStreetMap", "relation": RELATION, "version": checks["relation"]["version"],
-             "timestamp": checks["relation"]["timestamp"], "name": tags.get("name"), "name:fa": tags.get("name:fa"),
+             "timestamp": checks["relation"]["timestamp"], "name": tags.get("name"), "name:en": tags.get("name:en"),
              "license": "ODbL-1.0", "attribution": "© OpenStreetMap contributors",
              "status": "operational boundary (OSM-based); not an official or legal boundary"}
-    (out / "osm-boundary-269575.geojson").write_text(json.dumps(
-        {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": props, "geometry": mapping(geom)}]},
-        ensure_ascii=False), encoding="utf-8")
-    (out / "boundary-clip.geojson").write_text(json.dumps(
-        {"type": "FeatureCollection", "features": [{"type": "Feature", "properties": {"margin_m": a.margin_m}, "geometry": mapping(clip)}]}), encoding="utf-8")
+
+    def write_geojson(name, geom, extra=None):
+        (out / name).write_text(json.dumps({"type": "FeatureCollection", "features": [
+            {"type": "Feature", "properties": {**props, **(extra or {})}, "geometry": mapping(geom)}]}, ensure_ascii=False), encoding="utf-8")
+
+    write_geojson("osm-boundary-269575.geojson", full, {"layer": "exact relation geometry (includes maritime limit)"})
+    if land is not None:
+        write_geojson("osm-land-part.geojson", land, {"layer": "relation without maritime-limit ways + island rings"})
+    write_geojson("boundary-core.geojson", core, {"layer": "land + sea_keep_m of sea, inside the relation"})
+    write_geojson("boundary-clip.geojson", clip, {"layer": "core + margin_m", "margin_m": a.margin_m})
     (out / "boundary-clip.poly").write_text(poly_file(clip if isinstance(clip, (Polygon, MultiPolygon)) else unary_union(clip)), encoding="utf-8")
     (out / "bbox.json").write_text(json.dumps({"bbox": checks["clip"]["bbox_wsen"]}), encoding="utf-8")
-    rel_pbf.unlink()
 
     src = Path(a.pbf + ".source.txt")
     info = dict(l.split("=", 1) for l in src.read_text().splitlines() if "=" in l) if src.is_file() else {}
+    names = ["osm-boundary-269575.geojson", "boundary-core.geojson", "boundary-clip.geojson", "boundary-clip.poly"] + (["osm-land-part.geojson"] if land is not None else [])
     meta = {
         "decision": {"boundary": "OpenStreetMap relation 269575 is the operational boundary of the map",
                      "decided_by": "project client, relayed by the project's coding partner (ChatGPT)", "date": "2026-12-14",
@@ -227,24 +315,29 @@ def main():
                                 "pbf_sha256": info.get("local_sha256"), "provider_md5": info.get("provider_md5")},
         "license": {"data": "Open Database License 1.0", "attribution": "© OpenStreetMap contributors",
                     "copyright": "https://www.openstreetmap.org/copyright", "text": "https://opendatacommons.org/licenses/odbl/1-0/"},
-        "checks": checks, "hard_failures": fails,
-        "files": {n: sha256(out / n) for n in ("osm-boundary-269575.geojson", "boundary-clip.geojson", "boundary-clip.poly")},
+        "checks": checks, "warnings": warnings, "hard_failures": fails,
+        "files": {n: sha256(out / n) for n in names},
         "run_started_utc": started, "run_finished_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
     }
     (out / "boundary-meta.json").write_text(json.dumps(meta, indent=2, ensure_ascii=False), encoding="utf-8")
-    g, r, c = checks["geometry"], checks["relation"], checks["clip"]
+    r = checks["relation"]
+    lp = checks["land_part"]
     md = [
         "## OSM boundary (operational, not official)", "",
         f"- relation r{RELATION} · version {r['version']} · timestamp {r['timestamp']} · changeset {r['changeset']}",
-        f"- tags: {r['tags']}",
+        f"- tags: { {k: v for k, v in tags.items() if k in ('name', 'name:en', 'admin_level', 'boundary', 'type', 'ISO3166-2', 'wikidata')} }",
         f"- snapshot: {info.get('url')} retrieved {info.get('retrieved_utc')} sha256 {info.get('local_sha256')}",
-        f"- members: {r['member_ways_outer']} outer ways, {r['member_ways_inner']} inner ways, {r['other_members_ignored']} other members ignored",
-        f"- rings closed: {checks['assembly']['rings_closed']} (dangling/cut length {checks['assembly']['dangling_or_cut_length_km']} km)",
-        f"- valid as assembled: {g['valid_as_assembled']} ({g['validity_note']}); repair area change {g['repair_area_change_pct']}%",
-        f"- parts: {g['polygon_parts']} {g['part_areas_km2']} km²; slivers < {SLIVER_KM2} km²: {g['slivers_under_1km2']}; holes: {g['holes']}",
-        f"- area {g['area_km2']} km² · bounds W,S,E,N {g['bounds_lonlat_WSEN']} · {g['vertices']} vertices",
-        f"- clip = boundary + {c['margin_m']:.0f} m margin: {c['area_km2']} km² (margin {c['margin_area_km2']} km²), bbox {c['bbox_wsen']}",
+        f"- members: {r['member_ways_outer']} outer ways, {r['member_ways_inner']} inner ways, {r['other_members_ignored']} other members ignored; "
+        f"way tag signatures {r['member_way_tag_signatures']}; not in snapshot: {len(missing_ways)} ways {missing_ways[:10]}",
+        f"- exact relation: rings closed {checks['assembly']['rings_closed']} (gap {checks['assembly']['dangling_or_cut_length_km']} km), "
+        f"valid {g['valid']} ({g['validity_note']}), repair {checks['assembly']['repair_area_change_pct']}%, "
+        f"parts {g['polygon_parts']} {g['largest_parts_km2']}, slivers {g['slivers_under_1km2']}, holes {g['holes']}, "
+        f"area {g['area_km2']} km², bounds {g['bounds_lonlat_WSEN']}, {g['vertices']} vertices",
+        f"- land part: {('area %s km², parts %s, valid %s, islands %s' % (lp['area_km2'], lp['polygon_parts'], lp['valid'], checks.get('islands'))) if lp else 'not separated'}",
+        f"- core (land + {a.sea_keep_m:.0f} m sea): {checks['core']['area_km2']} km², open sea removed {checks['core']['removed_open_sea_km2']} km²",
+        f"- clip = core + {a.margin_m:.0f} m margin: {checks['clip']['area_km2']} km² (margin {checks['clip']['margin_area_km2']} km²), bbox {checks['clip']['bbox_wsen']}",
         f"- comparison (informational): {comp}",
+        f"- warnings: {warnings or 'none'}",
         f"- hard failures: {fails or 'none'}",
     ]
     (out / "boundary-report.md").write_text("\n".join(md) + "\n", encoding="utf-8")

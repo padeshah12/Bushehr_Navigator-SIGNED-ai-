@@ -55,6 +55,16 @@ jobs:
         with:
           path: .map-data/tiles-cache
           key: street-tiles-polygon-${{ env.CACHE_VERSION }}-z${{ env.MAXZOOM }}-${{ hashFiles('scripts/street/build_tiles.sh', 'scripts/street/osm_boundary.py') }}-${{ inputs.cache_bust }}
+      - name: Restore the Geofabrik snapshot of the day (same-day reruns reuse it; md5 is re-checked)
+        id: pbf-day
+        run: echo "day=$(date -u +%F)" >> "$GITHUB_OUTPUT"
+      - name: Restore Iran PBF cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            .map-data/iran-latest.osm.pbf
+            .map-data/iran-latest.osm.pbf.md5
+          key: iran-pbf-${{ steps.pbf-day.outputs.day }}
       - name: Python deps for boundary tools
         run: pip install "shapely>=2,<3" "pyproj>=3.6"
       - name: Fetch OCHA reference (informational comparison only; failure is tolerated)
@@ -148,9 +158,10 @@ jobs:
           python3 scripts/street/coverage_report.py dist/package/bushehr-street --report dist/report/coverage-report
           echo "COVERAGE_RC=$?" >> "$GITHUB_ENV"
           B=.map-data/tiles-cache/boundary
-          cp "$B"/osm-boundary-269575.geojson "$B"/boundary-clip.geojson "$B"/boundary-clip.poly "$B"/boundary-meta.json "$B"/boundary-report.md dist/report/
+          cp "$B"/osm-boundary-269575.geojson "$B"/boundary-core.geojson "$B"/boundary-clip.geojson "$B"/boundary-clip.poly "$B"/boundary-meta.json "$B"/boundary-report.md dist/report/
+          cp "$B"/osm-land-part.geojson dist/report/ 2>/dev/null || true
           python3 scripts/street/boundary_clip_report.py dist/package/bushehr-street \
-            --boundary "$B/osm-boundary-269575.geojson" --clip "$B/boundary-clip.geojson" --report dist/report/boundary-clip-report
+            --boundary "$B/boundary-core.geojson" --clip "$B/boundary-clip.geojson" --report dist/report/boundary-clip-report
           echo "CLIP_RC=$?" >> "$GITHUB_ENV"
           python3 scripts/street/compare_reports.py docs/baselines/rect-street-run-49210897041 dist/report dist/report/old-vs-new.md
           set -e
@@ -226,7 +237,7 @@ jobs:
           gh release create "street-${{ github.run_id }}" --prerelease --target "${{ github.sha }}" \
             --title "Bushehr street map build ${{ github.run_id }}" \
             --notes "Debug APK with the real Bushehr street package embedded, clipped to the OSM-based OPERATIONAL boundary (relation 269575 + 3 km margin). Not an official or legal boundary. ODbL review pending, not for production. Data (c) OpenStreetMap contributors, ODbL 1.0." \
-            dist/bushehr-navigator-street-debug.apk dist/bushehr-street-package.zip dist/report/package-report.md dist/report/package-report.json dist/report/coverage-report.md dist/report/coverage-report.json dist/report/osm-boundary-269575.geojson dist/report/boundary-meta.json dist/report/boundary-report.md dist/report/boundary-clip-report.md dist/report/boundary-clip-report.json dist/report/old-vs-new.md
+            dist/bushehr-navigator-street-debug.apk dist/bushehr-street-package.zip dist/report/package-report.md dist/report/package-report.json dist/report/coverage-report.md dist/report/coverage-report.json dist/report/osm-boundary-269575.geojson dist/report/boundary-core.geojson dist/report/boundary-meta.json dist/report/boundary-report.md dist/report/boundary-clip-report.md dist/report/boundary-clip-report.json dist/report/old-vs-new.md
       - name: Fail the job if the coverage report found hard gaps
         if: ${{ !cancelled() && env.COVERAGE_RC != '0' }}
         run: |
