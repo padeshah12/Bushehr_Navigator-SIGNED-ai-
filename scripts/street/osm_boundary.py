@@ -14,6 +14,7 @@ Geometry layers written to --out:
 Needs: osmium CLI, shapely>=2, pyproj. Exit 2 when a hard geometry check fails (the report is still written).
 """
 import argparse
+import time
 import datetime as dt
 import hashlib
 import json
@@ -123,6 +124,13 @@ def describe(g):
     }
 
 
+T0 = time.time()
+
+
+def log(msg):
+    print(f"[{time.time() - T0:7.1f}s] {msg}", flush=True)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--pbf", required=True)
@@ -141,7 +149,9 @@ def main():
     work = out / "admin4.osm.pbf"
     subprocess.run(["osmium", "tags-filter", "--overwrite", "-o", str(work), a.pbf, "r/admin_level=4"], check=True)
     opl = subprocess.run(["osmium", "cat", str(work), "-f", "opl"], check=True, capture_output=True, text=True).stdout
+    log(f"admin4 opl {len(opl) // 1_000_000} MB")
     rel, ways, wtags, nodes = parse_opl(opl)
+    log(f"parsed {len(ways)} ways {len(nodes)} nodes")
     work.unlink()
     if rel is None:
         sys.exit(f"relation {RELATION} is not in {a.pbf}")
@@ -209,6 +219,7 @@ def main():
         if repair > 0.1:
             fails.append(f"geometry invalid; repair changed the area by {repair:.3f}%")
     checks["assembly"]["repair_area_change_pct"] = round(repair, 5)
+    log("exact relation assembled")
     checks["exact_relation"] = describe(full)
     g = checks["exact_relation"]
     if full.is_empty:
@@ -233,7 +244,9 @@ def main():
         coast = out / "coast-only.osm.pbf"
         subprocess.run(["osmium", "tags-filter", "--overwrite", "-o", str(coast), str(sub), "w/natural=coastline"], check=True)
         copl = subprocess.run(["osmium", "cat", str(coast), "-f", "opl"], check=True, capture_output=True, text=True).stdout
+        log(f"coast opl {len(copl) // 1_000_000} MB")
         _, cways, _, cnodes = parse_opl(copl, want_rel=False)
+        log(f"coast ways {len(cways)} nodes {len(cnodes)}")
         sub.unlink()
         coast.unlink()
         lines, samples = [], []  # samples: (left point, right point)
@@ -254,7 +267,9 @@ def main():
                 samples.append((Point(mx + nx, my + ny), Point(mx - nx, my - ny)))
         clipped = [l.intersection(frame) for l in lines]
         net = unary_union(clipped + [frame.exterior])
+        log(f"noded {len(clipped)} coast lines; polygonizing")
         faces, cuts, dangles, _inv = polygonize_full(net)
+        log(f"{len(faces.geoms)} faces")
         facelist = list(faces.geoms)
         tree = STRtree(facelist)
         votes = [[0, 0] for _ in facelist]
@@ -266,7 +281,9 @@ def main():
         land_faces = [f for f, (l, r) in zip(facelist, votes) if l > r]
         contested = sum(1 for l, r in votes if l and r and min(l, r) > 0.1 * max(l, r))
         landmass = unary_union(land_faces) if land_faces else Polygon()
+        log("votes done; intersecting landmass with relation")
         land = landmass.intersection(full)
+        log("land derived")
         checks["coastline_landmass"] = {"coastline_ways_in_frame": len(lines), "faces": len(facelist), "land_faces": len(land_faces),
                                         "faces_with_conflicting_votes": contested,
                                         "dangling_coastline_km": round(transform(TO_UTM, dangles).length / 1000, 2) if not dangles.is_empty else 0.0}
@@ -286,7 +303,9 @@ def main():
 
     # ---- 3. core = land + nearby sea, inside the exact relation; clip = core + margin
     if land is not None:
-        core = transform(FROM_UTM, transform(TO_UTM, land).buffer(a.sea_keep_m, 16)).intersection(full)
+        log("buffering land")
+        core = transform(FROM_UTM, transform(TO_UTM, land).simplify(20.0).buffer(a.sea_keep_m, 8)).intersection(full)
+        log("core done")
     else:
         core = full
     checks["core"] = {**describe(core), "sea_keep_m": a.sea_keep_m if land is not None else None,

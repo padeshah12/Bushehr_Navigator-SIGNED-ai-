@@ -1,0 +1,68 @@
+name: Bushehr OSM boundary polygon (fast check)
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/bushehr-street-map]
+    paths:
+      - 'scripts/street/osm_boundary.py'
+      - 'scripts/download-iran-osm.sh'
+      - '.github/workflows/boundary-polygon.yml'
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  boundary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          pip install "shapely>=2,<3" "pyproj>=3.6"
+      - name: Restore Iran PBF
+        id: pbf
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .map-data/iran-latest.osm.pbf
+            .map-data/iran-latest.osm.pbf.md5
+          key: iran-pbf-${{ github.run_id }}
+          restore-keys: iran-pbf-
+      - name: Download (skipped when the cached file matches the provider's md5)
+        run: bash scripts/download-iran-osm.sh
+      - name: Save Iran PBF
+        if: steps.pbf.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .map-data/iran-latest.osm.pbf
+            .map-data/iran-latest.osm.pbf.md5
+          key: iran-pbf-${{ github.run_id }}
+      - name: Fetch OCHA reference (informational; failure tolerated)
+        continue-on-error: true
+        run: SKIP_OVERPASS=1 python scripts/fetch-boundary-sources.py
+      - name: Build boundary layers and run geometry checks
+        run: |
+          echo "start $(date -u +%FT%TZ)" | tee -a "$GITHUB_STEP_SUMMARY"
+          set +e
+          timeout 1500 python scripts/street/osm_boundary.py --pbf .map-data/iran-latest.osm.pbf --out out-boundary \
+            --compare data/boundaries/bushehr-osm-admin4.geojson data/boundaries/ocha-bushehr-admin1.geojson
+          echo "RC=$?" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "end $(date -u +%FT%TZ)" | tee -a "$GITHUB_STEP_SUMMARY"
+          cat out-boundary/boundary-report.md >> "$GITHUB_STEP_SUMMARY" 2>/dev/null || true
+      - name: Publish layers to branch ci-boundary-reports
+        if: always()
+        run: |
+          set -e
+          d=/tmp/pub/polygon-${{ github.run_id }}; mkdir -p $d
+          cp -f out-boundary/*.geojson out-boundary/*.poly out-boundary/boundary-meta.json out-boundary/boundary-report.md $d/ 2>/dev/null || true
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git fetch origin ci-boundary-reports 2>/dev/null && git checkout -B ci-boundary-reports FETCH_HEAD || git checkout --orphan ci-boundary-reports
+          git rm -rf . >/dev/null 2>&1 || true
+          cp -r $d .
+          git add polygon-${{ github.run_id }}
+          git commit -m "boundary polygon layers run ${{ github.run_id }}" && git push origin ci-boundary-reports
