@@ -14,7 +14,8 @@ on:
     paths:
       - 'scripts/street/**'
       - 'scripts/download-iran-osm.sh'
-      - 'data/boundaries/bushehr-osm-admin4.geojson'
+      - 'scripts/fetch-boundary-sources.py'
+      - 'docs/baselines/**'
       - 'app/**'
       - '.github/workflows/street-package.yml'
 
@@ -53,12 +54,19 @@ jobs:
         uses: actions/cache/restore@v4
         with:
           path: .map-data/tiles-cache
-          key: street-tiles-${{ env.CACHE_VERSION }}-z${{ env.MAXZOOM }}-${{ hashFiles('scripts/street/build_tiles.sh', 'scripts/street/province_bbox.py', 'data/boundaries/bushehr-osm-admin4.geojson') }}-${{ inputs.cache_bust }}
-      - name: Build tiles (OSM -> Planetiler -> PMTiles)
+          key: street-tiles-polygon-${{ env.CACHE_VERSION }}-z${{ env.MAXZOOM }}-${{ hashFiles('scripts/street/build_tiles.sh', 'scripts/street/osm_boundary.py') }}-${{ inputs.cache_bust }}
+      - name: Python deps for boundary tools
+        run: pip install "shapely>=2,<3" "pyproj>=3.6"
+      - name: Fetch OCHA reference (informational comparison only; failure is tolerated)
+        continue-on-error: true
+        run: SKIP_OVERPASS=1 python scripts/fetch-boundary-sources.py
+      - name: Build tiles (OSM relation 269575 clip -> Planetiler -> PMTiles)
         if: steps.tiles-cache.outputs.cache-hit != 'true'
         run: |
+          echo "tiles build start $(date -u +%FT%TZ)" | tee -a "$GITHUB_STEP_SUMMARY"
           sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
           bash scripts/street/build_tiles.sh
+          echo "tiles build end $(date -u +%FT%TZ)" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Save tile cache
         if: steps.tiles-cache.outputs.cache-hit != 'true' && hashFiles('.map-data/tiles-cache/bushehr.pmtiles') != ''
         uses: actions/cache/save@v4
@@ -139,10 +147,16 @@ jobs:
           echo "VERIFY_RC=$?" >> "$GITHUB_ENV"
           python3 scripts/street/coverage_report.py dist/package/bushehr-street --report dist/report/coverage-report
           echo "COVERAGE_RC=$?" >> "$GITHUB_ENV"
+          B=.map-data/tiles-cache/boundary
+          cp "$B"/osm-boundary-269575.geojson "$B"/boundary-clip.geojson "$B"/boundary-clip.poly "$B"/boundary-meta.json "$B"/boundary-report.md dist/report/
+          python3 scripts/street/boundary_clip_report.py dist/package/bushehr-street \
+            --boundary "$B/osm-boundary-269575.geojson" --clip "$B/boundary-clip.geojson" --report dist/report/boundary-clip-report
+          echo "CLIP_RC=$?" >> "$GITHUB_ENV"
+          python3 scripts/street/compare_reports.py docs/baselines/rect-street-run-49210897041 dist/report dist/report/old-vs-new.md
           set -e
-          cat dist/report/package-report.md dist/report/coverage-report.md >> "$GITHUB_STEP_SUMMARY"
-      - name: Fail on a bad package
-        if: env.VERIFY_RC != '0'
+          cat dist/report/boundary-report.md dist/report/boundary-clip-report.md dist/report/old-vs-new.md dist/report/package-report.md dist/report/coverage-report.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Fail on a bad package or a bad clip
+        if: env.VERIFY_RC != '0' || env.CLIP_RC != '0'
         run: |
           echo "package verification failed; see the report above"
           cat dist/report/package-report.json | head -120
@@ -211,8 +225,8 @@ jobs:
           cp app/build/outputs/apk/debug/app-debug.apk dist/bushehr-navigator-street-debug.apk
           gh release create "street-${{ github.run_id }}" --prerelease --target "${{ github.sha }}" \
             --title "Bushehr street map build ${{ github.run_id }}" \
-            --notes "Debug APK with the real Bushehr street package embedded. Boundary status: unapproved-candidate (not for production). See package-report.md." \
-            dist/bushehr-navigator-street-debug.apk dist/bushehr-street-package.zip dist/report/package-report.md dist/report/package-report.json dist/report/coverage-report.md dist/report/coverage-report.json
+            --notes "Debug APK with the real Bushehr street package embedded, clipped to the OSM-based OPERATIONAL boundary (relation 269575 + 3 km margin). Not an official or legal boundary. ODbL review pending, not for production. Data (c) OpenStreetMap contributors, ODbL 1.0." \
+            dist/bushehr-navigator-street-debug.apk dist/bushehr-street-package.zip dist/report/package-report.md dist/report/package-report.json dist/report/coverage-report.md dist/report/coverage-report.json dist/report/osm-boundary-269575.geojson dist/report/boundary-meta.json dist/report/boundary-report.md dist/report/boundary-clip-report.md dist/report/boundary-clip-report.json dist/report/old-vs-new.md
       - name: Fail the job if the coverage report found hard gaps
         if: ${{ !cancelled() && env.COVERAGE_RC != '0' }}
         run: |

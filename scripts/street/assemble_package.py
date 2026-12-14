@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Assemble the installable package directory (manifest.json + tiles + styles + glyphs).
 
-The manifest records what is TRUE about this package. In particular the boundary stays
-`unapproved-candidate` and `redistributionReviewed` stays false: this script never approves a
-boundary and never reads BOUNDARY_AUDIT_APPROVED.
+The manifest records what is TRUE about this package. The boundary is the client-decided OPERATIONAL
+boundary from OSM relation 269575 ("operational-osm"): it is NOT official or legal, and this script never
+sets "approved" or reads BOUNDARY_AUDIT_APPROVED. `redistributionReviewed` stays false until a licence review is recorded.
 """
 import argparse
 import datetime as dt
@@ -69,8 +69,8 @@ def main():
         "coverage": {
             "kind": "province",
             "description": (
-                "OpenStreetMap vector tiles (OpenMapTiles schema) for a rectangle around Bushehr "
-                "province, margin included. Cut by rectangle, not by an approved boundary."
+                "OpenStreetMap vector tiles (OpenMapTiles schema) clipped to the OSM-based operational "
+                "boundary of Bushehr province plus a 3 km margin."
             ),
         },
         "bounds": [round(w, 7), round(s, 7), round(e, 7), round(n, 7)],
@@ -93,11 +93,13 @@ def main():
             "files": [{"file": g.name, "sha256": sha256(out / g.name)} for g in glyph_files],
         },
         "boundary": {
-            "status": "unapproved-candidate",
-            "source": "data/boundaries/bushehr-osm-admin4.geojson",
-            "auditReport": "data/boundaries/audits/2026-12-11-ocha-osm-comparison.json",
-            "note": "OSM and OCHA boundaries differ by 8.08%; awaiting human GIS review. Tiles are cut by a "
-                    "rectangle that contains both, so no boundary decision is baked into the data.",
+            "status": "operational-osm",
+            "source": (lambda r: f"OpenStreetMap relation {r['id']} v{r['version']} ({r['timestamp']}); "
+                                 f"Geofabrik Iran snapshot retrieved {prov['boundary']['osm_source_snapshot']['retrieved_utc']}; "
+                                 f"geometry sha256 {prov['boundary']['files']['osm-boundary-269575.geojson']}")(prov["boundary"]["checks"]["relation"]),
+            "auditReport": "docs/BOUNDARY_QA.md",
+            "note": "Operational boundary based on OSM relation 269575, chosen by the project client on 2026-12-14. "
+                    "Not an official or legal boundary. Tiles are clipped to this polygon plus a 3 km margin.",
         },
         "license": {
             "dataLicense": "ODbL-1.0",

@@ -244,6 +244,8 @@ private fun SheetPeek(mapPackage: InstalledPackage?, status: MapPackageStatus?, 
             val coverage = when {
                 manifest.coverageKind == CoverageKind.SAMPLE -> "نمونهٔ آزمایشی، بدون جاده و مکان"
                 manifest.readiness == ir.bushehrnavigator.map.pack.ProductionReadiness.READY -> "پوشش استان"
+                manifest.boundary.status == ir.bushehrnavigator.map.pack.BoundaryStatus.OPERATIONAL_OSM ->
+                    "پوشش استان · مرز عملیاتی OSM"
                 else -> "پوشش استان · مرز در انتظار تأیید GIS"
             }
             (manifest.nameFa ?: manifest.name) to "نسخهٔ ${manifest.version} · داده ${manifest.dataDate} · $coverage"

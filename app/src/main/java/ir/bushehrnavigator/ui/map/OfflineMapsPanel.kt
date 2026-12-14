@@ -105,6 +105,7 @@ private fun PackageDetails(pkg: InstalledPackage) {
         "مرز استان",
         when (manifest.boundary.status) {
             BoundaryStatus.UNAPPROVED_CANDIDATE -> "تأییدنشده؛ در انتظار بررسی GIS"
+            BoundaryStatus.OPERATIONAL_OSM -> "مرز عملیاتی بر پایهٔ OpenStreetMap؛ رسمی یا حقوقی نیست"
             BoundaryStatus.APPROVED -> "تأییدشده"
         }
     )

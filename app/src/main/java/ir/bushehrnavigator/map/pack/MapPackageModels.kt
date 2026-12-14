@@ -27,6 +27,12 @@ enum class BoundaryStatus(val wire: String) {
     /** OSM-derived candidate that has not passed the independent GIS review. */
     UNAPPROVED_CANDIDATE("unapproved-candidate"),
 
+    /**
+     * The project client decided to use the OpenStreetMap province relation as the operational
+     * boundary. It is NOT an official or legal boundary and is not an approval.
+     */
+    OPERATIONAL_OSM("operational-osm"),
+
     /** A human reviewed the boundary audit and approved it. Declared by the package builder. */
     APPROVED("approved");
 
@@ -125,7 +131,7 @@ data class MapPackageManifest(
     val readiness: ProductionReadiness
         get() = when {
             coverageKind == CoverageKind.SAMPLE -> ProductionReadiness.SAMPLE_ONLY
-            boundary.status != BoundaryStatus.APPROVED -> ProductionReadiness.BOUNDARY_UNAPPROVED
+            boundary.status == BoundaryStatus.UNAPPROVED_CANDIDATE -> ProductionReadiness.BOUNDARY_UNAPPROVED
             !license.redistributionReviewed -> ProductionReadiness.LICENSE_UNREVIEWED
             else -> ProductionReadiness.READY
         }
