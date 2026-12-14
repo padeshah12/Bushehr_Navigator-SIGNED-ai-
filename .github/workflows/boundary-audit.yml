@@ -5,10 +5,13 @@ on:
     paths:
       - 'data/boundaries/*.geojson'
       - 'scripts/audit-bushehr-boundary.py'
+      - 'scripts/boundary_extent_report.py'
       - 'scripts/fetch-boundary-sources.py'
       - 'scripts/convert-osm-places.py'
       - 'scripts/test-convert-osm-places.py'
       - '.github/workflows/boundary-audit.yml'
+permissions:
+  contents: write
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -29,12 +32,29 @@ jobs:
           --candidate data/boundaries/bushehr-osm-admin4.geojson
           --reference data/boundaries/ocha-bushehr-admin1.geojson
           --report bushehr-boundary-audit.json
+      - name: Extent of the package rectangle against both boundaries (documentation only)
+        run: |
+          python scripts/boundary_extent_report.py --out boundary-extent-report.json | tee extent.txt
+      - name: Publish boundary reports to a branch (artifact quota is unreliable)
+        if: always()
+        run: |
+          set -e
+          mkdir -p /tmp/pub/run-${{ github.run_id }}
+          cp -f bushehr-boundary-audit.json boundary-extent-report.json data/boundaries/sources.json /tmp/pub/run-${{ github.run_id }}/ 2>/dev/null || true
+          git config user.name "ci"; git config user.email "ci@users.noreply.github.com"
+          git fetch origin ci-boundary-reports 2>/dev/null && git checkout -B ci-boundary-reports FETCH_HEAD || git checkout --orphan ci-boundary-reports
+          git rm -rf . >/dev/null 2>&1 || true
+          cp -r /tmp/pub/run-${{ github.run_id }} .
+          git add run-${{ github.run_id }}
+          git commit -m "boundary reports run ${{ github.run_id }}" && git push origin ci-boundary-reports
       - uses: actions/upload-artifact@v4
+        continue-on-error: true
         if: always()
         with:
           name: bushehr-boundary-audit-and-sources
           path: |
             bushehr-boundary-audit.json
+            boundary-extent-report.json
             data/boundaries/ocha-bushehr-admin1.geojson
             data/boundaries/bushehr-osm-admin4.geojson
             data/boundaries/sources.json

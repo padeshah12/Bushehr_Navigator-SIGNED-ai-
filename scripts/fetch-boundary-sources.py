@@ -103,6 +103,18 @@ if len(matches) != 1:
         f"Expected exactly one Bushehr Admin-1 feature, found {len(matches)}; inspect OCHA field names and levels."
     )
 
+# All Admin-1 polygons, only so the extent report can name the neighbouring provinces the rectangle cuts into.
+admin1_all = []
+for feature in features:
+    properties = feature.get("properties") or {}
+    props = {normalized_key(key): value for key, value in properties.items()}
+    admin2_values = [v for k, v in props.items() if k in ("admin2name", "admin2name1", "admin2name2", "adm2name")]
+    if all(v in (None, "") for v in admin2_values):
+        admin1_all.append(feature)
+(OUT / "ocha-iran-admin1-all.geojson").write_text(
+    json.dumps({"type": "FeatureCollection", "features": admin1_all}, ensure_ascii=False), encoding="utf-8"
+)
+
 ocha = {
     "type": "FeatureCollection",
     "name": "OCHA COD-AB Iran Admin 1 — Bushehr",
