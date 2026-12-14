@@ -99,7 +99,19 @@ def main():
     fails, checks = [], {}
 
     rel_pbf = out / "relation-269575.osm.pbf"
-    subprocess.run(["osmium", "getid", "-r", "--overwrite", "-o", str(rel_pbf), a.pbf, f"r{RELATION}"], check=True)
+    got = subprocess.run(["osmium", "getid", "-r", "--overwrite", "-o", str(rel_pbf), a.pbf, f"r{RELATION}"],
+                         capture_output=True, text=True)
+    print("osmium getid rc", got.returncode, "stdout:", got.stdout.strip(), "stderr:", got.stderr.strip(), flush=True)
+    if got.returncode != 0 or not rel_pbf.is_file():
+        # Diagnose: is relation 269575 in this snapshot at all? List the admin_level=4 relations that are.
+        cand = out / "admin4-candidates.osm.pbf"
+        subprocess.run(["osmium", "tags-filter", "--overwrite", "-o", str(cand), a.pbf, "r/admin_level=4"], check=False)
+        listing = subprocess.run(["osmium", "cat", str(cand), "-f", "opl"], capture_output=True, text=True).stdout
+        rows = [l.split(" ")[0] + " " + " ".join(p for p in l.split(" ") if p[:1] in "vt" and p[:1] != "") for l in listing.splitlines() if l.startswith("r")]
+        names = [l[:600] for l in listing.splitlines() if l.startswith("r") and "name:en=Bushehr" in l or "Bushehr" in l and l.startswith("r")]
+        (out / "relation-search.txt").write_text("\n".join(names) or "\n".join(rows), encoding="utf-8")
+        print("admin_level=4 relations mentioning Bushehr in this snapshot:\n" + "\n".join(names[:5]), flush=True)
+        sys.exit(f"relation {RELATION} could not be extracted from {a.pbf}; see lines above")
     opl = subprocess.run(["osmium", "cat", str(rel_pbf), "-f", "opl"], check=True, capture_output=True, text=True).stdout
     rel, ways, nodes = parse_opl(opl)
     if rel is None:
