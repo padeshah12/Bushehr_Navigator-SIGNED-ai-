@@ -110,3 +110,16 @@ Files: `scripts/boundary_extent_report.py`; the JSON is on branch `ci-boundary-r
 1. A GIS reviewer obtains the official province limits from NCC / the Ministry of Interior (or confirms in writing that OCHA or OSM is acceptable) and records name, date, licence and checksum.
 2. The reviewer explains the discrepancy areas above.
 3. Only then the builder is changed to clip and `boundary.status` is set, with the reviewer's document attached to the PR.
+
+
+## Decision of 14 Dec 2026: OSM relation 269575 is the operational boundary
+
+The project client decided that OSM relation 269575 is the operational boundary of the map and that no further human approval is awaited.
+The earlier sections of this file (comparison with OCHA, the release gate) remain as history. This decision is recorded as what it is:
+
+- `boundary.status = operational-osm` (not `approved`); no approval variable is set; the status is **not** a claim of an official or legal boundary.
+- Source: OSM relation 269575 v84 (2026-09-28T12:32:16Z) taken from the same Geofabrik snapshot as the tiles (retrieved 2026-12-14, SHA-256 `2b5fb467…ad4389`), assembled by `scripts/street/osm_boundary.py`.
+- Geometry: valid, rings closed, 1 polygon, 42,835.8 km² including the maritime limit. The land part derived from OSM coastline is 22,654.8 km² (IoU 0.992 with OCHA, 0.921 with the older third-party OSM-derived file).
+- The package is clipped to land + 5 km of sea + 3 km margin (`boundary-clip.poly`); see `docs/OFFLINE_STREET_PACKAGE.md` for the layers, tile-level check and ODbL notes.
+- The ODbL review is still open (`redistributionReviewed = false`).
+- Evidence: CI runs 49403189948 (boundary layers, 33 s) and 49403189788 (package, tests, emulator); files in release `street-49403189788` and branch `ci-boundary-reports`.

@@ -1,18 +1,20 @@
 # Offline street package — Bushehr province
 
-Status: **built, verified on an emulator in Airplane Mode, boundary NOT approved.** This is a real
-OpenStreetMap street map, not a sample. It is installable in debug builds only; production builds
-refuse it until a human approves the province boundary and the licence review is recorded.
+Status: **built and verified on an emulator in Airplane Mode; clipped to the OSM-based OPERATIONAL boundary.**
+This is a real OpenStreetMap street map, not a sample. The boundary is the one the project client chose
+(OSM relation 269575, decision of 14 Dec 2026). It is **not** an official or legal boundary, and no claim to that
+effect is made anywhere. The ODbL licence review is still open, so production builds still refuse the package;
+debug builds install it.
 
 ## What is in the package (`bushehr-street`)
 
-| Item | Value (CI run 49158745370) |
+| Item | Value (CI run 49403189788) |
 |---|---|
-| Tiles | PMTiles v3, MVT, OpenMapTiles schema (Planetiler default profile), zoom 0–14, 33,454 tiles |
-| Size | tiles 31.0 MB + glyphs 0.74 MB = 31.9 MB |
-| Area (W,S,E,N) | 49.8428, 27.1129, 53.1709, 30.4793 — a rectangle, see "Boundary" |
+| Tiles | PMTiles v3, MVT, OpenMapTiles schema (Planetiler default profile), zoom 0–14, 7,966 tiles |
+| Size | tiles 7.66 MB + glyphs 0.74 MB = 8.58 MB (APK 76,408,754 B, package zip 7,752,111 B) |
+| Clip | polygon: land of OSM relation 269575 + 5 km of nearby sea + 3 km margin (see "Boundary"); bbox W,S,E,N 50.03823, 27.21105, 52.94365, 30.32198 |
 | Data | Geofabrik Iran extract (MD5 verified, SHA-256 recorded in the manifest), ODbL, © OpenStreetMap contributors |
-| Content at z10 | 1,409 villages, 106 towns, 2 cities, 5 islands; 1,523 of 1,523 place names are Persian, each with an English name |
+| Content at z10 | 352 villages, 42 towns, 1 city, 5 islands; 401 of 401 place names are Persian, each with an English name |
 | Roads | motorway, trunk, primary, secondary, tertiary, minor, service, track, path, rail, ferry; road names; buildings from z13; POIs from z14 |
 | Labels | Persian (`name`) with English (`name_en`, a transliteration where OSM has no English name) on a second line for cities/towns/villages |
 | Fonts | Vazirmatn Regular and Bold (SIL OFL) as local glyph PBFs: `glyph-<Font>-<range>.pbf`, 256 ranges per font; no font is ever requested from a server |
@@ -20,19 +22,58 @@ refuse it until a human approves the province boundary and the licence review is
 
 Search and routing layers are intentionally absent (`places`, `roads`, `routingGraph` are `not-included`).
 
-## Boundary — the open decision
+## Boundary — OSM-based operational boundary
 
-The OSM candidate and the OCHA COD-AB reference differ by 8.08% (symmetric difference) with a
-10.95 km Hausdorff distance (`docs/BOUNDARY_QA.md`). Nothing here approves either one:
+**Decision (project client, 14 Dec 2026):** OpenStreetMap relation 269575 is the operational boundary of the map,
+and the package does not wait for any official confirmation. **This is an operational boundary based on OSM. It is not
+an official or legal boundary.** Nothing in the app, the manifest or this repository says otherwise.
 
-- tiles are cut by a rectangle containing both boundaries plus 0.2°, so no boundary decision is baked into the data;
-- `manifest.json` says `boundary.status = unapproved-candidate` and `license.redistributionReviewed = false`;
-- the app therefore classifies the package `BOUNDARY_UNAPPROVED`; `InstallPolicy.PRODUCTION` refuses it, `DEVELOPMENT` (debuggable builds) accepts it, and the map screen says "مرز در انتظار تأیید GIS";
-- `BOUNDARY_AUDIT_APPROVED` is not read or set anywhere in `scripts/street/`.
+| Item | Value |
+|---|---|
+| Relation | r269575 "استان بوشهر" / Bushehr Province, `admin_level=4`, `type=boundary`, ISO3166-2 tag `IR-18`, wikidata Q132945 |
+| Version / timestamp | v84, 2026-09-28T12:32:16Z |
+| Source snapshot | Geofabrik Iran PBF (the same file the tiles are built from), retrieved 2026-12-14, SHA-256 `2b5fb467…ad4389` |
+| Licence | ODbL 1.0, © OpenStreetMap contributors |
+| Retrieval | `scripts/street/osm_boundary.py` (CI): `osmium tags-filter r/admin_level=4`, members assembled by Shapely |
 
-**Needs a human:** a GIS reviewer decides which boundary is correct. Afterwards the package builder
-sets `boundary.status = approved` and records `redistributionReviewed`. The tile data does not need
-rebuilding for that decision.
+### Geometry check (`boundary-report.md`, `boundary-meta.json` in the release)
+
+- 72 outer way members (49 land, 20 maritime-limit, 3 untagged), 0 inner, 12 non-way members ignored; 3 member ways are not in the Geofabrik extract. Rings close with 0 km of gap or dangling line.
+- Valid geometry as assembled (no repair), 1 polygon, 0 holes, 970 vertices.
+- **The relation includes the maritime limit:** its exact area is 42,835.8 km² (W,S,E,N 49.578, 26.989, 52.913, 30.295), about 20,000 km² of which is Persian Gulf water.
+- The land part (landmass from OSM `natural=coastline`, land on the left, inside the relation) is 22,654.8 km² in 44 polygons, islands included (Kharg is verified on screen). Its intersection-over-union with the OCHA Admin-1 feature is 0.992 (129 km² only in ours, 50 km² only in OCHA); with the older third-party OSM-derived file it is 0.921. This agreement is informational and does not make either one official.
+
+### What the package is clipped to
+
+| Layer | Area | Role |
+|---|---:|---|
+| exact relation (`osm-boundary-269575.geojson`) | 42,835.8 km² | the operational boundary itself, kept unmodified |
+| land part | 22,654.8 km² | land and islands inside the relation |
+| core (`boundary-core.geojson`) | 25,772.3 km² | land + 5 km of sea inside the relation: what the package must cover |
+| clip (`boundary-clip.poly`) | 29,131.1 km² | core + 3 km margin, simplified 25 m: the polygon osmium and Planetiler use |
+
+Open sea beyond 5 km from land (17,063.5 km² of the relation) is not packaged. The 3 km margin (3,358.9 km²) exists only so that
+the map does not end abruptly and edge features are complete; it is documented and kept separate from the boundary.
+Edge tiles keep features that cross the line: data beyond the boundary appears only in those tiles and in the margin.
+
+- `manifest.json`: `boundary.status = operational-osm`, source = relation id/version/timestamp/snapshot/geometry SHA-256, note = "not an official or legal boundary".
+- `license.redistributionReviewed` is still `false`, so the app reports `LICENSE_UNREVIEWED`; `InstallPolicy.PRODUCTION` refuses it, `DEVELOPMENT` accepts it.
+- The map screen says "پوشش استان · مرز عملیاتی OSM"; Settings → Offline maps says "مرز عملیاتی بر پایهٔ OpenStreetMap؛ رسمی یا حقوقی نیست".
+- `BOUNDARY_AUDIT_APPROVED` is not read or set anywhere, and no boundary is declared `approved`.
+
+### Tile-level clip check (`boundary-clip-report.md`)
+
+No tile at any zoom lies outside the clip polygon (tolerance 1.5 tiles for Planetiler's edge rule), and every tile over the core exists for z0–12.
+At z13, 37 of 1,573 and at z14, 998 of 5,964 tiles over the core are absent. Planetiler writes no tile when it has no feature, so these are empty
+tiles (sparse inland areas) that render as plain background; this was not checked tile by tile against the land polygon.
+
+## ODbL and attribution
+
+- Data: © OpenStreetMap contributors, Open Database License 1.0 (https://www.openstreetmap.org/copyright, https://opendatacommons.org/licenses/odbl/1-0/).
+- In the app: the attribution "© OpenStreetMap contributors" is drawn on the map and shown under Settings → Offline maps → "مجوز و انتساب" from the manifest.
+- In the package: `manifest.json` `license` block, `provenance` (source URL, retrieval time, SHA-256, replication timestamp); in the release: `boundary-meta.json`.
+- Share-alike: the boundary GeoJSON files and the PMTiles are derived from OSM data; if they are distributed, ODbL obligations (attribution, notice of the derived database, share-alike offer for a derivative database) apply.
+- **Not done:** no legal review of those obligations has been performed, so `redistributionReviewed` stays `false` and this document makes no legal conclusion. Treat every release as internal until that review is recorded.
 
 ## How it is built (all on GitHub Actions — the sandbox has no access to Geofabrik)
 
@@ -43,77 +84,62 @@ rebuilding for that decision.
 3. `build_styles.py`, `assemble_package.py` (manifest, SHA-256 of every file), `verify_package.py` (report; hard failures stop the build).
 4. Debug APK with the package under `assets/map-bushehr/` (never committed), unit tests, emulator check, pre-release with APK + package + report.
 
-## What was verified (CI run 49206919740, API 34 emulator, Airplane Mode + Wi-Fi + data off)
+## What was verified (CI run 49403189788, API 34 emulator, Airplane Mode + Wi-Fi + data off)
+
+57 of 57 checks pass (`results.json`):
 
 | Check | Evidence |
 |---|---|
-| No route to the internet | `airplane_mode_on=1`; ping to 8.8.8.8 and DNS lookup of tile.openstreetmap.org both fail |
-| Bundled package installs and validates on first launch | 18.2 s; map screen names "نقشهٔ خیابانی استان بوشهر" |
-| Package survives closing the app | `tiles.pmtiles` listing (size 30,997,629 B, mtime) identical before/after; offline cold start 4.1 s, package named again after 6.8 s with no reinstall |
-| Each screenshot shows the place it claims | the app logs its own camera after the jump (`BushehrDbg final lat/lon/zoom`); the script compares it with the cited coordinate (±0.001°) and the requested zoom (±0.05) for every shot: 23/23 match |
-| No duplicate evidence | 23 screenshots, 23 distinct SHA-256 values (list in `results.json`); the script fails on any identical pair |
-| Interaction | zoom-in button, pan swipe, zoom-out button, live light→dark switch: 5 distinct frames, app alive |
-| Logs | no crash, no MapLibre style/glyph/tile error, no remote URL in the app's logs |
+| No route to the internet | `airplane_mode_on=1`; ping to 8.8.8.8 and a DNS lookup fail |
+| Bundled package installs and validates on first launch | 18.9 s; the map screen names "نقشهٔ خیابانی استان بوشهر" |
+| Package survives closing the app | `tiles.pmtiles` size/mtime identical before/after a force-stop and offline cold start (4.5 s; named again after 6.8 s) |
+| Each screenshot shows the place it claims | the app logs its own camera; the script compares it with the cited coordinate (±0.001°) and zoom (±0.05): 23/23 |
+| No duplicate evidence | 23 distinct SHA-256 values |
+| Interaction | zoom in, pan, zoom out and a live light→dark switch give 5 distinct frames |
+| Logs | no crash, no MapLibre style/glyph/tile error, no remote request from the app |
 
-Earlier run 49158745370 had a wrong Kangan coordinate (50.1411 E is in the Persian Gulf). The coordinate
-is now 27.83917 N, 52.06083 E (Wikipedia "Bandar Kangan"); the new screenshot shows "بندر کنگان / Bander Kangan".
+Zoom above 14 is overzoom of z14 data and is labelled so (`05-…OVERZOOM-of-z14`). Total PSS on the emulator 167 MB. Frame rate and real phones are untested.
 
-### Zoom evidence
+## Coverage: previous rectangle package vs this polygon package (`old-vs-new.md`)
 
-The tiles hold real data for zoom 0–14. Separate shots at z12, z13 and z14 exist for Bushehr
-(`02`, `03`, `04`), z12 and z14 for Kangan (`09`, `10`). **Zoom 15 (`05-…OVERZOOM-of-z14`) is the renderer
-enlarging z14 tiles; it adds no detail and is not evidence of independent data.**
+| Measure | rectangle (run 49210897041) | polygon (run 49403189788) |
+|---|---:|---:|
+| tiles | 33,454 | 7,966 |
+| z14 tiles | 24,521 | 5,559 |
+| tiles / package size | 31.0 MB / 31.9 MB | 7.66 MB / 8.58 MB |
+| places at z10 (village / town / city / island) | 1,409 / 106 / 2 / 5 | 352 / 42 / 1 / 5 |
+| trunk / primary / secondary segments (z10 scan) | 121 / 127 / 158 | 47 / 49 / 60 |
 
-## Coverage report (`coverage-report.md/json`, from the tiles themselves)
-
-Each area is the Wikipedia coordinate (sources in `scripts/street/reference_places.py`); the nearest OSM
-place with the Persian name is found in the archive and its distance reported. All 12 were found within 0.9 km:
-
-| Area | OSM place found (distance) | z12 roads | z14 roads | z14 buildings | z14 POI |
-|---|---|---|---|---|---|
-| Bushehr | بوشهر (0.75 km) | 660 | 474 | 17 | 866 |
-| Borazjan | برازجان (0.85) | 651 | 415 | 16 | 577 |
-| Ganaveh | بندر گناوه (0.15) | 438 | 410 | 18 | 1606 |
-| Deylam | بندر دیلم (0.35) | 122 | 146 | 6 | 167 |
-| Kangan | بندر کنگان (0.36) | 696 | 427 | 4 | 384 |
-| Asaluyeh | عسلویه (0.47) | 497 | 220 | 6 | 178 |
-| Jam | جم (0.71) | 616 | 455 | 18 | 630 |
-| Dayyer | بندر دیر (0.30) | 309 | 129 | 2 | 153 |
-| Khormoj (coordinate from a map link) | خورموج (0.61) | 177 | 189 | 14 | 304 |
-| Ahram | اهرم (0.13) | 191 | 147 | 6 | 89 |
-| Bandar Rig (coordinate from a map link) | بندر ریگ (0.13) | 219 | 95 | 4 | 120 |
-| Shabankareh | شبانکاره (0.28) | 168 | 125 | 5 | 285 |
-
-Counts are features in the 3×3 tiles around the point. Low building counts (Kangan 4, Dayyer 2) are
-real: those areas are sparsely mapped as building polygons in OSM; roads and POIs are present.
-
-- Inter-city corridors (straight line between towns, a major road within ~7 km of each ~8 km sample): 9 of 10 pairs 100%; **Bushehr–Ganaveh 7/10** (the straight line crosses the coast; recorded as a warning, not hidden).
-- Villages: 60 random villages sampled; all 60 have roads at z14, 30 also have building polygons, none are empty.
-- Not a proof of completeness: OSM itself is incomplete in rural areas, and this report samples; it cannot find roads that are missing from OSM.
+The drop is the removal of the neighbouring provinces and open sea that the rectangle contained. Inside the province nothing was lost:
+for 9 of the 12 named areas the number of features in the 3×3 tiles around the cited coordinate is identical at z12 and z14; at z12 the
+other three differ slightly (Deylam 233→231, Asaluyeh 708→670, Jam 931→926) because their tiles touch the boundary or coast and now lose
+the neighbours' features and distant sea. All 12 areas keep roads, buildings and POIs at z12 and z14, 9 of 10 inter-city corridors are
+fully covered, and Bushehr–Ganaveh still has 7/10 samples with a major road within about 7 km (same as before, recorded as a warning).
+Villages sampled at z14: 60/60 have roads, 23/60 have building polygons. Details: `coverage-report.md`.
 
 ## Release blockers
 
-1. **Province boundary (blocks final release).** OSM vs OCHA differ by 8.08% (symmetric difference), Hausdorff 10.95 km. No human GIS approval exists. The package stays `unapproved-candidate`; production builds refuse it; nothing here sets `BOUNDARY_AUDIT_APPROVED`. Cutting method: a rectangle around both boundaries plus 0.2°, so tiles include parts of Khuzestan, Fars, Kohgiluyeh and Boyer-Ahmad, Hormozgan and the Gulf.
-2. **ODbL review (blocks redistribution).** Data © OpenStreetMap contributors, ODbL 1.0; the attribution is shown on the map and recorded in the manifest. `license.redistributionReviewed = false`: nobody has reviewed ODbL obligations (share-alike for the published tile database, notice of changes) for distributing this APK or package. Treat the pre-release as internal.
-3. **Real-device validation (not blocking the package, blocks claims about speed).** Frame rate and a real phone have not been tested.
+1. **ODbL review (blocks production and redistribution).** `license.redistributionReviewed = false`; no legal review exists.
+2. **Real-device validation (blocks claims about speed).** Frame rate and a real phone have not been tested.
+3. **No official boundary.** The boundary is operational and OSM-based by the client's decision; an official or legal boundary claim cannot be made from this data.
 
 ## Installing on an Android phone
 
 1. Download `bushehr-navigator-street-debug.apk` from the pre-release (GitHub → Releases → `street-<run id>`).
 2. Open it on the phone and allow "install unknown apps" for the browser/file manager when asked (Android 8+).
 3. Start the app. The first start copies and validates the embedded package (about 20 s on the emulator; keep ~80 MB free). The map then works with no internet.
-4. Settings → Offline maps shows status, "full verify" and removal. The APK is a **debug** build: it is debuggable and only a debug build installs a package whose boundary is unapproved.
+4. Settings → Offline maps shows status, "full verify" and removal. The APK is a **debug** build: it is debuggable and only a debug build installs a package whose licence review is still open.
 
 ## Measurements and what they do not show
 
 - Archive open + 250 tile reads: ~1 s on the CI machine; top-zoom tiles: mean 691 B, p95 1.9 KB, max 253 KB (one dense tile).
 - Emulator, software rendering: cold start 6.0 s; total PSS ≈ 152 MB at city zoom. These are emulator numbers, **not** a phone benchmark.
 - Frame pacing was **not** measured (the gfxinfo capture reported 0 frames); needs a real device.
-- Install copies the 31 MB package from the APK into app storage (≈ 2 × 32 MB on disk).
+- Install copies the 8.6 MB package from the APK into app storage (≈ 2 × 9 MB on disk).
 
 ## Known limits
 
 - No point-of-interest icons (no sprite); POIs are dots with Persian names from z14.5.
 - `name_en` is a transliteration for places without an English OSM name.
 - No search index or routing graph; no satellite imagery.
-- A rectangle also covers parts of neighbouring provinces and sea; the app limits the camera to the package bounds, not to the province.
+- The package is clipped to a polygon (land + 5 km sea + 3 km margin); edge tiles can still show features that cross the line. The app limits the camera to the package bounds, not to the province polygon.
