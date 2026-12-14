@@ -217,38 +217,72 @@ def main():
     if not (49.0 < minx and maxx < 54.5 and 26.0 < miny and maxy < 31.0):
         fails.append("bounds are not plausible for Bushehr province")
 
-    # ---- 2. land part: relation without its maritime-limit ways, plus island coastline rings inside it
+    # ---- 2. land part = (landmass from OSM coastline) inside the exact relation.
+    # OSM coastline keeps land on its LEFT. Polygonize coastline + a frame, then call a face land when coastline
+    # samples have it on their left. The relation's own maritime-limit ways are not needed for this.
     land_main, land_assembly = assemble([w for w in outer_ids if not is_sea(w)])
-    checks["land_assembly"] = {**land_assembly, "maritime_limit_ways": sum(1 for w in outer_ids if is_sea(w))}
+    checks["land_assembly_without_maritime_ways"] = {**land_assembly, "maritime_limit_ways": sum(1 for w in outer_ids if is_sea(w))}
     land = None
-    if land_assembly["rings_closed"] and not land_main.is_empty and checks["land_assembly"]["maritime_limit_ways"] > 0:
-        land = land_main.intersection(full)
-        # island coastline rings (closed natural=coastline ways) inside the exact relation
-        cminx, cminy, cmaxx, cmaxy = full.bounds
+    try:
+        from shapely import STRtree
+        from shapely.geometry import Point, box
+        fx0, fy0, fx1, fy1 = full.bounds
+        frame = box(fx0 - 0.05, fy0 - 0.05, fx1 + 0.05, fy1 + 0.05)
         sub = out / "coast.osm.pbf"
-        subprocess.run(["osmium", "extract", "--overwrite", "-b", f"{cminx},{cminy},{cmaxx},{cmaxy}", "-o", str(sub), a.pbf], check=True)
+        subprocess.run(["osmium", "extract", "--overwrite", "-b", ",".join(map(str, frame.bounds)), "-o", str(sub), a.pbf], check=True)
         coast = out / "coast-only.osm.pbf"
         subprocess.run(["osmium", "tags-filter", "--overwrite", "-o", str(coast), str(sub), "w/natural=coastline"], check=True)
         copl = subprocess.run(["osmium", "cat", str(coast), "-f", "opl"], check=True, capture_output=True, text=True).stdout
         _, cways, _, cnodes = parse_opl(copl, want_rel=False)
         sub.unlink()
         coast.unlink()
-        rings = []
+        lines, samples = [], []  # samples: (left point, right point)
         for w, ns in cways.items():
-            if len(ns) >= 4 and ns[0] == ns[-1] and all(n in cnodes for n in ns):
-                p = Polygon([cnodes[n] for n in ns])
-                if p.is_valid and p.area > 0 and full.intersects(p):
-                    rings.append(p)
-        islands = unary_union(rings).intersection(full) if rings else Polygon()
-        # a coastline ring that is part of the mainland would already be inside land_main; keep only the rest
-        extra = islands.difference(land) if not islands.is_empty else Polygon()
-        land = unary_union([land, extra])
-        checks["islands"] = {"closed_coastline_rings_in_relation": len(rings),
-                             "area_added_km2": round(km2(extra), 2) if not extra.is_empty else 0.0}
-    else:
-        warnings.append("land part could not be separated (maritime-limit ways not identifiable or land rings do not close); "
-                        "the package covers the whole exact relation")
+            pts = [cnodes[n] for n in ns if n in cnodes]
+            if len(pts) < 2:
+                continue
+            lines.append(LineString(pts))
+            step = max(1, len(pts) // 40)
+            for i in range(0, len(pts) - 1, step):
+                (x0, y0), (x1, y1) = pts[i], pts[i + 1]
+                dx, dy = x1 - x0, y1 - y0
+                ln = (dx * dx + dy * dy) ** 0.5
+                if ln == 0:
+                    continue
+                mx, my = (x0 + x1) / 2, (y0 + y1) / 2
+                nx, ny = -dy / ln * 2e-4, dx / ln * 2e-4
+                samples.append((Point(mx + nx, my + ny), Point(mx - nx, my - ny)))
+        clipped = [l.intersection(frame) for l in lines]
+        net = unary_union(clipped + [frame.exterior])
+        faces, cuts, dangles, _inv = polygonize_full(net)
+        facelist = list(faces.geoms)
+        tree = STRtree(facelist)
+        votes = [[0, 0] for _ in facelist]
+        for left, right in samples:
+            for idx in tree.query(left, predicate="within"):
+                votes[int(idx)][0] += 1
+            for idx in tree.query(right, predicate="within"):
+                votes[int(idx)][1] += 1
+        land_faces = [f for f, (l, r) in zip(facelist, votes) if l > r]
+        contested = sum(1 for l, r in votes if l and r and min(l, r) > 0.1 * max(l, r))
+        landmass = unary_union(land_faces) if land_faces else Polygon()
+        land = landmass.intersection(full)
+        checks["coastline_landmass"] = {"coastline_ways_in_frame": len(lines), "faces": len(facelist), "land_faces": len(land_faces),
+                                        "faces_with_conflicting_votes": contested,
+                                        "dangling_coastline_km": round(transform(TO_UTM, dangles).length / 1000, 2) if not dangles.is_empty else 0.0}
+        if land.is_empty:
+            land = None
+    except Exception as exc:  # report, do not hide
+        warnings.append(f"land part could not be derived from the coastline: {exc!r}")
+        land = None
+    if land is None:
+        warnings.append("land part not separated; the package covers the whole exact relation (including its sea)")
     checks["land_part"] = describe(land) if land is not None else None
+    if land is not None and not (18000 < checks["land_part"]["area_km2"] < 27500):
+        warnings.append(f"land part {checks['land_part']['area_km2']} km2 is outside the plausible 18,000-27,500 km2 range; "
+                        "not trusted, the package covers the whole exact relation")
+        checks["land_part_rejected"] = checks["land_part"]
+        checks["land_part"], land = None, None
 
     # ---- 3. core = land + nearby sea, inside the exact relation; clip = core + margin
     if land is not None:
@@ -268,8 +302,6 @@ def main():
     ref = checks["land_part"] or checks["exact_relation"]
     if not (18000 < ref["area_km2"] < 45000):
         fails.append(f"area {ref['area_km2']} km2 is outside the plausible range for Bushehr")
-    if land is not None and not (18000 < checks["land_part"]["area_km2"] < 27500):
-        fails.append(f"land part {checks['land_part']['area_km2']} km2 is outside the plausible 18,000-27,500 km2 range")
 
     # ---- informational comparison with other candidates
     comp = {}

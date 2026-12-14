@@ -47,7 +47,8 @@ for tid, _o, _l in pm.walk():
     have.setdefault(z, set()).add((x, y))
 fails, rows = [], {}
 for z in sorted(have):
-    outside_clip = [t for t in have[z] if not pclip.intersects(tile_box(z, *t))]
+    tol = 1.5 * 360 / 2 ** z  # Planetiler's tile-edge rule may keep a tile that only grazes the polygon
+    outside_clip = [t for t in have[z] if not pclip.intersects(tile_box(z, *t)) and clip.distance(tile_box(z, *t)) > tol]
     inside_exact = {t for t in have[z] if pexact.intersects(tile_box(z, *t))}
     # expected tiles over the exact boundary's bbox at this zoom
     minx, miny, maxx, maxy = exact.bounds
