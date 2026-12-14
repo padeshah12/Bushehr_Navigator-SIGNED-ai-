@@ -72,3 +72,41 @@ Use dated, georeferenced imagery (e.g. Sentinel-2 from Copernicus Data Space) as
 - [ ] Approved GeoJSON frozen with checksum and provenance note before map clipping.
 
 **Current status:** the committed OSM-derived candidate and OCHA reference have been downloaded and compared automatically. Both geometries are valid, but the material differences documented above remain unresolved; the candidate is not approved for production. No legal boundary verification or satellite visual review has been completed.
+
+
+## Boundary source search and rectangle extent — 14 Dec 2026 (no approval)
+
+**Result: no official, downloadable, citable Bushehr boundary was found. The boundary stays unapproved.**
+
+| Source | What it is | Why it is not an approval |
+|---|---|---|
+| NCC (National Cartographic Center of Iran), via Global Map Iran record `stanford-nw847zp0791` | Polygon shapefile derived from NCC 1:250,000 digital map (1996). Free for non-commercial/academic use; redistribution and commercial use need prior permission. | Not downloadable from the catalog page; 1996 vintage; licence forbids redistribution without NCC permission. No current NCC download was found. |
+| UN SALB, Iran | Names the National Geospatial Information Authority as source. | "No datasets currently available". |
+| OCHA COD-AB Iran (HDX `cod-ab-irn`) | The only machine-readable candidate with a downloadable file (CC BY 3.0 IGO, `IRN.003`). | The HDX page credits UNHCR as contributor and says the data were accessed from OpenStreetMap, so it may NOT be independent of the OSM candidate (not verified here; to confirm in the dataset's source document). It is a humanitarian reference, not a legal boundary. |
+| OSM relation 269575 | Community-mapped, ODbL. | Not an official source. |
+
+Nothing was rebuilt with a "corrected" boundary, because there is no boundary that can be called correct. Nothing was approved; `boundary.status` stays `unapproved-candidate`; no approval variable is set.
+
+### What the current package contains (`scripts/boundary_extent_report.py`, CI run 49273957267, UTM 39N areas)
+
+Package rectangle W,S,E,N = 49.8428, 27.1129, 53.1709, 30.4793, area 121,125 km².
+
+| Measure | km² |
+|---|---:|
+| OSM candidate (inside rectangle 100%) | 23,763.0 |
+| OCHA reference (inside rectangle 100%) | 22,575.3 |
+| Agreement (both) | 22,193.2 |
+| OSM only | 1,569.8 |
+| OCHA only | 382.1 |
+| Rectangle outside both (sea, neighbouring provinces, other countries' waters) | ~80% of the rectangle |
+
+Coverage: both candidates are fully inside the rectangle, so no part of Bushehr under either boundary is cut off. Outside Bushehr (OCHA) the rectangle also holds land of Fars (46,433 km²), Kohgiluyeh and Boyer-Ahmad (3,426), Khuzestan (1,904) and Hormozgan (633). The rest is mostly Persian Gulf.
+
+Largest OSM-only areas (lon, lat of a point inside; area): 50.69, 29.91 (616 km², near the Khuzestan/Kohgiluyeh junction); 52.15, 28.28 (368 km², Fars side); 52.65, 27.57 (176 km², near Asaluyeh). Largest OCHA-only areas: 52.75, 27.32 (162 km²); 51.79, 29.06 (85 km²). Whether these are coast, island or junction differences is for the GIS reviewer.
+
+Files: `scripts/boundary_extent_report.py`; the JSON is on branch `ci-boundary-reports`, folder `run-49273957267/`.
+
+### Still needed to approve (human)
+1. A GIS reviewer obtains the official province limits from NCC / the Ministry of Interior (or confirms in writing that OCHA or OSM is acceptable) and records name, date, licence and checksum.
+2. The reviewer explains the discrepancy areas above.
+3. Only then the builder is changed to clip and `boundary.status` is set, with the reviewer's document attached to the PR.
