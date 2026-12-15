@@ -56,11 +56,19 @@ class Source(osmium.SimpleHandler):
         super().__init__()
         self.flags = defaultdict(set)      # (x, y) -> {"road", "building", "poi", "place", "any"}
         self.places = []                    # (osm id, class, name, name:en, lon, lat)
+        self.detail = defaultdict(Counter)  # (x, y, flag) -> {"highway=track": n, ...}  explains every mismatch
 
-    def _mark(self, tiles, flag):
+    def _mark(self, tiles, flag, desc=""):
         for t in tiles:
             self.flags[t].add(flag)
             self.flags[t].add("any")
+            if desc:
+                self.detail[(t[0], t[1], flag)][desc] += 1
+
+
+def poi_desc(tags):
+    k = next(k for k in POI_KEYS if k in tags)
+    return f"{k}={tags.get(k)}|{'named' if tags.get('name') else 'unnamed'}"
 
     def node(self, n):
         if not n.location.valid():
@@ -69,10 +77,10 @@ class Source(osmium.SimpleHandler):
         tags = n.tags
         place = tags.get("place")
         if place:
-            self._mark([t], "place")
+            self._mark([t], "place", f"place={place}|{'named' if tags.get('name') else 'unnamed'}")
             self.places.append((n.id, place, tags.get("name", ""), tags.get("name:en", ""), n.location.lon, n.location.lat))
         if any(k in tags for k in POI_KEYS):
-            self._mark([t], "poi")
+            self._mark([t], "poi", poi_desc(tags))
 
     def way(self, w):
         tags = w.tags
@@ -94,11 +102,22 @@ class Source(osmium.SimpleHandler):
                 for k in range(1, steps):
                     tiles.add(tile_of(x0 + (x1 - x0) * k / steps, y0 + (y1 - y0) * k / steps))
         if road:
-            self._mark(tiles, "road")
+            self._mark(tiles, "road", f"highway={tags.get('highway')}")
         if building:
-            self._mark(tiles, "building")
+            self._mark(tiles, "building", "building")
         if poi:
-            self._mark(tiles, "poi")
+            self._mark(tiles, "poi", poi_desc(tags))
+
+
+def prov_name(props):
+    norm = {"".join(c for c in k.lower() if c.isalnum()): v for k, v in props.items() if isinstance(v, str) and v}
+    for k in ("admin1name", "adm1name", "adm1en", "admin1nameen", "name", "nameen"):
+        if k in norm:
+            return norm[k]
+    for k, v in norm.items():
+        if "name" in k and not any(b in k for b in ("alt", "ref", "pcode", "date")):
+            return v
+    return "?(" + ",".join(sorted(norm))[:80] + ")"
 
 
 def load_geom(path):
@@ -142,6 +161,7 @@ def main():
         expected[z] = {(x, y) for x in range(x0, x1 + 1) for y in range(y0, y1 + 1) if pcore.intersects(tile_box(z, x, y))}
     report = {"A_missing_core_tiles": {}, "rendering_note": "A tile absent from the archive draws as the style background (land colour)."}
     rows = []
+    has_objects = []
     for z in (13, 14):
         missing = sorted(expected[z] - have.get(z, set()))
         cats = Counter()
@@ -160,8 +180,20 @@ def main():
                 cat = "coast (part land)" + (" with OSM objects (check)" if flags else ", nothing in OSM source")
             cats[cat] += 1
             c = tb.centroid
+            kids = [(2 * x + dx, 2 * y + dy) for dx in (0, 1) for dy in (0, 1)]
+            det = ""
+            if flags:
+                dc = Counter()
+                for (kx, ky) in ([(x, y)] if z == 14 else kids):
+                    for fl in flags:
+                        dc.update(src.detail.get((kx, ky, fl), {}))
+                det = "; ".join(f"{k} x{v}" for k, v in dc.most_common(8))
             rows.append({"z": z, "x": x, "y": y, "lon": round(c.x, 5), "lat": round(c.y, 5), "land_fraction": round(lf, 4),
-                         "osm_objects": "+".join(flags), "category": cat})
+                         "osm_objects": "+".join(flags), "source_detail": det,
+                         "z14_children_present": ("%d/4" % sum(k in have.get(14, set()) for k in kids)) if z == 13 else "",
+                         "category": cat})
+            if flags:
+                has_objects.append(rows[-1])
         report["A_missing_core_tiles"][f"z{z}"] = {"expected_over_core": len(expected[z]), "present": len(expected[z] & have.get(z, set())),
                                                    "missing": len(missing), "by_category": dict(cats)}
     with open(str(out) + "-missing-tiles.csv", "w", newline="", encoding="utf-8") as f:
@@ -172,6 +204,7 @@ def main():
     # B. every z14 tile present: does the tile carry what the source holds?
     contra = Counter()
     contra_examples = defaultdict(list)
+    contra_detail = defaultdict(Counter)
     layer_map = {"road": "transportation", "building": "building", "poi": "poi", "place": "place"}
     checked = 0
     src_cnt, pkg_cnt = Counter(), Counter()
@@ -187,10 +220,13 @@ def main():
                     pkg_cnt[flag] += 1
             if flag in src.flags[(x, y)] and not tile.get(layer):
                 contra[flag] += 1
+                contra_detail[flag].update(src.detail.get((x, y, flag), {}))
                 if len(contra_examples[flag]) < 5:
                     contra_examples[flag].append([14, x, y])
+    report["A_missing_core_tiles"]["tiles_with_source_objects"] = has_objects
     report["B_source_has_but_tile_lacks"] = {"z14_tiles_present": len(have.get(14, set())), "tiles_with_source_objects_checked": checked,
                                              "tiles_where_source_has": dict(src_cnt), "of_those_tile_carries_layer": dict(pkg_cnt), "mismatches": dict(contra), "examples": dict(contra_examples),
+                                             "mismatch_source_objects": {k: dict(v.most_common(25)) for k, v in contra_detail.items()},
                                              "note": "POI/building tags in OSM may legitimately be dropped by the OpenMapTiles profile (e.g. unnamed or unmapped classes); roads and places must match."}
 
     # C. places: source nodes inside the land part vs the package
@@ -207,7 +243,7 @@ def main():
     in_land, outside, absent = Counter(), Counter(), []
     prov = None
     if Path(a.ocha_all).is_file():
-        prov = [(shape(f["geometry"]), next((v for k, v in (f.get("properties") or {}).items() if "name" in k.lower() and "en" in k.lower() and v), "?"))
+        prov = [(shape(f["geometry"]), prov_name(f.get("properties") or {}))
                 for f in json.loads(Path(a.ocha_all).read_text())["features"]]
     removed_by = defaultdict(Counter)
     W, S, E, Nn = map(float, a.old_rect.split(","))
@@ -251,8 +287,13 @@ def main():
     Path(str(out) + ".json").write_text(json.dumps(report, indent=2, ensure_ascii=False, default=dict), encoding="utf-8")
     md = ["## Source vs package audit", ""]
     for z, r in report["A_missing_core_tiles"].items():
+        if z == "tiles_with_source_objects":
+            continue
         md.append(f"- {z}: {r['missing']} of {r['expected_over_core']} core tiles absent; {r['by_category']}")
     b = report["B_source_has_but_tile_lacks"]
+    for t in has_objects:
+        md.append(f"- ABSENT tile with source objects: z{t['z']}/{t['x']}/{t['y']} ({t['lon']},{t['lat']}) {t['osm_objects']}: {t['source_detail']}; z14 children present {t['z14_children_present']}")
+    md.append(f"- mismatch source objects: {b['mismatch_source_objects']}")
     md += [f"- z14 tiles checked against the source: {b['tiles_with_source_objects_checked']}; source has but tile lacks: {b['mismatches']}",
            f"- places in core by class: {report['C_places']['osm_places_inside_core_by_class']}",
            f"- city/town/village in core but not in package: {report['C_places']['city_town_village_in_core_not_in_package']}",
