@@ -51,6 +51,11 @@ def tile_box(z, x, y):
     return box(x / n * 360 - 180, f(y + 1), (x + 1) / n * 360 - 180, f(y))
 
 
+def poi_desc(tags):
+    k = next(k for k in POI_KEYS if k in tags)
+    return f"{k}={tags.get(k)}|{'named' if tags.get('name') else 'unnamed'}"
+
+
 class Source(osmium.SimpleHandler):
     def __init__(self):
         super().__init__()
@@ -64,11 +69,6 @@ class Source(osmium.SimpleHandler):
             self.flags[t].add("any")
             if desc:
                 self.detail[(t[0], t[1], flag)][desc] += 1
-
-
-def poi_desc(tags):
-    k = next(k for k in POI_KEYS if k in tags)
-    return f"{k}={tags.get(k)}|{'named' if tags.get('name') else 'unnamed'}"
 
     def node(self, n):
         if not n.location.valid():
