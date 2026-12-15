@@ -143,3 +143,7 @@ Villages sampled at z14: 60/60 have roads, 23/60 have building polygons. Details
 - `name_en` is a transliteration for places without an English OSM name.
 - No search index or routing graph; no satellite imagery.
 - The package is clipped to a polygon (land + 5 km sea + 3 km margin); edge tiles can still show features that cross the line. The app limits the camera to the package bounds, not to the province polygon.
+
+## Licence status (see docs/ODBL_AND_LICENSES.md)
+
+`redistributionReviewed=false`; no legal review, no legal approval, not ready for public release.

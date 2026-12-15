@@ -284,12 +284,57 @@ check("interaction shots all differ (zoom in, pan, zoom out, live theme change)"
 check("app alive after interaction", alive())
 results["interaction_note"] = "taps use screen fractions of the +/- buttons; gestures are single-finger swipes"
 
+# 5b) the five bottom tabs, on the EMULATOR (this is not a real-phone test and does not replace one)
+TABS = ["نقشه", "جست‌وجو", "اکتشاف", "ذخیره‌ها", "تنظیمات"]
+
+
+def tap_label(label):
+    for n in tree().iter("node"):
+        if label in (n.attrib.get("text", ""), n.attrib.get("content-desc", "")):
+            m = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.attrib.get("bounds", ""))
+            if m:
+                l, t, r, b = map(int, m.groups())
+                adb("shell", "input", "tap", str((l + r) // 2), str((t + b) // 2))
+                return True
+    return False
+
+
+adb("shell", "cmd", "uimode", "night", "no", check=False)
+sh("am", "force-stop", PKG)
+start()
+time.sleep(18)
+texts()
+sh("dumpsys", "gfxinfo", PKG, "reset")
+tab_hashes = {}
+for i, label in enumerate(TABS):
+    found = tap_label(label)
+    time.sleep(3)
+    name = f"40-tab-{i + 1}"
+    shot(name)
+    tab_hashes[label] = sha(name)
+    check(f"tab '{label}' found and tapped, app alive", found and alive(), "emulator")
+check("the five tab screens are five different images", len(set(tab_hashes.values())) == len(TABS), "emulator")
+tap_label("نقشه")
+time.sleep(3)
+for _ in range(6):
+    adb("shell", "input", "swipe", *px(0.7, 0.5), *px(0.3, 0.5), "300")
+    time.sleep(0.5)
+    adb("shell", "input", "swipe", *px(0.3, 0.5), *px(0.7, 0.5), "300")
+    time.sleep(0.5)
+gfx = sh("dumpsys", "gfxinfo", PKG)
+(OUT / "gfxinfo.txt").write_text(gfx)
+tf = re.search(r"Total frames rendered:\s*(\d+)", gfx)
+jk = re.search(r"Janky frames:\s*(\d+)\s*\(([\d.]+)%\)", gfx)
+results["emulator_frame_stats"] = {"total_frames": int(tf.group(1)) if tf else None,
+                                   "janky": int(jk.group(1)) if jk else None, "janky_pct": jk.group(2) if jk else None,
+                                   "note": "emulator, software rendering; NOT a phone measurement"}
+
 # 6) memory and logs
 mem = sh("dumpsys", "meminfo", PKG)
 m = re.search(r"TOTAL PSS:\s*(\d+)", mem) or re.search(r"TOTAL\s+(\d+)", mem)
 results["timings"]["total_pss_kb"] = int(m.group(1)) if m else None
 (OUT / "meminfo.txt").write_text(mem)
-results["frame_rate"] = "NOT MEASURED: emulator uses software rendering; needs a real device"
+results["frame_rate"] = "NOT MEASURED on a real device (emulator frame stats, if any, are under emulator_frame_stats)"
 
 log = adb("logcat", "-d", "-v", "time", capture=True).decode("utf-8", "replace")
 (OUT / "logcat.txt").write_text(log, encoding="utf-8")

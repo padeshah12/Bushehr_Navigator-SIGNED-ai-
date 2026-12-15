@@ -234,7 +234,7 @@ def build(c, dark):
         "name": "Bushehr Navigator street " + ("dark" if dark else "light"),
         "metadata": {"generator": "scripts/street/build_styles.py", "schema": "openmaptiles",
                      "labels": "name (fa) + name_en"},
-        "sources": {SRC: {"type": "vector", "url": "{{TILES_URL}}", "attribution": "© OpenStreetMap contributors"}},
+        "sources": {SRC: {"type": "vector", "url": "{{TILES_URL}}", "attribution": "© OpenStreetMap contributors · © OpenMapTiles"}},
         "glyphs": "{{GLYPHS_URL}}",
         "layers": L,
     }

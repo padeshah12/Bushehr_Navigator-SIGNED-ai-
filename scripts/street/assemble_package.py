@@ -103,7 +103,7 @@ def main():
         },
         "license": {
             "dataLicense": "ODbL-1.0",
-            "attribution": "© OpenStreetMap contributors",
+            "attribution": "© OpenStreetMap contributors · © OpenMapTiles",
             "redistributionReviewed": False,
         },
         "layers": {

@@ -118,7 +118,7 @@ private fun PackageDetails(pkg: InstalledPackage) {
             ProductionReadiness.LICENSE_UNREVIEWED -> "نه؛ مجوز بازبینی نشده"
         }
     )
-    InfoLine("مجوز و انتساب", "${manifest.license.dataLicense} · ${manifest.license.attribution}")
+    InfoLine("مجوز و انتساب", "${manifest.license.dataLicense} · ${manifest.license.attribution} · openstreetmap.org/copyright")
     InfoLine("حجم نقشه", formatSize(manifest.tiles.sizeBytes))
     InfoLine(
         "لایه‌های جست‌وجو و مسیریابی",
