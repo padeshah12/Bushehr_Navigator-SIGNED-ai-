@@ -7,7 +7,7 @@ on:
         default: street-49403189788
       pbf_cache_key:
         description: Cache key of the Geofabrik snapshot the package was built from
-        default: iran-pbf-2026-12-14
+        default: iran-pbf-49403189948
   push:
     branches: [feat/bushehr-street-map]
     paths:
@@ -19,7 +19,7 @@ permissions:
 env:
   GH_TOKEN: ${{ github.token }}
   TAG: ${{ inputs.release_tag || 'street-49403189788' }}
-  KEY: ${{ inputs.pbf_cache_key || 'iran-pbf-2026-12-14' }}
+  KEY: ${{ inputs.pbf_cache_key || 'iran-pbf-49403189948' }}
 jobs:
   audit:
     runs-on: ubuntu-latest
@@ -40,7 +40,6 @@ jobs:
             .map-data/iran-latest.osm.pbf
             .map-data/iran-latest.osm.pbf.md5
           key: ${{ env.KEY }}
-          restore-keys: iran-pbf-
       - name: Download the audited release (package + boundary meta)
         run: |
           mkdir -p audit/pkg audit/rel
