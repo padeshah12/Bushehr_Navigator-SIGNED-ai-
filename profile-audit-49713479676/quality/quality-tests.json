@@ -1,0 +1,142 @@
+[
+ {
+  "name": "T1 every named city/town/village in the core is in the package",
+  "status": "PASS",
+  "checked": 428,
+  "failed": 0,
+  "detail": "core counts by class: {'city': 1, 'town': 41, 'village': 390, 'hamlet': 71}; unnamed ones listed in core-settlements.csv: 4"
+ },
+ {
+  "name": "T2 villages in the core all present in the package",
+  "status": "NEEDS REVIEW",
+  "checked": 390,
+  "failed": 4,
+  "detail": "core villages=390 (390 earlier); position tolerance 0.004 deg; absent rows in core-settlements.csv"
+ },
+ {
+  "name": "T2b package place class equals OSM class",
+  "status": "PASS",
+  "checked": 428,
+  "failed": 0,
+  "detail": "examples: "
+ },
+ {
+  "name": "T3 every removed old-rectangle place lies outside the Bushehr core",
+  "status": "PASS",
+  "checked": 1555,
+  "failed": 0,
+  "detail": "removed city: n26082452 شیراز (Shiraz) in Fars; by province: {'Fars': 1408, 'Kohgiluyeh and Boyer-Ahmad': 80, 'Hormozgan': 21, 'Khuzestan': 46}; in Bushehr province but outside core (sea beyond 5 km?): []"
+ },
+ {
+  "name": "T4 every package z14 tile intersects the clip polygon (a tile cannot be wanted if it does not touch it)",
+  "status": "PASS",
+  "checked": 5559,
+  "failed": 0,
+  "detail": "tiles whose CENTRE is outside the polygon (edge tiles): 267, farthest centre 1583 m outside (a z14 tile is about 1.5-2 km wide). The first run of this audit used the centre test and reported FAIL (267 tiles); that criterion was wrong for edge tiles and is replaced by this one, both results are kept in the evidence. Tiles per OCHA province (centre): {'Bushehr': 3937, '(none)': 1248, 'Fars': 293, 'Khuzestan': 46, 'Hormozgan': 16, 'Kohgiluyeh and Boyer-Ahmad': 19}"
+ },
+ {
+  "name": "T4b tiles in neighbouring provinces stay within margin (3 km + 2 km tile slack) of the core",
+  "status": "PASS",
+  "checked": 5559,
+  "failed": 0,
+  "detail": "far tiles: []"
+ },
+ {
+  "name": "T5 roads highway=residential found in package",
+  "status": "PASS",
+  "checked": 48833,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=service found in package",
+  "status": "PASS",
+  "checked": 8394,
+  "failed": 0,
+  "detail": "rate 1.0 (class not required to be complete; shows what the profile keeps); examples []"
+ },
+ {
+  "name": "T5 roads highway=tertiary found in package",
+  "status": "PASS",
+  "checked": 6068,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=secondary found in package",
+  "status": "PASS",
+  "checked": 4068,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=unclassified found in package",
+  "status": "PASS",
+  "checked": 2893,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=trunk found in package",
+  "status": "PASS",
+  "checked": 2702,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=primary found in package",
+  "status": "PASS",
+  "checked": 1424,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=secondary_link found in package",
+  "status": "PASS",
+  "checked": 1174,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=track found in package",
+  "status": "PASS",
+  "checked": 1145,
+  "failed": 0,
+  "detail": "rate 1.0 (class not required to be complete; shows what the profile keeps); examples []"
+ },
+ {
+  "name": "T5 roads highway=tertiary_link found in package",
+  "status": "PASS",
+  "checked": 872,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=trunk_link found in package",
+  "status": "PASS",
+  "checked": 793,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=primary_link found in package",
+  "status": "PASS",
+  "checked": 491,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=living_street found in package",
+  "status": "PASS",
+  "checked": 266,
+  "failed": 0,
+  "detail": "rate 1.0 (class not required to be complete; shows what the profile keeps); examples []"
+ },
+ {
+  "name": "T6 OSM building ways (centroid) found as package building polygons",
+  "status": "PASS",
+  "checked": 6163,
+  "failed": 1,
+  "detail": "examples [{'way': 'w509508067', 'lon': 52.33693, 'lat': 27.82138, 'z14': '14/10573/6872'}]; relation multipolygons not checked"
+ }
+]
