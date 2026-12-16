@@ -46,7 +46,7 @@ class Objs(osmium.SimpleHandler):
     def node(self, n):
         if not n.location.valid():
             return
-        t = n.tags
+        t = {x.k: x.v for x in n.tags}
         if t.get("place"):
             self._row(f"n{n.id}", "place", "place=" + t["place"], t, n.location.lon, n.location.lat)
         k = next((k for k in POI_KEYS if k in t), None)
@@ -54,7 +54,7 @@ class Objs(osmium.SimpleHandler):
             self._row(f"n{n.id}", "poi", f"{k}={t[k]}", t, n.location.lon, n.location.lat)
 
     def way(self, w):
-        t = w.tags
+        t = {x.k: x.v for x in w.tags}
         pts = [(nd.location.lon, nd.location.lat) for nd in w.nodes if nd.location.valid()]
         if not pts:
             return
