@@ -28,7 +28,7 @@ Six place objects in layerless tiles, each profile-dropped: unnamed `place=villa
 
 ### 5. Geographic quality — PASS
 - Neighbouring provinces: every package z14 tile intersects the clip polygon (5,559/5,559); tile centres by province: Bushehr 3,937, sea 1,248, Fars 293, Khuzestan 46, Hormozgan 16, Kohgiluyeh and Boyer-Ahmad 19; none farther than 5 km from the core. 267 edge tiles have their centre outside the polygon (up to 1,583 m): normal for edge tiles.
-- Roads: 76,000+ sample points every ~300 m along OSM highways in the core; 100 % found within 40 m in every class (residential 48,833, service 8,394, tertiary 6,068, secondary 4,068, unclassified 2,893, trunk 2,702, primary 1,424, links, track 1,145, living_street 266).
+- Roads: 79,123 sample points every ~300 m along OSM highways in the core; 100 % found within 40 m in every class (residential 48,833, service 8,394, tertiary 6,068, secondary 4,068, unclassified 2,893, trunk 2,702, primary 1,424, links, track 1,145, living_street 266).
 - Buildings: 6,163 of 6,163 building ways have a package polygon at their representative point (relations not checked).
 - Suspicious items: none left. The one flagged building (w509508067, 52.33693 E 27.82138 N) was a test artefact: a concave outline whose vertex-mean centroid lies 39.5 m outside it; the package polygon has the same area (8,087.6 m2) as the profile output. The test now uses a representative point.
 
