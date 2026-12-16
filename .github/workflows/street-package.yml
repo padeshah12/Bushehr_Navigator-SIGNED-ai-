@@ -225,10 +225,10 @@ jobs:
           cp -r artifacts/street-emulator/. "$d/run-${{ github.run_id }}/" 2>/dev/null || true
           cp -r dist/report/. "$d/run-${{ github.run_id }}/" 2>/dev/null || true
           git config user.name github-actions; git config user.email actions@users.noreply.github.com
-          git checkout --orphan ci-shots-street
-          git rm -rf . >/dev/null 2>&1 || true
+          # additive: earlier run-<id>/ evidence directories are kept, never wiped
+          if git fetch origin ci-screenshots-street 2>/dev/null; then git checkout -B ci-shots-street FETCH_HEAD; else git checkout --orphan ci-shots-street; git rm -rf . >/dev/null 2>&1 || true; fi
           cp -r "$d"/run-* . && git add run-* && git commit -qm "Street package run ${{ github.run_id }} (${{ github.sha }})"
-          git push -f origin ci-shots-street:ci-screenshots-street
+          git push origin ci-shots-street:ci-screenshots-street
       - name: Release the APK and the package (no artifact quota involved)
         if: ${{ !cancelled() && steps.emulator.outcome == 'success' }}
         run: |

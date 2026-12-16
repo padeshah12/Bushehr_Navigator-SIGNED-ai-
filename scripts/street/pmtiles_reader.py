@@ -263,6 +263,26 @@ def _points(geometry):
     return out
 
 
+def _paths(geometry):
+    """Decode MVT line/polygon geometry to a list of paths [(x, y), ...] in tile units (polygon rings are not re-closed)."""
+    vals, paths, cur, x, y, i = _packed_varints(geometry), [], None, 0, 0, 0
+    while i < len(vals):
+        cmd, count = vals[i] & 7, vals[i] >> 3
+        i += 1
+        if cmd == 7:
+            continue
+        for _ in range(count):
+            x += _zigzag(vals[i])
+            y += _zigzag(vals[i + 1])
+            i += 2
+            if cmd == 1:
+                cur = [(x, y)]
+                paths.append(cur)
+            else:
+                cur.append((x, y))
+    return paths
+
+
 def tile_point_to_lonlat(z, tx, ty, x, y, extent=4096):
     n = 1 << z
     lon = (tx + x / extent) / n * 360.0 - 180.0
@@ -302,6 +322,8 @@ def decode_mvt(data):
             item = {"type": gtype, "props": props, "extent": extent}
             if gtype == 1:
                 item["points"] = _points(geom)
+            elif gtype in (2, 3):
+                item["paths"] = _paths(geom)
             out.append(item)
         layers[name] = out
     return layers

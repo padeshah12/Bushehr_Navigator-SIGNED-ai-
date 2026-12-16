@@ -42,8 +42,7 @@ jobs:
           mkdir -p /tmp/pub/run-${{ github.run_id }}
           cp -f bushehr-boundary-audit.json boundary-extent-report.json data/boundaries/sources.json /tmp/pub/run-${{ github.run_id }}/ 2>/dev/null || true
           git config user.name "ci"; git config user.email "ci@users.noreply.github.com"
-          git fetch origin ci-boundary-reports 2>/dev/null && git checkout -B ci-boundary-reports FETCH_HEAD || git checkout --orphan ci-boundary-reports
-          git rm -rf . >/dev/null 2>&1 || true
+          git fetch origin ci-boundary-reports 2>/dev/null && git checkout -B ci-boundary-reports FETCH_HEAD || { git checkout --orphan ci-boundary-reports; git rm -rf . >/dev/null 2>&1 || true; }
           cp -r /tmp/pub/run-${{ github.run_id }} .
           git add run-${{ github.run_id }}
           git commit -m "boundary reports run ${{ github.run_id }}" && git push origin ci-boundary-reports
