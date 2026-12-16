@@ -191,7 +191,7 @@ def compare(a):
                 if not f["props"].get("name"):
                     pkg_c[(xx, yy, f["props"].get("subclass"))] += 1
     unn_rows = []
-    for key in sorted(set(k for k in mini_c if (k[0], k[1]) in tiles_needed)):
+    for key in sorted(set(k for k in mini_c if (k[0], k[1]) in tiles_needed), key=lambda k: (k[0], k[1], str(k[2]))):
         unn_rows.append({"z14": f"14/{key[0]}/{key[1]}", "subclass": key[2], "profile_alone_unnamed_features": mini_c[key], "package_unnamed_features": pkg_c.get(key, 0),
                          "verdict": "CONSISTENT" if pkg_c.get(key, 0) >= mini_c[key] else "UNEXPECTED (package has fewer than the profile alone emits)"})
     src_unnamed = [r for r in allobj if r["kind"] == "poi" and not r["name"]]
