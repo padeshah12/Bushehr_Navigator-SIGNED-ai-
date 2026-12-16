@@ -191,17 +191,24 @@ def main():
 
     # 4 neighbour coverage
     cnt, far = Counter(), []
-    outside = 0
+    strict_out, no_touch, maxd = 0, 0, 0.0
     for (x, y) in tiles[14]:
-        c = tile_box(14, x, y).centroid
+        tb = tile_box(14, x, y)
+        c = tb.centroid
         if not pclip.contains(c):
-            outside += 1
+            strict_out += 1  # edge tiles legitimately have their centre outside the polygon
+            maxd = max(maxd, clip.distance(c) * DEG_M)
+        if not pclip.intersects(tb):
+            no_touch += 1
         p = next((n for g, n in prov if g.contains(c)), "(none)")
         cnt[p] += 1
         d = core.distance(c) * DEG_M
         if "ushehr" not in p and d > 3000 + 2 * 1000:
             far.append((x, y, p, round(d)))
-    add("T4 no package z14 tile centre lies outside the clip polygon", "PASS" if outside == 0 else "FAIL", len(tiles[14]), outside, f"tiles per OCHA province (centre): {dict(cnt)}")
+    add("T4 every package z14 tile intersects the clip polygon (a tile cannot be wanted if it does not touch it)", "PASS" if no_touch == 0 else "FAIL", len(tiles[14]), no_touch,
+        f"tiles whose CENTRE is outside the polygon (edge tiles): {strict_out}, farthest centre {round(maxd)} m outside (a z14 tile is about 1.5-2 km wide). "
+        f"The first run of this audit used the centre test and reported FAIL (267 tiles); that criterion was wrong for edge tiles and is replaced by this one, both results are kept in the evidence. "
+        f"Tiles per OCHA province (centre): {dict(cnt)}")
     add("T4b tiles in neighbouring provinces stay within margin (3 km + 2 km tile slack) of the core", "PASS" if not far else "FAIL", len(tiles[14]), len(far), f"far tiles: {far[:10]}")
 
     # 5 roads

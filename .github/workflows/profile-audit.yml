@@ -78,11 +78,17 @@ jobs:
           cp -r "$mod" audit/out/profile-src/layers
           find pt-src/planetiler-openmaptiles \( -name '*.yml' -o -name '*.yaml' -o -name 'OpenMapTilesProfile.java' \) -not -path '*/test/*' -not -path '*/.git/*' -size -400k | while read f; do cp "$f" audit/out/profile-src/ ; done
           du -sh audit/out/profile-src
+      - name: Data-quality tests (settlements, neighbours, roads, buildings)
+        run: |
+          PKG=$(dirname "$(find audit/pkg -name tiles.pmtiles | head -1)"); echo "PKG=$PKG" >> "$GITHUB_ENV"
+          echo "start $(date -u +%FT%TZ)"
+          python scripts/street/data_quality_audit.py --clip-pbf audit/clip.osm.pbf --full-pbf .map-data/iran-latest.osm.pbf --package "$PKG" \
+            --layers audit/layers --out audit/out/quality
+          cat audit/out/quality/quality-tests.md >> "$GITHUB_STEP_SUMMARY"
+          echo "end $(date -u +%FT%TZ)"
       - name: Object-level collect (POI, place, tracks vs package)
         run: |
-          PKG=$(dirname "$(find audit/pkg -name tiles.pmtiles | head -1)")
-          echo "PKG=$PKG" >> "$GITHUB_ENV"
-          python scripts/street/profile_audit.py collect --pbf audit/clip.osm.pbf --package "$PKG" --layers audit/layers --out audit/out/profile
+          python scripts/street/profile_audit.py collect --pbf audit/clip.osm.pbf --package "$PKG" --layers audit/layers --out audit/out/profile --buildings-json audit/out/quality/buildings-uncovered.json
       - name: Run the SAME Planetiler release on only the objects missing from the package
         run: |
           set -e
@@ -96,13 +102,6 @@ jobs:
           cp audit/mini.osm.pbf audit/out/profile/
       - name: Compare profile output with the package
         run: python scripts/street/profile_audit.py compare --mini audit/mini.pmtiles --package "$PKG" --out audit/out/profile
-      - name: Data-quality tests (settlements, neighbours, roads, buildings)
-        run: |
-          echo "start $(date -u +%FT%TZ)"
-          python scripts/street/data_quality_audit.py --clip-pbf audit/clip.osm.pbf --full-pbf .map-data/iran-latest.osm.pbf --package "$PKG" \
-            --layers audit/layers --out audit/out/quality
-          cat audit/out/quality/quality-tests.md >> "$GITHUB_STEP_SUMMARY"
-          echo "end $(date -u +%FT%TZ)"
       - name: Publish (additive; nothing is deleted) to a pre-release and the evidence branch
         if: always()
         run: |

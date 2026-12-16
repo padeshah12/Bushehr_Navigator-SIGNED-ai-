@@ -35,9 +35,10 @@ Z13_TILES = {(5255, 3386), (5256, 3386), (5262, 3388)}
 
 
 class Objs(osmium.SimpleHandler):
-    def __init__(self):
+    def __init__(self, extra_buildings=()):
         super().__init__()
-        self.rows = []   # dict(id, kind(poi|place|track), key, name, lon, lat, tags)
+        self.rows = []   # dict(id, kind(poi|place|track|building), key, name, lon, lat, tags)
+        self.extra_buildings = set(extra_buildings)
 
     def _row(self, oid, kind, key, tags, lon, lat):
         self.rows.append({"id": oid, "kind": kind, "key": key, "name": tags.get("name", ""),
@@ -63,6 +64,8 @@ class Objs(osmium.SimpleHandler):
         k = next((k for k in POI_KEYS if k in t), None)
         if k:
             self._row(f"w{w.id}", "poi", f"{k}={t[k]}", t, lon, lat)
+        if w.id in self.extra_buildings:
+            self._row(f"w{w.id}", "building", "building=" + t.get("building", ""), t, lon, lat)
         if t.get("highway") == "track":
             tiles = {tile_of(x, y) for x, y in pts}
             if any((tx // 2, ty // 2) in Z13_TILES for tx, ty in tiles):
@@ -80,7 +83,10 @@ def tile_names(pm, cache, x, y, layer):
 def collect(a):
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
-    h = Objs()
+    extra = []
+    if a.buildings_json and Path(a.buildings_json).is_file():
+        extra = [int(e["way"][1:]) for e in json.loads(Path(a.buildings_json).read_text())["examples"]]
+    h = Objs(extra)
     h.apply_file(a.pbf, locations=True)
     pm = PMTiles(Path(a.package) / "tiles.pmtiles")
     have = set()
@@ -96,9 +102,9 @@ def collect(a):
         if not pcore.contains(Point(r["lon"], r["lat"])):
             continue
         x, y = tile_of(r["lon"], r["lat"])
-        layer = {"poi": "poi", "place": "place", "track": "transportation"}[r["kind"]]
-        found = "no-name" if (not r["name"] and r["kind"] != "track") else None
-        if r["kind"] == "track":
+        layer = {"poi": "poi", "place": "place", "track": "transportation", "building": "building"}[r["kind"]]
+        found = "no-name" if (not r["name"] and r["kind"] not in ("track", "building")) else None
+        if r["kind"] in ("track", "building"):
             found = "n/a"
         elif r["name"]:
             names = []
@@ -141,24 +147,81 @@ def compare(a):
     out = Path(a.out)
     pm, idx = mini_index(a.mini)
     rows = list(csv.DictReader(open(out / "missing-objects.csv", encoding="utf-8")))
+    allobj = list(csv.DictReader(open(out / "objects.csv", encoding="utf-8")))
+    pk = PMTiles(Path(a.package) / "tiles.pmtiles")
+    pcache = {}
+
+    def pkg_tile(x, y):
+        if (x, y) not in pcache:
+            raw = pk.get_tile(14, x, y)
+            pcache[(x, y)] = decode_mvt(raw) if raw else None
+        return pcache[(x, y)]
+
     res, cls = [], Counter()
+    # (a) named POI / place objects absent from the package: does the profile itself emit them?
     for r in rows:
-        z, x, y = map(int, r["z14"].split("/"))
-        layer = {"poi": "poi", "place": "place", "track": "transportation"}[r["kind"]]
-        if r["kind"] == "track":
+        if r["kind"] in ("track",) or (r["kind"] in ("poi", "place") and not r["name"]):
             continue
+        z, x, y = map(int, r["z14"].split("/"))
+        layer = {"poi": "poi", "place": "place", "building": "building"}[r["kind"]]
         feats = []
         for dx in (-1, 0, 1):
             for dy in (-1, 0, 1):
                 feats += idx.get((14, x + dx, y + dy), {}).get(layer, [])
-        if r["name"]:
-            hit = [f for f in feats if f["props"].get("name") == r["name"]]
-        else:
-            hit = feats  # mini PBF holds only missing objects, so any feature near an unnamed object is a candidate
+        hit = [f for f in feats if f["props"].get("name") == r["name"]] if r["name"] else feats
         verdict = "UNEXPECTED (profile emits it, package lacks it)" if hit else "INTENTIONAL-PROFILE (profile emits nothing for it)"
         detail = "; ".join(f"class={f['props'].get('class')} subclass={f['props'].get('subclass')}" for f in hit[:2])
         res.append({**r, "verdict": verdict, "profile_output": detail})
-        cls[(r["kind"], r["key"], verdict.split(" ")[0])] += 1
+        cls[(r["kind"], "named" if r["name"] else "-", verdict.split(" ")[0])] += 1
+    # (b) unnamed POIs: compare unnamed feature counts per (tile, subclass): same profile alone (mini) vs package
+    def unnamed_counts(get):
+        c = Counter()
+        for (zz, xx, yy), layers in get:
+            for f in layers.get("poi", []):
+                if not f["props"].get("name"):
+                    c[(xx, yy, f["props"].get("subclass"))] += 1
+        return c
+    mini_c = unnamed_counts((k, v) for k, v in idx.items() if k[0] == 14)
+    tiles_needed = {tuple(map(int, r["z14"].split("/")[1:])) for r in allobj if r["kind"] == "poi" and not r["name"]}
+    pkg_c = Counter()
+    for (xx, yy) in tiles_needed:
+        t = pkg_tile(xx, yy)
+        if t:
+            for f in t.get("poi", []):
+                if not f["props"].get("name"):
+                    pkg_c[(xx, yy, f["props"].get("subclass"))] += 1
+    unn_rows = []
+    for key in sorted(set(k for k in mini_c if (k[0], k[1]) in tiles_needed)):
+        unn_rows.append({"z14": f"14/{key[0]}/{key[1]}", "subclass": key[2], "profile_alone_unnamed_features": mini_c[key], "package_unnamed_features": pkg_c.get(key, 0),
+                         "verdict": "CONSISTENT" if pkg_c.get(key, 0) >= mini_c[key] else "UNEXPECTED (package has fewer than the profile alone emits)"})
+    src_unnamed = [r for r in allobj if r["kind"] == "poi" and not r["name"]]
+    cls[("poi", "unnamed-objects-in-source", "n")] = len(src_unnamed)
+    cls[("poi", "unnamed-features-emitted-by-profile-alone", "n")] = sum(mini_c[k] for k in mini_c if (k[0], k[1]) in tiles_needed)
+    cls[("poi", "unnamed-features-in-package-same-tiles-and-subclasses", "n")] = sum(pkg_c.get((k[0], k[1], k[2]), 0) for k in mini_c if (k[0], k[1]) in tiles_needed)
+    cls[("poi", "unnamed-tile-subclass-cells-with-fewer-package-features", "n")] = sum(1 for u in unn_rows if u["verdict"].startswith("UNEXP"))
+    with open(out / "unnamed-poi-cells.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(unn_rows[0].keys()) if unn_rows else ["x"])
+        w.writeheader()
+        w.writerows(unn_rows)
+    # (c) tile-level mismatches: every source object whose z14 tile has no POI/place layer in the package
+    tl = []
+    for r in allobj:
+        if r["kind"] not in ("poi", "place"):
+            continue
+        z, x, y = map(int, r["z14"].split("/"))
+        t = pkg_tile(x, y)
+        if t is None or t.get(r["kind"]):
+            continue
+        mini_t = idx.get((14, x, y), {})
+        emits = [f for f in mini_t.get(r["kind"], []) if (f["props"].get("name") == r["name"] if r["name"] else not f["props"].get("name"))]
+        v = ("UNEXPECTED (profile emits, package tile has no layer)" if emits else "INTENTIONAL-PROFILE (profile emits nothing for this object)") if (r["package"] != "in-package") else "present nearby"
+        tl.append({**r, "package_tile_present": t is not None, "verdict": v, "profile_output": "; ".join(f"class={f['props'].get('class')}" for f in emits[:2])})
+    with open(out / "tile-level-mismatch-objects.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(tl[0].keys()) if tl else ["x"])
+        w.writeheader()
+        w.writerows(tl)
+    cls[("tile-level", "objects-in-layerless-tiles", "n")] = len(tl)
+    cls[("tile-level", "tiles", "n")] = len({t["z14"] + t["kind"] for t in tl})
     # tracks: mini z13 tile versus its z14 children
     tr = []
     for (tx, ty) in sorted(Z13_TILES):
@@ -168,7 +231,6 @@ def compare(a):
         pkg13 = 0  # the package has no z13 tile here (audit A); children counted from the package below
         tr.append({"tile": f"13/{tx}/{ty}", "mini_profile_z13_transportation_features": len(z13), "mini_profile_z14_children_features": ksum,
                    "mini_z14_classes": dict(Counter(f["props"].get("class") for k in kids for f in k))})
-    pk = PMTiles(Path(a.package) / "tiles.pmtiles")
     for t in tr:
         z, tx, ty = map(int, t["tile"].split("/"))
         c = Counter()
@@ -199,6 +261,7 @@ def main():
     c.add_argument("--package", required=True)
     c.add_argument("--layers", required=True)
     c.add_argument("--out", required=True)
+    c.add_argument("--buildings-json", default="")
     m = sub.add_parser("compare")
     m.add_argument("--mini", required=True)
     m.add_argument("--package", required=True)
