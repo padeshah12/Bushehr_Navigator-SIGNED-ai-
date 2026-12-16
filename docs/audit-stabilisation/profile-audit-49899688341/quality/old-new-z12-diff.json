@@ -1,0 +1,642 @@
+{
+ "areas": {
+  "Bushehr": {
+   "identical": 993,
+   "changed_geometry": 1,
+   "lost": 0,
+   "new_only": 0,
+   "per_layer": {
+    "boundary": {
+     "changed_geometry": 1
+    }
+   },
+   "lost_examples": [],
+   "changed_examples": [
+    {
+     "tile": "12/2625/1702",
+     "layer": "boundary",
+     "class": null,
+     "name": null,
+     "first_vertex_lonlat": [
+      50.80215,
+      29.05985
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 2,
+     "min_metres_to_clip_edge": 2013
+    }
+   ],
+   "new_only_examples": [],
+   "lost_or_changed_inside_clip_near_edge": 1,
+   "unexplained_inside_clip": 0,
+   "unexplained_examples": []
+  },
+  "Borazjan": {
+   "identical": 1060,
+   "changed_geometry": 0,
+   "lost": 0,
+   "new_only": 0,
+   "per_layer": {},
+   "lost_examples": [],
+   "changed_examples": [],
+   "new_only_examples": [],
+   "lost_or_changed_inside_clip_near_edge": 0,
+   "unexplained_inside_clip": 0,
+   "unexplained_examples": []
+  },
+  "Ganaveh": {
+   "identical": 649,
+   "changed_geometry": 0,
+   "lost": 0,
+   "new_only": 0,
+   "per_layer": {},
+   "lost_examples": [],
+   "changed_examples": [],
+   "new_only_examples": [],
+   "lost_or_changed_inside_clip_near_edge": 0,
+   "unexplained_inside_clip": 0,
+   "unexplained_examples": []
+  },
+  "Deylam": {
+   "identical": 267,
+   "changed_geometry": 0,
+   "lost": 2,
+   "new_only": 0,
+   "per_layer": {
+    "place": {
+     "lost": 2
+    }
+   },
+   "lost_examples": [
+    {
+     "tile": "12/2617/1688",
+     "layer": "place",
+     "class": "village",
+     "name": "زلقی",
+     "first_vertex_lonlat": [
+      50.09592,
+      30.21279
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 3029
+    },
+    {
+     "tile": "12/2618/1688",
+     "layer": "place",
+     "class": "village",
+     "name": "زلقی",
+     "first_vertex_lonlat": [
+      50.09592,
+      30.21279
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 3029
+    }
+   ],
+   "changed_examples": [],
+   "new_only_examples": [],
+   "lost_or_changed_inside_clip_near_edge": 2,
+   "unexplained_inside_clip": 0,
+   "unexplained_examples": []
+  },
+  "Kangan": {
+   "identical": 984,
+   "changed_geometry": 0,
+   "lost": 0,
+   "new_only": 0,
+   "per_layer": {},
+   "lost_examples": [],
+   "changed_examples": [],
+   "new_only_examples": [],
+   "lost_or_changed_inside_clip_near_edge": 0,
+   "unexplained_inside_clip": 0,
+   "unexplained_examples": []
+  },
+  "Asaluyeh": {
+   "identical": 748,
+   "changed_geometry": 0,
+   "lost": 39,
+   "new_only": 0,
+   "per_layer": {
+    "place": {
+     "lost": 28
+    },
+    "landcover": {
+     "lost": 1
+    },
+    "landuse": {
+     "lost": 1
+    },
+    "transportation": {
+     "lost": 8
+    },
+    "transportation_name": {
+     "lost": 1
+    }
+   },
+   "lost_examples": [
+    {
+     "tile": "12/2646/1721",
+     "layer": "place",
+     "class": "town",
+     "name": "گله دار",
+     "first_vertex_lonlat": [
+      52.66112,
+      27.66337
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 7739
+    },
+    {
+     "tile": "12/2646/1721",
+     "layer": "place",
+     "class": "town",
+     "name": "فال",
+     "first_vertex_lonlat": [
+      52.6974,
+      27.62645
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 6187
+    },
+    {
+     "tile": "12/2646/1721",
+     "layer": "place",
+     "class": "village",
+     "name": "ده نو",
+     "first_vertex_lonlat": [
+      52.6688,
+      27.65147
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 7488
+    },
+    {
+     "tile": "12/2646/1721",
+     "layer": "place",
+     "class": "village",
+     "name": "چاه محمدحاجی",
+     "first_vertex_lonlat": [
+      52.695,
+      27.63995
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 7438
+    },
+    {
+     "tile": "12/2646/1721",
+     "layer": "place",
+     "class": "village",
+     "name": "ده بالا",
+     "first_vertex_lonlat": [
+      52.67477,
+      27.64172
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 6777
+    },
+    {
+     "tile": "12/2646/1721",
+     "layer": "place",
+     "class": "village",
+     "name": "هورمه",
+     "first_vertex_lonlat": [
+      52.64831,
+      27.67112
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 7259
+    },
+    {
+     "tile": "12/2646/1721",
+     "layer": "place",
+     "class": "village",
+     "name": "حاجی آباد",
+     "first_vertex_lonlat": [
+      52.71534,
+      27.61151
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 5617
+    },
+    {
+     "tile": "12/2646/1721",
+     "layer": "place",
+     "class": "village",
+     "name": "چاه خالوها",
+     "first_vertex_lonlat": [
+      52.72676,
+      27.61044
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 6093
+    },
+    {
+     "tile": "12/2646/1721",
+     "layer": "place",
+     "class": "village",
+     "name": "خواجه مراد",
+     "first_vertex_lonlat": [
+      52.7189,
+      27.62159
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 6793
+    },
+    {
+     "tile": "12/2647/1721",
+     "layer": "landcover",
+     "class": "farmland",
+     "name": null,
+     "first_vertex_lonlat": [
+      52.73575,
+      27.59793
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 5,
+     "min_metres_to_clip_edge": 5393
+    },
+    {
+     "tile": "12/2647/1721",
+     "layer": "landuse",
+     "class": "residential",
+     "name": null,
+     "first_vertex_lonlat": [
+      52.73575,
+      27.59552
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 6,
+     "min_metres_to_clip_edge": 5156
+    },
+    {
+     "tile": "12/2647/1721",
+     "layer": "place",
+     "class": "town",
+     "name": "گله دار",
+     "first_vertex_lonlat": [
+      52.66112,
+      27.66337
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 7739
+    },
+    {
+     "tile": "12/2647/1721",
+     "layer": "place",
+     "class": "town",
+     "name": "فال",
+     "first_vertex_lonlat": [
+      52.6974,
+      27.62645
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 6187
+    },
+    {
+     "tile": "12/2647/1721",
+     "layer": "place",
+     "class": "village",
+     "name": "ده نو",
+     "first_vertex_lonlat": [
+      52.6688,
+      27.65147
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 7488
+    },
+    {
+     "tile": "12/2647/1721",
+     "layer": "place",
+     "class": "village",
+     "name": "چاه محمدحاجی",
+     "first_vertex_lonlat": [
+      52.695,
+      27.63995
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 7438
+    },
+    {
+     "tile": "12/2647/1721",
+     "layer": "place",
+     "class": "village",
+     "name": "ده بالا",
+     "first_vertex_lonlat": [
+      52.67477,
+      27.64172
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 6777
+    },
+    {
+     "tile": "12/2647/1721",
+     "layer": "place",
+     "class": "village",
+     "name": "شول",
+     "first_vertex_lonlat": [
+      52.78399,
+      27.58639
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 6673
+    },
+    {
+     "tile": "12/2647/1721",
+     "layer": "place",
+     "class": "village",
+     "name": "هورمه",
+     "first_vertex_lonlat": [
+      52.64831,
+      27.67112
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 7259
+    },
+    {
+     "tile": "12/2647/1721",
+     "layer": "place",
+     "class": "village",
+     "name": "زیغان",
+     "first_vertex_lonlat": [
+      52.73907,
+      27.59409
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 5188
+    },
+    {
+     "tile": "12/2647/1721",
+     "layer": "place",
+     "class": "village",
+     "name": "ارودان",
+     "first_vertex_lonlat": [
+      52.79958,
+      27.58633
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 7446
+    }
+   ],
+   "changed_examples": [],
+   "new_only_examples": [],
+   "lost_or_changed_inside_clip_near_edge": 39,
+   "unexplained_inside_clip": 0,
+   "unexplained_examples": []
+  },
+  "Jam": {
+   "identical": 995,
+   "changed_geometry": 0,
+   "lost": 5,
+   "new_only": 0,
+   "per_layer": {
+    "place": {
+     "lost": 5
+    }
+   },
+   "lost_examples": [
+    {
+     "tile": "12/2643/1717",
+     "layer": "place",
+     "class": "village",
+     "name": "کوربلند",
+     "first_vertex_lonlat": [
+      52.46897,
+      27.95193
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 3085
+    },
+    {
+     "tile": "12/2644/1717",
+     "layer": "place",
+     "class": "village",
+     "name": "دارالمیزان",
+     "first_vertex_lonlat": [
+      52.48609,
+      27.94086
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 3961
+    },
+    {
+     "tile": "12/2644/1717",
+     "layer": "place",
+     "class": "village",
+     "name": "گاوچاه",
+     "first_vertex_lonlat": [
+      52.47585,
+      27.94289
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 3131
+    },
+    {
+     "tile": "12/2644/1717",
+     "layer": "place",
+     "class": "village",
+     "name": "کوربلند",
+     "first_vertex_lonlat": [
+      52.46897,
+      27.95193
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 3085
+    },
+    {
+     "tile": "12/2644/1717",
+     "layer": "place",
+     "class": "village",
+     "name": "میو",
+     "first_vertex_lonlat": [
+      52.516,
+      27.92244
+     ],
+     "wholly_inside_clip": false,
+     "vertices_outside_clip": 1,
+     "min_metres_to_clip_edge": 5878
+    }
+   ],
+   "changed_examples": [],
+   "new_only_examples": [],
+   "lost_or_changed_inside_clip_near_edge": 5,
+   "unexplained_inside_clip": 0,
+   "unexplained_examples": []
+  },
+  "Dayyer": {
+   "identical": 539,
+   "changed_geometry": 0,
+   "lost": 0,
+   "new_only": 0,
+   "per_layer": {},
+   "lost_examples": [],
+   "changed_examples": [],
+   "new_only_examples": [],
+   "lost_or_changed_inside_clip_near_edge": 0,
+   "unexplained_inside_clip": 0,
+   "unexplained_examples": []
+  },
+  "Khormoj": {
+   "identical": 353,
+   "changed_geometry": 0,
+   "lost": 0,
+   "new_only": 0,
+   "per_layer": {},
+   "lost_examples": [],
+   "changed_examples": [],
+   "new_only_examples": [],
+   "lost_or_changed_inside_clip_near_edge": 0,
+   "unexplained_inside_clip": 0,
+   "unexplained_examples": []
+  },
+  "Ahram": {
+   "identical": 452,
+   "changed_geometry": 0,
+   "lost": 0,
+   "new_only": 0,
+   "per_layer": {},
+   "lost_examples": [],
+   "changed_examples": [],
+   "new_only_examples": [],
+   "lost_or_changed_inside_clip_near_edge": 0,
+   "unexplained_inside_clip": 0,
+   "unexplained_examples": []
+  },
+  "Bandar Rig": {
+   "identical": 437,
+   "changed_geometry": 0,
+   "lost": 0,
+   "new_only": 0,
+   "per_layer": {},
+   "lost_examples": [],
+   "changed_examples": [],
+   "new_only_examples": [],
+   "lost_or_changed_inside_clip_near_edge": 0,
+   "unexplained_inside_clip": 0,
+   "unexplained_examples": []
+  },
+  "Shabankareh": {
+   "identical": 516,
+   "changed_geometry": 0,
+   "lost": 0,
+   "new_only": 0,
+   "per_layer": {},
+   "lost_examples": [],
+   "changed_examples": [],
+   "new_only_examples": [],
+   "lost_or_changed_inside_clip_near_edge": 0,
+   "unexplained_inside_clip": 0,
+   "unexplained_examples": []
+  }
+ },
+ "tests": [
+  {
+   "name": "D1 Bushehr: old-vs-new z12 differences are clip-edge effects",
+   "status": "PASS",
+   "checked": 1,
+   "failed": 0,
+   "detail": "identical 993, changed geometry 1, lost 0, new-only 0, per layer {'boundary': {'changed_geometry': 1}}; unexplained 0"
+  },
+  {
+   "name": "D1 Borazjan: old-vs-new z12 differences are clip-edge effects",
+   "status": "PASS",
+   "checked": 0,
+   "failed": 0,
+   "detail": "identical 1060, changed geometry 0, lost 0, new-only 0, per layer {}; unexplained 0"
+  },
+  {
+   "name": "D1 Ganaveh: old-vs-new z12 differences are clip-edge effects",
+   "status": "PASS",
+   "checked": 0,
+   "failed": 0,
+   "detail": "identical 649, changed geometry 0, lost 0, new-only 0, per layer {}; unexplained 0"
+  },
+  {
+   "name": "D1 Deylam: old-vs-new z12 differences are clip-edge effects",
+   "status": "PASS",
+   "checked": 2,
+   "failed": 0,
+   "detail": "identical 267, changed geometry 0, lost 2, new-only 0, per layer {'place': {'lost': 2}}; unexplained 0"
+  },
+  {
+   "name": "D1 Kangan: old-vs-new z12 differences are clip-edge effects",
+   "status": "PASS",
+   "checked": 0,
+   "failed": 0,
+   "detail": "identical 984, changed geometry 0, lost 0, new-only 0, per layer {}; unexplained 0"
+  },
+  {
+   "name": "D1 Asaluyeh: old-vs-new z12 differences are clip-edge effects",
+   "status": "PASS",
+   "checked": 39,
+   "failed": 0,
+   "detail": "identical 748, changed geometry 0, lost 39, new-only 0, per layer {'place': {'lost': 28}, 'landcover': {'lost': 1}, 'landuse': {'lost': 1}, 'transportation': {'lost': 8}, 'transportation_name': {'lost': 1}}; unexplained 0"
+  },
+  {
+   "name": "D1 Jam: old-vs-new z12 differences are clip-edge effects",
+   "status": "PASS",
+   "checked": 5,
+   "failed": 0,
+   "detail": "identical 995, changed geometry 0, lost 5, new-only 0, per layer {'place': {'lost': 5}}; unexplained 0"
+  },
+  {
+   "name": "D1 Dayyer: old-vs-new z12 differences are clip-edge effects",
+   "status": "PASS",
+   "checked": 0,
+   "failed": 0,
+   "detail": "identical 539, changed geometry 0, lost 0, new-only 0, per layer {}; unexplained 0"
+  },
+  {
+   "name": "D1 Khormoj: old-vs-new z12 differences are clip-edge effects",
+   "status": "PASS",
+   "checked": 0,
+   "failed": 0,
+   "detail": "identical 353, changed geometry 0, lost 0, new-only 0, per layer {}; unexplained 0"
+  },
+  {
+   "name": "D1 Ahram: old-vs-new z12 differences are clip-edge effects",
+   "status": "PASS",
+   "checked": 0,
+   "failed": 0,
+   "detail": "identical 452, changed geometry 0, lost 0, new-only 0, per layer {}; unexplained 0"
+  },
+  {
+   "name": "D1 Bandar Rig: old-vs-new z12 differences are clip-edge effects",
+   "status": "PASS",
+   "checked": 0,
+   "failed": 0,
+   "detail": "identical 437, changed geometry 0, lost 0, new-only 0, per layer {}; unexplained 0"
+  },
+  {
+   "name": "D1 Shabankareh: old-vs-new z12 differences are clip-edge effects",
+   "status": "PASS",
+   "checked": 0,
+   "failed": 0,
+   "detail": "identical 516, changed geometry 0, lost 0, new-only 0, per layer {}; unexplained 0"
+  }
+ ]
+}
