@@ -1,0 +1,649 @@
+{
+  "checks": {
+    "bundled package installs and is named on the map screen": {
+      "ok": true,
+      "detail": "after 17.6 s"
+    },
+    "airplane mode is on": {
+      "ok": true,
+      "detail": "airplane_mode_on=1"
+    },
+    "no route to the internet (IP and DNS)": {
+      "ok": true,
+      "detail": " | "
+    },
+    "package still installed after closing and cold-starting the app offline": {
+      "ok": true,
+      "detail": "'1 u0_a192 u0_a192 7664097 2026-12-16 09:06 files/map-packages/bushehr-street/tiles.pmtiles' -> '1 u0_a192 u0_a192 7664097 2026-12-16 09:06 files/map-packages/bushehr-street/tiles.pmtiles'"
+    },
+    "01-province-z7: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=28.80000 lon=51.20000 z=7.20 vs wanted 28.80000,51.20000,z7.2"
+    },
+    "01-province-z7: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "02-bushehr-z12: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=28.92639 lon=50.85139 z=12.00 vs wanted 28.92639,50.85139,z12.0"
+    },
+    "02-bushehr-z12: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "03-bushehr-z13: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=28.92639 lon=50.85139 z=13.00 vs wanted 28.92639,50.85139,z13.0"
+    },
+    "03-bushehr-z13: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "04-bushehr-z14: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=28.92639 lon=50.85139 z=14.00 vs wanted 28.92639,50.85139,z14.0"
+    },
+    "04-bushehr-z14: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "05-bushehr-z15-OVERZOOM-of-z14: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=28.92639 lon=50.85139 z=15.00 vs wanted 28.92639,50.85139,z15.0"
+    },
+    "05-bushehr-z15-OVERZOOM-of-z14: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "06-borazjan-z13: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=29.26944 lon=51.22000 z=13.00 vs wanted 29.26944,51.22000,z13.0"
+    },
+    "06-borazjan-z13: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "07-ganaveh-z13: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=29.58083 lon=50.51722 z=13.00 vs wanted 29.58083,50.51722,z13.0"
+    },
+    "07-ganaveh-z13: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "08-deylam-z13: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=30.05500 lon=50.16528 z=13.00 vs wanted 30.05500,50.16528,z13.0"
+    },
+    "08-deylam-z13: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "09-kangan-z12: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=27.83917 lon=52.06083 z=12.00 vs wanted 27.83917,52.06083,z12.0"
+    },
+    "09-kangan-z12: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "10-kangan-z14: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=27.83917 lon=52.06083 z=14.00 vs wanted 27.83917,52.06083,z14.0"
+    },
+    "10-kangan-z14: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "11-asaluyeh-z12: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=27.47444 lon=52.61139 z=12.00 vs wanted 27.47444,52.61139,z12.0"
+    },
+    "11-asaluyeh-z12: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "12-jam-z13: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=27.82111 lon=52.33056 z=13.00 vs wanted 27.82111,52.33056,z13.0"
+    },
+    "12-jam-z13: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "13-dayyer-z13: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=27.84028 lon=51.94000 z=13.00 vs wanted 27.84028,51.94000,z13.0"
+    },
+    "13-dayyer-z13: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "14-khormoj-z13: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=28.65722 lon=51.38111 z=13.00 vs wanted 28.65722,51.38111,z13.0"
+    },
+    "14-khormoj-z13: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "15-ahram-z13: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=28.88278 lon=51.27556 z=13.00 vs wanted 28.88278,51.27556,z13.0"
+    },
+    "15-ahram-z13: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "16-bandar-rig-z13: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=29.48722 lon=50.63083 z=13.00 vs wanted 29.48722,50.63083,z13.0"
+    },
+    "16-bandar-rig-z13: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "17-shabankareh-z13: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=29.46972 lon=50.99389 z=13.00 vs wanted 29.46972,50.99389,z13.0"
+    },
+    "17-shabankareh-z13: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "18-kharg-island-z12: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=29.25900 lon=50.31900 z=12.00 vs wanted 29.25900,50.31900,z12.0"
+    },
+    "18-kharg-island-z12: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "19-intercity-road-z10: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=28.95000 lon=51.05000 z=10.00 vs wanted 28.95000,51.05000,z10.0"
+    },
+    "19-intercity-road-z10: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "20-villages-z11: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=29.45000 lon=51.30000 z=11.00 vs wanted 29.45000,51.30000,z11.0"
+    },
+    "20-villages-z11: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "21-province-dark-z7: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=28.80000 lon=51.20000 z=7.20 vs wanted 28.80000,51.20000,z7.2"
+    },
+    "21-province-dark-z7: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "22-bushehr-z13-dark: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=28.92639 lon=50.85139 z=13.00 vs wanted 28.92639,50.85139,z13.0"
+    },
+    "22-bushehr-z13-dark: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "23-kangan-z12-dark: app camera matches the cited place and zoom": {
+      "ok": true,
+      "detail": "camera lat=27.83917 lon=52.06083 z=12.00 vs wanted 27.83917,52.06083,z12.0"
+    },
+    "23-kangan-z12-dark: app alive": {
+      "ok": true,
+      "detail": ""
+    },
+    "all shots are unique images": {
+      "ok": true,
+      "detail": "23 unique of 23"
+    },
+    "interaction shots all differ (zoom in, pan, zoom out, live theme change)": {
+      "ok": true,
+      "detail": "30-interact-start, 31-after-zoom-in-button, 32-after-pan, 33-after-zoom-out-button, 34-theme-switched-live-dark"
+    },
+    "app alive after interaction": {
+      "ok": true,
+      "detail": ""
+    },
+    "tab 'نقشه' found and tapped, app alive": {
+      "ok": true,
+      "detail": "emulator"
+    },
+    "tab 'جست‌وجو' found and tapped, app alive": {
+      "ok": true,
+      "detail": "emulator"
+    },
+    "tab 'اکتشاف' found and tapped, app alive": {
+      "ok": true,
+      "detail": "emulator"
+    },
+    "tab 'ذخیره‌ها' found and tapped, app alive": {
+      "ok": true,
+      "detail": "emulator"
+    },
+    "tab 'تنظیمات' found and tapped, app alive": {
+      "ok": true,
+      "detail": "emulator"
+    },
+    "the five tab screens are five different images": {
+      "ok": true,
+      "detail": "emulator"
+    },
+    "no crash in the log": {
+      "ok": true,
+      "detail": "0 lines"
+    },
+    "no MapLibre style/glyph/tile errors in the log": {
+      "ok": true,
+      "detail": "0 lines"
+    },
+    "no remote request or network error in the log": {
+      "ok": true,
+      "detail": "0+0 lines"
+    },
+    "app alive at the end": {
+      "ok": true,
+      "detail": ""
+    }
+  },
+  "timings": {
+    "first_launch_to_package_ready_s": 17.6,
+    "cold_start_offline_total_ms": 4134,
+    "relaunch_to_package_named_s": 6.6,
+    "total_pss_kb": 153960
+  },
+  "shots": {
+    "01-province-z7": {
+      "lat": 28.8,
+      "lon": 51.2,
+      "zoom": 7.2,
+      "dark": false,
+      "native_zoom_data": true,
+      "sha256": "24ead3a5d71d1d9eafbaa4e37483a8ef7fc2ddee508a5a67c32ab514436c2112",
+      "camera_log": "12-16 09:07:29.753  5397  5397 I BushehrDbg: final lat=28.79999999999999 lon=51.20000000000002 zoom=7.2"
+    },
+    "02-bushehr-z12": {
+      "lat": 28.92639,
+      "lon": 50.85139,
+      "zoom": 12.0,
+      "dark": false,
+      "native_zoom_data": true,
+      "sha256": "58daf17bb5bec91401345716215e84d78a86f0ad5246a75d4ed9e332a3382af9",
+      "camera_log": "12-16 09:07:46.886  5554  5554 I BushehrDbg: final lat=28.926390000000005 lon=50.85139 zoom=12.0"
+    },
+    "03-bushehr-z13": {
+      "lat": 28.92639,
+      "lon": 50.85139,
+      "zoom": 13.0,
+      "dark": false,
+      "native_zoom_data": true,
+      "sha256": "9bd2447364d2a20ce72f5281866cc9f640b10e5aa97c384e36178b5b6b3d4d19",
+      "camera_log": "12-16 09:08:04.290  5680  5680 I BushehrDbg: final lat=28.926390000000005 lon=50.85139 zoom=13.0"
+    },
+    "04-bushehr-z14": {
+      "lat": 28.92639,
+      "lon": 50.85139,
+      "zoom": 14.0,
+      "dark": false,
+      "native_zoom_data": true,
+      "sha256": "58311a06da4e0f6554e7dbf4b8e379f26ed2d79058a05af1efd5bd751559b8cf",
+      "camera_log": "12-16 09:08:20.415  5790  5790 I BushehrDbg: final lat=28.926390000000005 lon=50.85139 zoom=14.0"
+    },
+    "05-bushehr-z15-OVERZOOM-of-z14": {
+      "lat": 28.92639,
+      "lon": 50.85139,
+      "zoom": 15.0,
+      "dark": false,
+      "native_zoom_data": false,
+      "sha256": "56724b7f3ec015388fa4ad7550da07f8f39b7f2e49919a275e706a1e4d158ca2",
+      "camera_log": "12-16 09:08:36.385  5913  5913 I BushehrDbg: final lat=28.926390000000005 lon=50.85139 zoom=15.0"
+    },
+    "06-borazjan-z13": {
+      "lat": 29.26944,
+      "lon": 51.22,
+      "zoom": 13.0,
+      "dark": false,
+      "native_zoom_data": true,
+      "sha256": "ba4a3013527a80d5431243818a7451db650ba00d1c6428454cd2c1071457dcd9",
+      "camera_log": "12-16 09:08:52.273  6021  6021 I BushehrDbg: final lat=29.269439999999957 lon=51.22000000000003 zoom=13.0"
+    },
+    "07-ganaveh-z13": {
+      "lat": 29.58083,
+      "lon": 50.51722,
+      "zoom": 13.0,
+      "dark": false,
+      "native_zoom_data": true,
+      "sha256": "f6ef1391987604e90a0c0d579f2ec8bdb038791d61b7d627599098cbef6d7712",
+      "camera_log": "12-16 09:09:07.813  6141  6141 I BushehrDbg: final lat=29.580829999999967 lon=50.51722000000004 zoom=13.0"
+    },
+    "08-deylam-z13": {
+      "lat": 30.055,
+      "lon": 50.16528,
+      "zoom": 13.0,
+      "dark": false,
+      "native_zoom_data": true,
+      "sha256": "0a7b851747c9ddc576a2734823fa01aa6bdef84b27dcfd586854c7df4dbc812a",
+      "camera_log": "12-16 09:09:23.827  6256  6256 I BushehrDbg: final lat=30.05499999999999 lon=50.165279999999996 zoom=13.0"
+    },
+    "09-kangan-z12": {
+      "lat": 27.83917,
+      "lon": 52.06083,
+      "zoom": 12.0,
+      "dark": false,
+      "native_zoom_data": true,
+      "sha256": "ea1a4c3c8a72863de47091c3a573e8a155641979e07f88e0c079040e068f6927",
+      "camera_log": "12-16 09:09:39.684  6363  6363 I BushehrDbg: final lat=27.839169999999996 lon=52.06083 zoom=12.0"
+    },
+    "10-kangan-z14": {
+      "lat": 27.83917,
+      "lon": 52.06083,
+      "zoom": 14.0,
+      "dark": false,
+      "native_zoom_data": true,
+      "sha256": "d00e789a090e2ce4be2503006db71a068b0b6d565c447620af93561497c8c0ff",
+      "camera_log": "12-16 09:09:55.628  6471  6471 I BushehrDbg: final lat=27.839169999999996 lon=52.06083 zoom=14.0"
+    },
+    "11-asaluyeh-z12": {
+      "lat": 27.47444,
+      "lon": 52.61139,
+      "zoom": 12.0,
+      "dark": false,
+      "native_zoom_data": true,
+      "sha256": "23c51c9dfaf49dab44935f06946ca42ae41039be71b7de04a2721b7a09494794",
+      "camera_log": "12-16 09:10:12.598  6584  6584 I BushehrDbg: final lat=27.474439999999994 lon=52.61139 zoom=12.0"
+    },
+    "12-jam-z13": {
+      "lat": 27.82111,
+      "lon": 52.33056,
+      "zoom": 13.0,
+      "dark": false,
+      "native_zoom_data": true,
+      "sha256": "742f7f9046584d879aac8acd49e856ecd8b92f1edf3e9818837bdc2acf312c3c",
+      "camera_log": "12-16 09:10:28.189  6695  6695 I BushehrDbg: final lat=27.82111000000004 lon=52.33055999999999 zoom=13.0"
+    },
+    "13-dayyer-z13": {
+      "lat": 27.84028,
+      "lon": 51.94,
+      "zoom": 13.0,
+      "dark": false,
+      "native_zoom_data": true,
+      "sha256": "9196d04c63c2e26f835f7fa7179510be2b8b2881c4729af054720a3cd4c9e0da",
+      "camera_log": "12-16 09:10:43.983  6820  6820 I BushehrDbg: final lat=27.840279999999986 lon=51.94000000000003 zoom=13.0"
+    },
+    "14-khormoj-z13": {
+      "lat": 28.65722,
+      "lon": 51.38111,
+      "zoom": 13.0,
+      "dark": false,
+      "native_zoom_data": true,
+      "sha256": "e770887ab667fcfe636bd810da415187235d872f1749fb02fddbb2e6ecba2970",
+      "camera_log": "12-16 09:11:03.326  6932  6932 I BushehrDbg: final lat=28.657220000000024 lon=51.381110000000035 zoom=13.0"
+    },
+    "15-ahram-z13": {
+      "lat": 28.88278,
+      "lon": 51.27556,
+      "zoom": 13.0,
+      "dark": false,
+      "native_zoom_data": true,
+      "sha256": "0c58358c5c8049d0eeda5125e3c149eaba143850e861bcb9e72ae9182d4bfb6b",
+      "camera_log": "12-16 09:11:20.877  7061  7061 I BushehrDbg: final lat=28.88278000000001 lon=51.275559999999984 zoom=13.0"
+    },
+    "16-bandar-rig-z13": {
+      "lat": 29.48722,
+      "lon": 50.63083,
+      "zoom": 13.0,
+      "dark": false,
+      "native_zoom_data": true,
+      "sha256": "f3b9d15734c3beda12d90bcbc2be2fdff13c6ba9abd3d913a1768eacbd06a99d",
+      "camera_log": "12-16 09:11:37.188  7174  7174 I BushehrDbg: final lat=29.487219999999997 lon=50.63083 zoom=13.0"
+    },
+    "17-shabankareh-z13": {
+      "lat": 29.46972,
+      "lon": 50.99389,
+      "zoom": 13.0,
+      "dark": false,
+      "native_zoom_data": true,
+      "sha256": "5955a202ca414a14bdc7cc506027326ad1f89ac38b7ae1b1cfacab62786a977d",
+      "camera_log": "12-16 09:11:53.880  7285  7285 I BushehrDbg: final lat=29.469720000000013 lon=50.993889999999986 zoom=13.0"
+    },
+    "18-kharg-island-z12": {
+      "lat": 29.259,
+      "lon": 50.319,
+      "zoom": 12.0,
+      "dark": false,
+      "native_zoom_data": true,
+      "sha256": "495568f40a152f34c30fe4061fa4b2e5a9af07826935977fcdba3897c57872e5",
+      "camera_log": "12-16 09:12:10.210  7402  7402 I BushehrDbg: final lat=29.25899999999998 lon=50.319000000000045 zoom=12.0"
+    },
+    "19-intercity-road-z10": {
+      "lat": 28.95,
+      "lon": 51.05,
+      "zoom": 10.0,
+      "dark": false,
+      "native_zoom_data": true,
+      "sha256": "c5301d9bed4474d8622c5eaa1cdb78cb95121fbdddda04a797c3c853eb3290e1",
+      "camera_log": "12-16 09:12:26.497  7511  7511 I BushehrDbg: final lat=28.95000000000003 lon=51.05000000000005 zoom=10.0"
+    },
+    "20-villages-z11": {
+      "lat": 29.45,
+      "lon": 51.3,
+      "zoom": 11.0,
+      "dark": false,
+      "native_zoom_data": true,
+      "sha256": "d4bd4362767eacbfb4bd86c19f217356c21f5c530963e56449bba355254d1d84",
+      "camera_log": "12-16 09:12:44.181  7629  7629 I BushehrDbg: final lat=29.450000000000003 lon=51.30000000000001 zoom=11.0"
+    },
+    "21-province-dark-z7": {
+      "lat": 28.8,
+      "lon": 51.2,
+      "zoom": 7.2,
+      "dark": true,
+      "native_zoom_data": true,
+      "sha256": "4ce5f43ecdefc071bf1663e0b9a12a6c158137b90f02e1e2d83e567f3d0e4002",
+      "camera_log": "12-16 09:13:05.354  7753  7753 I BushehrDbg: final lat=28.79999999999999 lon=51.20000000000002 zoom=7.2"
+    },
+    "22-bushehr-z13-dark": {
+      "lat": 28.92639,
+      "lon": 50.85139,
+      "zoom": 13.0,
+      "dark": true,
+      "native_zoom_data": true,
+      "sha256": "0de0a3f2e70ece08328436db692bf605ee4a383f192c61069682e5cc9e72504a",
+      "camera_log": "12-16 09:13:21.041  7891  7891 I BushehrDbg: final lat=28.926390000000005 lon=50.85139 zoom=13.0"
+    },
+    "23-kangan-z12-dark": {
+      "lat": 27.83917,
+      "lon": 52.06083,
+      "zoom": 12.0,
+      "dark": true,
+      "native_zoom_data": true,
+      "sha256": "3c0f986e0d265ea17baa2b86d0eb97b6ee38a4628fbff38b26a8b4085a1be354",
+      "camera_log": "12-16 09:13:38.139  8007  8007 I BushehrDbg: final lat=27.839169999999996 lon=52.06083 zoom=12.0"
+    }
+  },
+  "camera_retries": {
+    "01-province-z7": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=28.80000 lon=51.20000 z=7.20 vs wanted 28.80000,51.20000,z7.2"
+      }
+    ],
+    "02-bushehr-z12": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=28.92639 lon=50.85139 z=12.00 vs wanted 28.92639,50.85139,z12.0"
+      }
+    ],
+    "03-bushehr-z13": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=28.92639 lon=50.85139 z=13.00 vs wanted 28.92639,50.85139,z13.0"
+      }
+    ],
+    "04-bushehr-z14": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=28.92639 lon=50.85139 z=14.00 vs wanted 28.92639,50.85139,z14.0"
+      }
+    ],
+    "05-bushehr-z15-OVERZOOM-of-z14": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=28.92639 lon=50.85139 z=15.00 vs wanted 28.92639,50.85139,z15.0"
+      }
+    ],
+    "06-borazjan-z13": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=29.26944 lon=51.22000 z=13.00 vs wanted 29.26944,51.22000,z13.0"
+      }
+    ],
+    "07-ganaveh-z13": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=29.58083 lon=50.51722 z=13.00 vs wanted 29.58083,50.51722,z13.0"
+      }
+    ],
+    "08-deylam-z13": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=30.05500 lon=50.16528 z=13.00 vs wanted 30.05500,50.16528,z13.0"
+      }
+    ],
+    "09-kangan-z12": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=27.83917 lon=52.06083 z=12.00 vs wanted 27.83917,52.06083,z12.0"
+      }
+    ],
+    "10-kangan-z14": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=27.83917 lon=52.06083 z=14.00 vs wanted 27.83917,52.06083,z14.0"
+      }
+    ],
+    "11-asaluyeh-z12": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=27.47444 lon=52.61139 z=12.00 vs wanted 27.47444,52.61139,z12.0"
+      }
+    ],
+    "12-jam-z13": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=27.82111 lon=52.33056 z=13.00 vs wanted 27.82111,52.33056,z13.0"
+      }
+    ],
+    "13-dayyer-z13": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=27.84028 lon=51.94000 z=13.00 vs wanted 27.84028,51.94000,z13.0"
+      }
+    ],
+    "14-khormoj-z13": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=28.65722 lon=51.38111 z=13.00 vs wanted 28.65722,51.38111,z13.0"
+      }
+    ],
+    "15-ahram-z13": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=28.88278 lon=51.27556 z=13.00 vs wanted 28.88278,51.27556,z13.0"
+      }
+    ],
+    "16-bandar-rig-z13": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=29.48722 lon=50.63083 z=13.00 vs wanted 29.48722,50.63083,z13.0"
+      }
+    ],
+    "17-shabankareh-z13": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=29.46972 lon=50.99389 z=13.00 vs wanted 29.46972,50.99389,z13.0"
+      }
+    ],
+    "18-kharg-island-z12": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=29.25900 lon=50.31900 z=12.00 vs wanted 29.25900,50.31900,z12.0"
+      }
+    ],
+    "19-intercity-road-z10": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=28.95000 lon=51.05000 z=10.00 vs wanted 28.95000,51.05000,z10.0"
+      }
+    ],
+    "20-villages-z11": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=29.45000 lon=51.30000 z=11.00 vs wanted 29.45000,51.30000,z11.0"
+      }
+    ],
+    "21-province-dark-z7": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=28.80000 lon=51.20000 z=7.20 vs wanted 28.80000,51.20000,z7.2"
+      }
+    ],
+    "22-bushehr-z13-dark": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=28.92639 lon=50.85139 z=13.00 vs wanted 28.92639,50.85139,z13.0"
+      }
+    ],
+    "23-kangan-z12-dark": [
+      {
+        "attempt": 1,
+        "camera_ok": true,
+        "detail": "camera lat=27.83917 lon=52.06083 z=12.00 vs wanted 27.83917,52.06083,z12.0"
+      }
+    ]
+  },
+  "interaction_note": "taps use screen fractions of the +/- buttons; gestures are single-finger swipes",
+  "emulator_frame_stats": {
+    "total_frames": 15,
+    "janky": 15,
+    "janky_pct": "100.00",
+    "note": "emulator, software rendering; NOT a phone measurement"
+  },
+  "frame_rate": "NOT MEASURED on a real device (emulator frame stats, if any, are under emulator_frame_stats)",
+  "logcat": {
+    "crash_lines": [],
+    "mbgl_error_lines": [],
+    "remote_request_lines": [],
+    "network_lines": []
+  },
+  "ok": true
+}
