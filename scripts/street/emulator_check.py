@@ -14,6 +14,7 @@ from __future__ import annotations
 import hashlib
 import json
 import re
+import struct
 import subprocess
 import sys
 import time
@@ -59,6 +60,14 @@ SHOTS = [
     ("21-province-dark-z7", 28.80, 51.20, 7.2, True, True),
     ("22-bushehr-z13-dark", *ref("Bushehr"), 13.0, True, True),
     ("23-kangan-z12-dark", *ref("Kangan"), 12.0, True, True),
+    # stage 4: edges of the operational area (bbox 50.04,27.21,52.94,30.32) with coast, sea and the clip edge
+    ("24-north-deylam-coast-z9", 30.05, 50.25, 9.0, False, True),
+    ("25-east-hormozgan-edge-z9", 28.10, 52.80, 9.0, False, True),
+    ("26-south-asaluyeh-z9", 27.35, 52.55, 9.0, False, True),
+    ("27-west-coast-sea-z9", 29.00, 50.20, 9.0, False, True),
+    ("28-kangan-coast-z9", 27.90, 51.90, 9.0, False, True),
+    ("29-centre-province-z9", 28.80, 51.60, 9.0, False, True),
+    ("30-bushehr-coast-sea-z11", 28.85, 50.70, 11.0, False, True),
 ]
 
 
@@ -139,6 +148,22 @@ def check(name, ok, detail=""):
 def write_results():
     results["ok"] = not fails
     (OUT / "results.json").write_text(json.dumps(results, indent=2, ensure_ascii=False), encoding="utf-8")
+
+
+def raw_stats():
+    """Dominant-colour share of the whole screen, from a raw screencap (stdlib only)."""
+    raw = adb("exec-out", "screencap", capture=True, check=False)
+    w, h = struct.unpack("<II", raw[:8])
+    hdr = len(raw) - w * h * 4
+    px_ = raw[hdr:]
+    counts = {}
+    for i in range(0, len(px_), 4 * 37):
+        counts[px_[i:i + 3]] = counts.get(px_[i:i + 3], 0) + 1
+    tot = sum(counts.values())
+    col, c = max(counts.items(), key=lambda kv: kv[1])
+    return {"dominant_rgb": "#%02x%02x%02x" % tuple(col), "dominant_share": round(c / tot, 3), "distinct_sampled": len(counts)}
+
+
 
 
 def sha(name):
@@ -244,6 +269,7 @@ for name, lat, lon, zoom, dark, native in SHOTS:
         time.sleep(2)
         shot(name)
         h = sha(name)
+        uni = raw_stats()
         ok_cam, detail = False, str(line)
         if line:
             mm = re.search(r"lat=([-\d.]+) lon=([-\d.]+) zoom=([-\d.]+)", line)
@@ -260,7 +286,7 @@ for name, lat, lon, zoom, dark, native in SHOTS:
     check(f"{name}: app camera matches the cited place and zoom", ok_cam, detail)
     check(f"{name}: app alive", alive())
     results["shots"][name] = {"lat": lat, "lon": lon, "zoom": zoom, "dark": dark, "native_zoom_data": native,
-                              "sha256": h, "camera_log": line}
+                              "sha256": h, "camera_log": line, "screen_uniformity": uni}
     if h in seen:
         check(f"{name}: image differs from {seen[h]}", False, "identical SHA-256")
     seen.setdefault(h, name)
@@ -338,6 +364,96 @@ jk = re.search(r"Janky frames:\s*(\d+)\s*\(([\d.]+)%\)", gfx)
 results["emulator_frame_stats"] = {"total_frames": int(tf.group(1)) if tf else None,
                                    "janky": int(jk.group(1)) if jk else None, "janky_pct": jk.group(2) if jk else None,
                                    "note": "emulator, software rendering; NOT a phone measurement"}
+
+
+# 5c) STAGE 4 (EMULATOR ONLY, not a phone): UI geometry, search behaviour, state across tabs, repeated cold starts
+dens_m = re.search(r"(\d+)", sh("wm", "density"))
+density = int(dens_m.group(1)) if dens_m else 420
+dp = density / 160.0
+results["stage4"] = {"device": "emulator (CI), NOT a real phone", "density_dpi": density, "screen_px": [w_px, h_px]}
+
+
+def nodes():
+    out = []
+    for n in tree().iter("node"):
+        m = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.attrib.get("bounds", ""))
+        if m:
+            l, t, r, b = map(int, m.groups())
+            out.append({"text": n.attrib.get("text", ""), "desc": n.attrib.get("content-desc", ""),
+                        "clickable": n.attrib.get("clickable") == "true", "l": l, "t": t, "r": r, "b": b})
+    return out
+
+
+
+adb("shell", "cmd", "uimode", "night", "no", check=False)
+sh("am", "force-stop", PKG)
+start()
+time.sleep(15)
+ui = {}
+tab_x = {}
+small = {}
+for label in TABS:
+    tap_label(label)
+    time.sleep(3)
+    ns = nodes()
+    pers = [x for x in ns if re.search(r"[\u0600-\u06FF]", x["text"] + x["desc"])]
+    clickables = [x for x in ns if x["clickable"]]
+    tiny = [(x["text"] or x["desc"], round((x["r"] - x["l"]) / dp), round((x["b"] - x["t"]) / dp)) for x in clickables
+            if (x["r"] - x["l"]) / dp < 48 or (x["b"] - x["t"]) / dp < 48]
+    small[label] = tiny
+    for x in ns:
+        if x["text"] == label or x["desc"] == label:
+            tab_x[label] = (x["l"] + x["r"]) // 2
+    ui[label] = {"persian_nodes": len(pers), "clickable": len(clickables), "below_48dp": tiny,
+                 "sample_texts": [x["text"] or x["desc"] for x in pers][:12]}
+results["stage4"]["ui_per_tab"] = ui
+order = sorted(tab_x, key=lambda k: -tab_x[k])  # right to left
+results["stage4"]["tab_order_right_to_left"] = order
+check("stage4 every tab shows Persian text", all(v["persian_nodes"] > 0 for v in ui.values()), "emulator")
+check("stage4 tabs are laid out right-to-left (first tab rightmost)", len(tab_x) == 5 and order == TABS, f"{order}")
+n_small = sum(len(v) for v in small.values())
+results["stage4"]["touch_targets_below_48dp_total"] = n_small
+print("touch targets below 48dp (INFO, not failed):", small, flush=True)
+
+# search tab: type a query (ASCII only: adb cannot type Persian), record what the app really does
+tap_label("جست‌وجو")
+time.sleep(3)
+field = [x for x in nodes() if x["clickable"] and x["t"] > h_px * 0.1 and x["b"] < h_px * 0.4]
+if field:
+    adb("shell", "input", "tap", str((field[0]["l"] + field[0]["r"]) // 2), str((field[0]["t"] + field[0]["b"]) // 2))
+    time.sleep(1)
+adb("shell", "input", "text", "Bushehr")
+time.sleep(3)
+shot("41-search-typed-offline")
+st = texts()
+no_result = any("نتیجه‌ای پیدا نشد" in t for t in st)
+has_query = any("Bushehr" in t for t in st)
+results["stage4"]["search_offline"] = {"query": "Bushehr", "typed_in_field": has_query, "no_results_message": no_result,
+                                       "texts": sorted(t for t in st if t)[:20],
+                                       "status": "NOT IMPLEMENTED: the place index is never filled with real data; the app itself says so"}
+check("stage4 search: typing works and the app stays alive", has_query and alive(), "emulator, offline")
+print("SEARCH finds real places:", not no_result, flush=True)
+# state across tabs: the query must survive a tab round trip
+tap_label("نقشه"); time.sleep(3)
+tap_label("جست‌وجو"); time.sleep(3)
+check("stage4 search query survives switching tabs", any("Bushehr" in t for t in texts()) and alive(), "emulator")
+tap_label("ذخیره‌ها"); time.sleep(3)
+shot("42-saved-empty")
+results["stage4"]["saved_tab"] = {"texts": sorted(t for t in texts() if t)[:15],
+                                  "status": "cannot be exercised end to end: saving needs a search result and search has no data"}
+
+# repeated cold starts (emulator, software rendering)
+starts = []
+for i in range(5):
+    sh("am", "force-stop", PKG)
+    time.sleep(2)
+    o = start()
+    mt = re.search(r"TotalTime:\s*(\d+)", o)
+    mw = re.search(r"WaitTime:\s*(\d+)", o)
+    starts.append({"total_ms": int(mt.group(1)) if mt else None, "wait_ms": int(mw.group(1)) if mw else None})
+    time.sleep(6)
+results["stage4"]["cold_starts_5x_emulator"] = starts
+check("stage4 five cold starts all completed and the app is alive", all(x["total_ms"] for x in starts) and alive(), str(starts))
 
 # 6) memory and logs
 mem = sh("dumpsys", "meminfo", PKG)
