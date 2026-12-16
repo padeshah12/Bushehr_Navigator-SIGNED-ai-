@@ -1,0 +1,11 @@
+{
+ "park:in-package": 7,
+ "park:not-in-package": 2,
+ "place:in-package": 581,
+ "place:no-name": 9,
+ "place:not-in-package": 21,
+ "poi:in-package": 3079,
+ "poi:no-name": 1417,
+ "poi:not-in-package": 370,
+ "track:n/a": 9
+}
