@@ -46,7 +46,8 @@ park_out = cs.get("park:not-in-package", 0)
 park_v = {k: v for k, v in vc.items() if k.startswith("park|")}
 park_bad = sum(v for k, v in park_v.items() if "UNEXPECTED" in k)
 add("S7 nature reserves / protected areas (closed ways in the core) are in the package park layer, or dropped by the profile itself",
-    "PASS" if park_bad == 0 else "FAIL", park_in + park_out, park_bad, f"in package {park_in}, not in package {park_out}, profile verdicts {park_v}; protected_area RELATIONS are not covered")
+    "FAIL" if park_bad else ("NEEDS REVIEW" if any("NOT-TESTED" in k for k in park_v) else "PASS"), park_in + park_out, park_bad,
+    f"in package {park_in}, not in package {park_out}, profile verdicts {park_v}; park polygons in the package by class: {json.loads((d / 'profile/package-park-classes.json').read_text())}")
 mw = d / "profile/missing-ways.json"
 if mw.is_file():
     m = json.loads(mw.read_text())
@@ -59,6 +60,9 @@ if bd.is_file():
     add("S6 buildings flagged by the centroid test: package polygon equals the profile output", "PASS" if not badb else "FAIL", len(b), len(badb), "; ".join(f"{k}: package equal-area polygon={v.get('package_has_polygon_equal_in_area_to_profile_alone')}" for k, v in b.items()))
 q = json.loads((d / "quality/quality-tests.json").read_text())
 tests += q
+dj = d / "quality/old-new-z12-diff.json"
+if dj.is_file():
+    tests += json.loads(dj.read_text())["tests"]
 (d / "stage3-tests.json").write_text(json.dumps(tests, indent=1, ensure_ascii=False))
 md = ["## Stage 3 tests", "", "| Test | Status | Checked | Failed | Detail |", "|---|---|---|---|---|"]
 md += [f"| {t['name']} | **{t['status']}** | {t['checked']} | {t['failed']} | {str(t['detail'])[:260].replace('|', '/')} |" for t in tests]

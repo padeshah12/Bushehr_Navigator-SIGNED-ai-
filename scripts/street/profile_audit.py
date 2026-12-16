@@ -54,6 +54,24 @@ class Objs(osmium.SimpleHandler):
         if k:
             self._row(f"n{n.id}", "poi", f"{k}={t[k]}", t, n.location.lon, n.location.lat)
 
+    def area(self, a):
+        if a.from_way():
+            return
+        t = {x.k: x.v for x in a.tags}
+        if not (t.get("leisure") == "nature_reserve" or t.get("boundary") == "protected_area"):
+            return
+        try:
+            for ring in a.outer_rings():
+                pts = [(n.lon, n.lat) for n in ring if n.location.valid()]
+                if len(pts) >= 4:
+                    pg = Polygon(pts)
+                    pg = pg if pg.is_valid else pg.buffer(0)
+                    rp = pg.representative_point()
+                    self._row(f"r{a.orig_id()}", "park", "leisure=nature_reserve" if t.get("leisure") == "nature_reserve" else "boundary=protected_area", t, rp.x, rp.y)
+                    break
+        except Exception:
+            pass
+
     def way(self, w):
         t = {x.k: x.v for x in w.tags}
         pts = [(nd.location.lon, nd.location.lat) for nd in w.nodes if nd.location.valid()]
@@ -118,7 +136,10 @@ def collect(a):
         elif r["kind"] == "park":
             raw = pm.get_tile(14, x, y) if (x, y) in have else None
             feats_ = (decode_mvt(raw) if raw else {}).get("park", [])
-            found = "in-package" if any(f["props"].get("class") in ("nature_reserve", "protected_area") for f in feats_) else "not-in-package"
+            if r["key"] == "leisure=nature_reserve":
+                found = "in-package" if any(f["props"].get("class") == "nature_reserve" for f in feats_) else "not-in-package"
+            else:  # boundary=protected_area: the class is the protect_class / protection title, so any park polygon in the tile counts
+                found = "in-package" if feats_ else "not-in-package"
         elif r["name"]:
             names = []
             for dx in (-1, 0, 1):
@@ -139,7 +160,14 @@ def collect(a):
         w.writeheader()
         w.writerows(miss)
     (out / "building-debug.json").write_text(json.dumps({r["id"]: r.get("debug") for r in h.rows if r["kind"] == "building"}, indent=1, ensure_ascii=False))
-    (out / "missing-ids.txt").write_text("\n".join(sorted({m["id"] for m in miss})) + "\n")
+    (out / "missing-ids.txt").write_text("\n".join(sorted({m["id"] for m in miss if not m["id"].startswith("r")})) + "\n")
+    pcls = Counter()
+    for (xx, yy) in have:
+        raw_ = pm.get_tile(14, xx, yy)
+        for f in (decode_mvt(raw_) if raw_ else {}).get("park", []):
+            if f["type"] == 3:
+                pcls[f["props"].get("class")] += 1
+    (out / "package-park-classes.json").write_text(json.dumps(dict(pcls), indent=1))
     c = Counter((r["kind"], r["package"]) for r in rows)
     summ = {f"{k}:{v}": n for (k, v), n in sorted(c.items())}
     (out / "collect-summary.json").write_text(json.dumps(summ, indent=1))
@@ -182,8 +210,12 @@ def compare(a):
         for dx in (-1, 0, 1):
             for dy in (-1, 0, 1):
                 feats += idx.get((14, x + dx, y + dy), {}).get(layer, [])
+        if r["kind"] == "park" and r["id"].startswith("r"):
+            res.append({**r, "verdict": "NOT-TESTED (relation: no profile run possible)", "profile_output": ""})
+            cls[("park", "named" if r["name"] else "unnamed", "NOT-TESTED")] += 1
+            continue
         if r["kind"] == "park":
-            hit = [f for f in idx.get((14, x, y), {}).get("park", []) if f["props"].get("class") in ("nature_reserve", "protected_area")]
+            hit = [f for f in idx.get((14, x, y), {}).get("park", []) if (f["props"].get("class") == "nature_reserve" if r["key"] == "leisure=nature_reserve" else True)]
         elif r["kind"] == "place" and not r["name"]:
             want = r["key"].split("=")[1]
             hit = [f for f in feats if f["props"].get("class") == want and not f["props"].get("name")]

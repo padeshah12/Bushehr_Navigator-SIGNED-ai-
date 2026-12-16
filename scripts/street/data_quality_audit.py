@@ -181,8 +181,9 @@ def main():
     add("T1 every named city/town/village in the core is in the package", "PASS" if not [r for r in absent if r["name"]] else "FAIL",
         len(n_named), len([r for r in absent if r["name"]]), f"core counts by class: {dict(per)}; unnamed ones listed in core-settlements.csv: {len([r for r in absent if not r['name']])}")
     vill = [r for r in rows if r["class"] == "village"]
-    add("T2 villages in the core all present in the package", "PASS" if all(r["status"] == "present" for r in vill) else "NEEDS REVIEW",
-        len(vill), len([r for r in vill if r["status"] != "present"]), f"core villages={len(vill)} (390 earlier); position tolerance 0.004 deg; absent rows in core-settlements.csv")
+    add("T2 villages in the core all present in the package", "PASS" if all(r["status"] == "present" for r in vill if r["name"]) else "FAIL",
+        len([r for r in vill if r["name"]]), len([r for r in vill if r["name"] and r["status"] != "present"]),
+        f"core villages={len(vill)} ({len([r for r in vill if not r['name']])} unnamed in OSM: each profile-checked by S4b); position tolerance 0.004 deg")
     cls_mismatch = [r for r in rows if r["status"] == "present" and r["class"] not in r["package_classes"].split("/")]
     add("T2b package place class equals OSM class", "PASS" if not cls_mismatch else "NEEDS REVIEW", len(rows) - len(absent), len(cls_mismatch),
         "examples: " + "; ".join(f"{r['id']} {r['name']} osm={r['class']} pkg={r['package_classes']}" for r in cls_mismatch[:8]))
@@ -359,8 +360,7 @@ def main():
         if (not diff) and outside > 0.05:
             bad7.append(name + " (window leaves the clip but nothing was lost: check)")
     (out / "z12-window-vs-clip.json").write_text(json.dumps(rows7, indent=1, ensure_ascii=False))
-    add("T7 old-vs-new z12 differences occur only where the 3x3 window leaves the clip polygon", "PASS" if not bad7 else "NEEDS REVIEW", len(rows7), len(bad7),
-        f"{[r for r in rows7 if r['z12_old'] != r['z12_new']]}; unexplained: {bad7}; counts come from the earlier release report, not recomputed here")
+    # (the former T7 compared counts with window overlap only and was not a valid test; replaced by old_new_tile_diff.py, feature-level)
 
     # 8 corridor Bushehr-Ganaveh: samples over sea?
     land_path = L / "osm-land-part.geojson"

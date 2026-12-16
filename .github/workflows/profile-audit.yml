@@ -87,6 +87,15 @@ jobs:
             --layers audit/layers --out audit/out/quality
           cat audit/out/quality/quality-tests.md >> "$GITHUB_STEP_SUMMARY"
           echo "end $(date -u +%FT%TZ)"
+      - name: Old rectangle package vs new package, z12 feature diff around the 12 areas
+        run: |
+          set -e
+          R=${{ github.repository }}
+          id=$(gh api repos/$R/releases/tags/street-49210897041 --jq '.assets[]|select(.name=="bushehr-street-package.zip")|.id')
+          gh api -H "Accept: application/octet-stream" repos/$R/releases/assets/$id > audit/old-package.zip
+          mkdir -p audit/oldpkg && unzip -q audit/old-package.zip -d audit/oldpkg
+          OLD=$(dirname "$(find audit/oldpkg -name tiles.pmtiles | head -1)")
+          python scripts/street/old_new_tile_diff.py "$OLD" "$PKG" audit/layers/boundary-clip.geojson audit/out/quality
       - name: Object-level collect (POI, place, tracks vs package)
         run: |
           python scripts/street/profile_audit.py collect --pbf audit/clip.osm.pbf --package "$PKG" --layers audit/layers --out audit/out/profile --buildings-json audit/out/quality/buildings-uncovered.json
