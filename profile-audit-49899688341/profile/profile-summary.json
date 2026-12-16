@@ -1,0 +1,52 @@
+{
+ "verdict_counts": {
+  "park|named|INTENTIONAL-PROFILE": 2,
+  "place|named|INTENTIONAL-PROFILE": 21,
+  "place|unnamed|INTENTIONAL-PROFILE": 9,
+  "poi|named|INTENTIONAL-PROFILE": 370,
+  "poi|unnamed-features-emitted-by-profile-alone|n": 2173,
+  "poi|unnamed-features-in-package-same-tiles-and-subclasses|n": 2240,
+  "poi|unnamed-objects-in-source|n": 1417,
+  "poi|unnamed-tile-subclass-cells-with-fewer-package-features|n": 0,
+  "tile-level|objects-in-layerless-tiles|n": 17,
+  "tile-level|tiles|n": 17
+ },
+ "tracks": [
+  {
+   "tile": "13/5255/3386",
+   "mini_profile_z13_transportation_features": 0,
+   "mini_profile_z14_children_features": 3,
+   "mini_z14_classes": {
+    "track": 3
+   },
+   "package_z14_children_classes": {
+    "track": 3
+   },
+   "package_z13_tile_present": false
+  },
+  {
+   "tile": "13/5256/3386",
+   "mini_profile_z13_transportation_features": 0,
+   "mini_profile_z14_children_features": 4,
+   "mini_z14_classes": {
+    "track": 4
+   },
+   "package_z14_children_classes": {
+    "track": 4
+   },
+   "package_z13_tile_present": false
+  },
+  {
+   "tile": "13/5262/3388",
+   "mini_profile_z13_transportation_features": 0,
+   "mini_profile_z14_children_features": 3,
+   "mini_z14_classes": {
+    "track": 3
+   },
+   "package_z14_children_classes": {
+    "track": 3
+   },
+   "package_z13_tile_present": false
+  }
+ ]
+}
