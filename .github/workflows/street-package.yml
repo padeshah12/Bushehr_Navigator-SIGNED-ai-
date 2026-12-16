@@ -234,10 +234,17 @@ jobs:
         run: |
           cd dist/package && zip -qr ../bushehr-street-package.zip bushehr-street && cd ../..
           cp app/build/outputs/apk/debug/app-debug.apk dist/bushehr-navigator-street-debug.apk
-          gh release create "street-${{ github.run_id }}" --prerelease --target "${{ github.sha }}" \
-            --title "Bushehr street map build ${{ github.run_id }}" \
-            --notes "Debug APK with the real Bushehr street package embedded, clipped to the OSM-based OPERATIONAL boundary (relation 269575 + 3 km margin). Not an official or legal boundary. ODbL review pending, not for production. Data (c) OpenStreetMap contributors, ODbL 1.0." \
-            dist/bushehr-navigator-street-debug.apk dist/bushehr-street-package.zip dist/report/package-report.md dist/report/package-report.json dist/report/coverage-report.md dist/report/coverage-report.json dist/report/osm-boundary-269575.geojson dist/report/boundary-core.geojson dist/report/boundary-meta.json dist/report/boundary-report.md dist/report/boundary-clip-report.md dist/report/boundary-clip-report.json dist/report/old-vs-new.md
+          FILES="dist/bushehr-navigator-street-debug.apk dist/bushehr-street-package.zip dist/report/package-report.md dist/report/package-report.json dist/report/coverage-report.md dist/report/coverage-report.json dist/report/osm-boundary-269575.geojson dist/report/boundary-core.geojson dist/report/boundary-meta.json dist/report/boundary-report.md dist/report/boundary-clip-report.md dist/report/boundary-clip-report.json dist/report/old-vs-new.md"
+          [ -f dist/report/osm-land-part.geojson ] && FILES="$FILES dist/report/osm-land-part.geojson"
+          ok=0
+          for i in 1 2 3; do
+            if gh release create "street-${{ github.run_id }}" --prerelease --target "${{ github.sha }}" \
+              --title "Bushehr street map build ${{ github.run_id }}" \
+              --notes "Debug APK with the real Bushehr street package embedded, clipped to the OSM-based OPERATIONAL boundary (relation 269575 + 3 km margin). Not an official or legal boundary. ODbL review pending, not for production. Data (c) OpenStreetMap contributors, ODbL 1.0." \
+              $FILES; then ok=1; break; fi
+            echo "release attempt $i failed; diagnosing"; GH_DEBUG=api gh api repos/${{ github.repository }}/releases --jq length 2>&1 | grep -i "x-accepted-github-permissions\|x-github-request-id\|x-ratelimit-remaining\|< HTTP" | head; sleep 20
+          done
+          [ "$ok" = 1 ]
       - name: Fail the job if the coverage report found hard gaps
         if: ${{ !cancelled() && env.COVERAGE_RC != '0' }}
         run: |

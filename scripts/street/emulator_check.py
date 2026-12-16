@@ -227,27 +227,36 @@ for name, lat, lon, zoom, dark, native in SHOTS:
         adb("shell", "cmd", "uimode", "night", "yes" if dark else "no", check=False)
         night = dark
         time.sleep(4)
-    sh("am", "force-stop", PKG)
-    time.sleep(1)
-    start(lat, lon, zoom)
-    line = None
-    for _ in range(30):
-        time.sleep(2)
-        line, count = last_camera(cam_markers)
+    attempts = []
+    for attempt in range(1, 4):  # the camera hook can lose a race on a slow runner: retry, and RECORD every miss (never hidden)
+        sh("am", "force-stop", PKG)
+        time.sleep(1)
+        start(lat, lon, zoom)
+        line = None
+        for _ in range(30):
+            time.sleep(2)
+            line, count = last_camera(cam_markers)
+            if line:
+                break
         if line:
+            cam_markers = count
+        texts()  # dismisses a system "isn't responding" dialog if one slipped through
+        time.sleep(2)
+        shot(name)
+        h = sha(name)
+        ok_cam, detail = False, str(line)
+        if line:
+            mm = re.search(r"lat=([-\d.]+) lon=([-\d.]+) zoom=([-\d.]+)", line)
+            if mm:
+                clat, clon, cz = map(float, mm.groups())
+                ok_cam = abs(clat - lat) < 1e-3 and abs(clon - lon) < 1e-3 and abs(cz - zoom) < 0.05
+                detail = f"camera lat={clat:.5f} lon={clon:.5f} z={cz:.2f} vs wanted {lat:.5f},{lon:.5f},z{zoom}"
+        attempts.append({"attempt": attempt, "camera_ok": ok_cam, "detail": detail})
+        if ok_cam:
             break
-    texts()  # dismisses a system "isn't responding" dialog if one slipped through
-    time.sleep(2)
-    shot(name)
-    h = sha(name)
-    ok_cam, detail = False, str(line)
-    if line:
-        mm = re.search(r"lat=([-\d.]+) lon=([-\d.]+) zoom=([-\d.]+)", line)
-        if mm:
-            clat, clon, cz = map(float, mm.groups())
-            ok_cam = abs(clat - lat) < 1e-3 and abs(clon - lon) < 1e-3 and abs(cz - zoom) < 0.05
-            detail = f"camera lat={clat:.5f} lon={clon:.5f} z={cz:.2f} vs wanted {lat:.5f},{lon:.5f},z{zoom}"
-    cam_markers += 1
+    results.setdefault("camera_retries", {})[name] = attempts
+    if len(attempts) > 1:
+        detail = f"{detail} (matched on attempt {len(attempts)}; earlier attempts: {[a['detail'] for a in attempts[:-1]]})"
     check(f"{name}: app camera matches the cited place and zoom", ok_cam, detail)
     check(f"{name}: app alive", alive())
     results["shots"][name] = {"lat": lat, "lon": lon, "zoom": zoom, "dark": dark, "native_zoom_data": native,
@@ -255,6 +264,7 @@ for name, lat, lon, zoom, dark, native in SHOTS:
     if h in seen:
         check(f"{name}: image differs from {seen[h]}", False, "identical SHA-256")
     seen.setdefault(h, name)
+(OUT / "camera-hook.log").write_text(adb("logcat", "-d", "-s", "BushehrDbg:I", capture=True).decode("utf-8", "replace"), encoding="utf-8")
 check("all shots are unique images", len(seen) == len(SHOTS), f"{len(seen)} unique of {len(SHOTS)}")
 
 # 5) real interaction on a live map: zoom buttons, pan, runtime theme switch

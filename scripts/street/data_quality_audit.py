@@ -26,9 +26,15 @@ from shapely.prepared import prep
 sys.path.insert(0, str(Path(__file__).parent))
 from pmtiles_reader import PMTiles, decode_mvt, tile_point_to_lonlat, tileid_to_zxy  # noqa: E402
 from source_tile_audit import prov_name, tile_box, tile_of  # noqa: E402
+from reference_places import PLACES  # noqa: E402
 
 ROAD_CLASSES = ["motorway", "motorway_link", "trunk", "trunk_link", "primary", "primary_link", "secondary", "secondary_link",
-                "tertiary", "tertiary_link", "unclassified", "residential", "living_street", "service", "track"]
+                "tertiary", "tertiary_link", "unclassified", "residential", "living_street", "service", "track",
+                "path", "footway", "cycleway", "pedestrian", "steps", "bridleway"]
+INFO_CLASSES = {"path", "footway", "cycleway", "pedestrian", "steps", "bridleway"}
+# z12 feature counts of the 3x3 tiles around the cited coordinates, from old-vs-new.md of release street-49403189788 (old rectangle / new polygon package)
+Z12_OLD_NEW = {"Bushehr": (940, 940), "Borazjan": (951, 951), "Ganaveh": (584, 584), "Deylam": (233, 231), "Kangan": (916, 916), "Asaluyeh": (708, 670),
+               "Jam": (931, 926), "Dayyer": (497, 497), "Khormoj": (305, 305), "Ahram": (400, 400), "Bandar Rig": (374, 374), "Shabankareh": (423, 423)}
 MAIN = {"motorway", "trunk", "primary", "secondary", "tertiary", "unclassified", "residential"}
 DEG_M = 111_000.0
 
@@ -37,6 +43,22 @@ class Src(osmium.SimpleHandler):
     def __init__(self):
         super().__init__()
         self.places, self.roads, self.buildings = [], [], []
+        self.rel_buildings = []   # (relation id, representative point lon/lat) of multipolygon buildings
+
+    def area(self, a):
+        if a.from_way() or "building" not in a.tags:
+            return
+        try:
+            for ring in a.outer_rings():
+                pts = [(n.lon, n.lat) for n in ring if n.location.valid()]
+                if len(pts) >= 4:
+                    pg = Polygon(pts)
+                    pg = pg if pg.is_valid else pg.buffer(0)
+                    rp = pg.representative_point()
+                    self.rel_buildings.append((a.orig_id(), (rp.x, rp.y)))
+                    break
+        except Exception:
+            pass
 
     def node(self, n):
         pl = n.tags.get("place")
@@ -252,6 +274,8 @@ def main():
         if hw in MAIN or hw.endswith("_link"):
             add(f"T5 roads highway={hw} found in package", verdict(r["rate"]), r["samples"], r["samples"] - r["covered"],
                 f"rate {r['rate']}; examples {unc[hw][:3]}")
+        elif hw in INFO_CLASSES:
+            add(f"T5i roads highway={hw} (informational: what the profile keeps)", "INFO", r["samples"], r["samples"] - r["covered"], f"rate {r['rate']}; no pass/fail rule for this class")
         else:
             add(f"T5 roads highway={hw} found in package", "NEEDS REVIEW" if r["rate"] < 0.99 else "PASS", r["samples"], r["samples"] - r["covered"],
                 f"rate {r['rate']} (class not required to be complete; shows what the profile keeps); examples {unc[hw][:3]}")
@@ -305,6 +329,63 @@ def main():
             bunc.append({"way": f"w{wid}", "lon": round(cx, 5), "lat": round(cy, 5), "z14": f"14/{x}/{y}"})
     (out / "buildings-uncovered.json").write_text(json.dumps({"checked": bt, "covered": bc, "examples": bunc}, indent=1))
     add("T6 OSM building ways (centroid) found as package building polygons", verdict(bc / bt if bt else 0), bt, bt - bc, f"examples {bunc[:3]}; relation multipolygons not checked")
+
+    # 6b relation (multipolygon) buildings
+    rb_t, rb_c, rb_unc = 0, 0, []
+    for rid, (cx, cy) in s.rel_buildings:
+        if not pcore.contains(Point(cx, cy)):
+            continue
+        rb_t += 1
+        x, y = tile_of(cx, cy)
+        g = nb_build(x, y)
+        if g is not None and g.distance(Point(cx, cy)) * DEG_M <= 15:
+            rb_c += 1
+        elif len(rb_unc) < 30:
+            rb_unc.append({"relation": f"r{rid}", "lon": round(cx, 5), "lat": round(cy, 5), "z14": f"14/{x}/{y}"})
+    add("T6b OSM multipolygon building relations (representative point) found as package polygons", verdict(rb_c / rb_t) if rb_t else "NEEDS REVIEW", rb_t, rb_t - rb_c,
+        f"examples {rb_unc[:3]}" if rb_t else "no relation buildings seen (area callback returned nothing)")
+
+    # 7 z12 window vs clip: are the old-vs-new feature differences exactly where the 3x3 z12 window leaves the clip?
+    rows7, bad7 = [], []
+    for name, (old, new) in Z12_OLD_NEW.items():
+        lat, lon = PLACES[name][0], PLACES[name][1]
+        x12, y12 = tile_of(lon, lat, 12)
+        win = unary_union([tile_box(12, x12 + dx, y12 + dy) for dx in (-1, 0, 1) for dy in (-1, 0, 1)])
+        outside = win.difference(clip).area / win.area
+        diff = old != new
+        rows7.append({"area": name, "z12_old": old, "z12_new": new, "window_outside_clip_fraction": round(outside, 3)})
+        if diff and outside < 0.01:
+            bad7.append(name)          # a difference with the whole window inside the clip would be unexplained
+        if (not diff) and outside > 0.05:
+            bad7.append(name + " (window leaves the clip but nothing was lost: check)")
+    (out / "z12-window-vs-clip.json").write_text(json.dumps(rows7, indent=1, ensure_ascii=False))
+    add("T7 old-vs-new z12 differences occur only where the 3x3 window leaves the clip polygon", "PASS" if not bad7 else "NEEDS REVIEW", len(rows7), len(bad7),
+        f"{[r for r in rows7 if r['z12_old'] != r['z12_new']]}; unexplained: {bad7}; counts come from the earlier release report, not recomputed here")
+
+    # 8 corridor Bushehr-Ganaveh: samples over sea?
+    land_path = L / "osm-land-part.geojson"
+    if land_path.is_file():
+        land = geom(land_path)
+        pa, pb = PLACES["Bushehr"], PLACES["Ganaveh"]
+        n_s = 10
+        samples = [(pa[1] + (pb[1] - pa[1]) * i / (n_s - 1), pa[0] + (pb[0] - pa[0]) * i / (n_s - 1)) for i in range(n_s)]
+        over_sea = [(round(lo, 4), round(la, 4), round(land.distance(Point(lo, la)) * DEG_M)) for lo, la in samples if not land.contains(Point(lo, la))]
+        add("T8 Bushehr-Ganaveh corridor warning (7/10): straight-line samples that lie over water", "PASS" if len(over_sea) >= 3 else "NEEDS REVIEW", n_s, 0,
+            f"{len(over_sea)} of {n_s} equally spaced samples are not on land (lon, lat, metres from land): {over_sea}; the report's 3 misses are consistent with this only if they are these samples; old and new package gave the same 7/10")
+    else:
+        add("T8 corridor Bushehr-Ganaveh", "NEEDS REVIEW", 0, 0, "osm-land-part.geojson missing")
+
+    # 9 villages and buildings: how many core villages have any OSM building within 1 km (explains 23/60 with buildings)
+    grid = defaultdict(int)
+    for wid, pts in s.buildings:
+        grid[(int(pts[0][0] / 0.01), int(pts[0][1] / 0.01))] += 1
+    with_b = 0
+    for r in vill:
+        gx, gy = int(r["lon"] / 0.01), int(r["lat"] / 0.01)
+        if any(grid.get((gx + i, gy + j), 0) for i in (-1, 0, 1) for j in (-1, 0, 1)):
+            with_b += 1
+    add("T9 core villages with any OSM building mapped within ~1 km (source side of the 23/60 'villages with buildings' figure)", "INFO", len(vill), 0,
+        f"{with_b} of {len(vill)} core villages have a mapped building nearby in the source; package-side building completeness is T6/T6b")
     (out / "quality-tests.json").write_text(json.dumps(tests, indent=1, ensure_ascii=False))
     pm.close()
     md = ["## Data-quality tests", "", "| Test | Status | Checked | Failed | Detail |", "|---|---|---|---|---|"]

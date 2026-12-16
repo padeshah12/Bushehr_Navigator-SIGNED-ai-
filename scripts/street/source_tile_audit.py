@@ -62,9 +62,12 @@ class Source(osmium.SimpleHandler):
         self.flags = defaultdict(set)      # (x, y) -> {"road", "building", "poi", "place", "any"}
         self.places = []                    # (osm id, class, name, name:en, lon, lat)
         self.detail = defaultdict(Counter)  # (x, y, flag) -> {"highway=track": n, ...}  explains every mismatch
+        self.ids = defaultdict(set)         # (x, y, flag) -> {"n123", "w456"}  which objects mark the tile
 
-    def _mark(self, tiles, flag, desc=""):
+    def _mark(self, tiles, flag, desc="", oid=""):
         for t in tiles:
+            if oid:
+                self.ids[(t[0], t[1], flag)].add(oid)
             self.flags[t].add(flag)
             self.flags[t].add("any")
             if desc:
@@ -77,10 +80,10 @@ class Source(osmium.SimpleHandler):
         tags = n.tags
         place = tags.get("place")
         if place:
-            self._mark([t], "place", f"place={place}|{'named' if tags.get('name') else 'unnamed'}")
+            self._mark([t], "place", f"place={place}|{'named' if tags.get('name') else 'unnamed'}", f"n{n.id}")
             self.places.append((n.id, place, tags.get("name", ""), tags.get("name:en", ""), n.location.lon, n.location.lat))
         if any(k in tags for k in POI_KEYS):
-            self._mark([t], "poi", poi_desc(tags))
+            self._mark([t], "poi", poi_desc(tags), f"n{n.id}")
 
     def way(self, w):
         tags = w.tags
@@ -102,11 +105,11 @@ class Source(osmium.SimpleHandler):
                 for k in range(1, steps):
                     tiles.add(tile_of(x0 + (x1 - x0) * k / steps, y0 + (y1 - y0) * k / steps))
         if road:
-            self._mark(tiles, "road", f"highway={tags.get('highway')}")
+            self._mark(tiles, "road", f"highway={tags.get('highway')}", f"w{w.id}")
         if building:
-            self._mark(tiles, "building", "building")
+            self._mark(tiles, "building", "building", f"w{w.id}")
         if poi:
-            self._mark(tiles, "poi", poi_desc(tags))
+            self._mark(tiles, "poi", poi_desc(tags), f"w{w.id}")
 
 
 def prov_name(props):
@@ -205,6 +208,7 @@ def main():
     contra = Counter()
     contra_examples = defaultdict(list)
     contra_detail = defaultdict(Counter)
+    tile_map = defaultdict(list)
     layer_map = {"road": "transportation", "building": "building", "poi": "poi", "place": "place"}
     checked = 0
     src_cnt, pkg_cnt = Counter(), Counter()
@@ -221,11 +225,13 @@ def main():
             if flag in src.flags[(x, y)] and not tile.get(layer):
                 contra[flag] += 1
                 contra_detail[flag].update(src.detail.get((x, y, flag), {}))
+                tile_map[flag].append({"tile": f"14/{x}/{y}", "objects": sorted(src.ids.get((x, y, flag), [])), "detail": dict(src.detail.get((x, y, flag), {}))})
                 if len(contra_examples[flag]) < 5:
                     contra_examples[flag].append([14, x, y])
     report["A_missing_core_tiles"]["tiles_with_source_objects"] = has_objects
     report["B_source_has_but_tile_lacks"] = {"z14_tiles_present": len(have.get(14, set())), "tiles_with_source_objects_checked": checked,
                                              "tiles_where_source_has": dict(src_cnt), "of_those_tile_carries_layer": dict(pkg_cnt), "mismatches": dict(contra), "examples": dict(contra_examples),
+                                             "mismatch_tile_to_objects": dict(tile_map),
                                              "mismatch_source_objects": {k: dict(v.most_common(25)) for k, v in contra_detail.items()},
                                              "note": "POI/building tags in OSM may legitimately be dropped by the OpenMapTiles profile (e.g. unnamed or unmapped classes); roads and places must match."}
 

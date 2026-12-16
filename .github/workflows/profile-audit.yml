@@ -103,6 +103,8 @@ jobs:
           cp audit/mini.osm.pbf audit/out/profile/
       - name: Compare profile output with the package
         run: python scripts/street/profile_audit.py compare --mini audit/mini.pmtiles --package "$PKG" --out audit/out/profile
+      - name: The 3 relation ways missing from the extract (fetched from the OSM API)
+        run: python scripts/street/missing_ways_impact.py --pbf .map-data/iran-latest.osm.pbf --layers audit/layers --out audit/out/profile/missing-ways.json
       - name: Stage 3 test summary (PASS / FAIL / NEEDS REVIEW)
         run: |
           python scripts/street/stage3_summary.py audit/out | tee -a "$GITHUB_STEP_SUMMARY"

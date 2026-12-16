@@ -25,7 +25,7 @@ import osmium
 from shapely.geometry import shape
 from shapely.ops import unary_union
 from shapely.prepared import prep
-from shapely.geometry import Point
+from shapely.geometry import Point, Polygon
 
 sys.path.insert(0, str(Path(__file__).parent))
 from pmtiles_reader import PMTiles, decode_mvt, tile_point_to_lonlat, tileid_to_zxy  # noqa: E402
@@ -64,6 +64,14 @@ class Objs(osmium.SimpleHandler):
         k = next((k for k in POI_KEYS if k in t), None)
         if k:
             self._row(f"w{w.id}", "poi", f"{k}={t[k]}", t, lon, lat)
+        if (t.get("leisure") == "nature_reserve" or t.get("boundary") == "protected_area") and len(pts) >= 4 and pts[0] == pts[-1]:
+            try:
+                pg = Polygon(pts)
+                pg = pg if pg.is_valid else pg.buffer(0)
+                rp = pg.representative_point()
+                self._row(f"w{w.id}", "park", "leisure=nature_reserve" if t.get("leisure") == "nature_reserve" else "boundary=protected_area", t, rp.x, rp.y)
+            except Exception:
+                pass
         if w.id in self.extra_buildings:
             self._row(f"w{w.id}", "building", "building=" + t.get("building", ""), t, lon, lat)
             self.rows[-1]["debug"] = {"all_tags": t, "nodes": len(pts), "closed": w.is_closed(), "ring_lonlat": [(round(x, 6), round(y, 6)) for x, y in pts][:60]}
@@ -103,10 +111,14 @@ def collect(a):
         if not pcore.contains(Point(r["lon"], r["lat"])):
             continue
         x, y = tile_of(r["lon"], r["lat"])
-        layer = {"poi": "poi", "place": "place", "track": "transportation", "building": "building"}[r["kind"]]
-        found = "no-name" if (not r["name"] and r["kind"] not in ("track", "building")) else None
+        layer = {"poi": "poi", "place": "place", "track": "transportation", "building": "building", "park": "park"}[r["kind"]]
+        found = "no-name" if (not r["name"] and r["kind"] not in ("track", "building", "park")) else None
         if r["kind"] in ("track", "building"):
             found = "n/a"
+        elif r["kind"] == "park":
+            raw = pm.get_tile(14, x, y) if (x, y) in have else None
+            feats_ = (decode_mvt(raw) if raw else {}).get("park", [])
+            found = "in-package" if any(f["props"].get("class") in ("nature_reserve", "protected_area") for f in feats_) else "not-in-package"
         elif r["name"]:
             names = []
             for dx in (-1, 0, 1):
@@ -162,19 +174,25 @@ def compare(a):
     res, cls = [], Counter()
     # (a) named POI / place objects absent from the package: does the profile itself emit them?
     for r in rows:
-        if r["kind"] in ("track",) or (r["kind"] in ("poi", "place") and not r["name"]):
+        if r["kind"] in ("track",) or (r["kind"] == "poi" and not r["name"]):
             continue
         z, x, y = map(int, r["z14"].split("/"))
-        layer = {"poi": "poi", "place": "place", "building": "building"}[r["kind"]]
+        layer = {"poi": "poi", "place": "place", "building": "building", "park": "park"}[r["kind"]]
         feats = []
         for dx in (-1, 0, 1):
             for dy in (-1, 0, 1):
                 feats += idx.get((14, x + dx, y + dy), {}).get(layer, [])
-        hit = [f for f in feats if f["props"].get("name") == r["name"]] if r["name"] else feats
+        if r["kind"] == "park":
+            hit = [f for f in idx.get((14, x, y), {}).get("park", []) if f["props"].get("class") in ("nature_reserve", "protected_area")]
+        elif r["kind"] == "place" and not r["name"]:
+            want = r["key"].split("=")[1]
+            hit = [f for f in feats if f["props"].get("class") == want and not f["props"].get("name")]
+        else:
+            hit = [f for f in feats if f["props"].get("name") == r["name"]] if r["name"] else feats
         verdict = "UNEXPECTED (profile emits it, package lacks it)" if hit else "INTENTIONAL-PROFILE (profile emits nothing for it)"
         detail = "; ".join(f"class={f['props'].get('class')} subclass={f['props'].get('subclass')}" for f in hit[:2])
         res.append({**r, "verdict": verdict, "profile_output": detail})
-        cls[(r["kind"], "named" if r["name"] else "-", verdict.split(" ")[0])] += 1
+        cls[(r["kind"], "named" if r["name"] else "unnamed", verdict.split(" ")[0])] += 1
     # (b) unnamed POIs: compare unnamed feature counts per (tile, subclass): same profile alone (mini) vs package
     def unnamed_counts(get):
         c = Counter()

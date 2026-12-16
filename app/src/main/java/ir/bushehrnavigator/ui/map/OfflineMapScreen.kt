@@ -113,6 +113,8 @@ fun OfflineMapScreen(
                 kotlinx.coroutines.delay(1500)
                 controller.jumpTo(lat, lon, zoom)
                 kotlinx.coroutines.delay(1500)
+                // debug builds only: shows in logcat why a jump did not stick (clamped by bounds / zoom limits?)
+                android.util.Log.i("BushehrDbg", "attempt $attempt " + controller.cameraDescription() + " wanted $lat,$lon,$zoom")
                 if (controller.cameraAt(lat, lon, zoom)) break
             }
             kotlinx.coroutines.delay(1500) // let tiles for the final view draw before the "final" line

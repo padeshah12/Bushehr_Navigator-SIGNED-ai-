@@ -16,6 +16,9 @@ from shapely.ops import polygonize_full, transform, unary_union
 
 sys.path.insert(0, str(Path(__file__).parent))
 import osm_boundary as ob  # noqa: E402
+from pyproj import Transformer  # noqa: E402
+
+TO_WGS = Transformer.from_crs(32639, 4326, always_xy=True).transform
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--pbf", required=True)
@@ -63,7 +66,10 @@ withw, gap1 = build(extra)
 L = Path(a.layers)
 land = unary_union([shape(f["geometry"]) for f in json.loads((L / "osm-land-part.geojson").read_text())["features"]])
 core = unary_union([shape(f["geometry"]) for f in json.loads((L / "boundary-core.geojson").read_text())["features"]])
+clip = unary_union([shape(f["geometry"]) for f in json.loads((L / "boundary-clip.geojson").read_text())["features"]])
 added, removed = withw.difference(without), without.difference(withw)
+land_u = transform(ob.TO_UTM, land)
+near_land = transform(TO_WGS, land_u.buffer(8000))  # core keeps 5 km of sea, clip adds 3 km margin
 res = {
     "missing_ways": info,
     "without_them": {"area_km2": round(ob.km2(without), 3), "gap_km": gap0},
@@ -71,8 +77,14 @@ res = {
     "geometry_added_km2": round(ob.km2(added), 3), "geometry_removed_km2": round(ob.km2(removed), 3),
     "added_inside_land_part_km2": round(ob.km2(added.intersection(land)), 3),
     "added_inside_core_km2": round(ob.km2(added.intersection(core)), 3),
+    "added_inside_clip_km2": round(ob.km2(added.intersection(clip)), 3),
+    "removed_inside_clip_km2": round(ob.km2(removed.intersection(clip)), 3),
+    "added_within_8km_of_land_km2": round(ob.km2(added.intersection(near_land)), 3),
     "removed_inside_land_part_km2": round(ob.km2(removed.intersection(land)), 3),
     "removed_inside_core_km2": round(ob.km2(removed.intersection(core)), 3),
 }
+res["test"] = {"name": "M1 the 3 missing ways change neither land part, core nor clip", "tolerance_km2": 0.001,
+               "status": "PASS" if max(res["added_inside_land_part_km2"], res["added_inside_core_km2"], res["added_inside_clip_km2"], res["added_within_8km_of_land_km2"],
+                                       res["removed_inside_land_part_km2"], res["removed_inside_core_km2"], res["removed_inside_clip_km2"]) <= 0.001 and gap0 == 0.0 else "FAIL"}
 Path(a.out).write_text(json.dumps(res, indent=2, ensure_ascii=False), encoding="utf-8")
 print(json.dumps(res, indent=2, ensure_ascii=False))
