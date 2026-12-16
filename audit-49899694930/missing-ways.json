@@ -1,0 +1,114 @@
+{
+  "missing_ways": [
+    {
+      "way": 305917633,
+      "version": 6,
+      "timestamp": "2024-03-07T15:34:25Z",
+      "tags": {
+        "admin_level": "2",
+        "border_type": "territorial",
+        "boundary": "administrative",
+        "is_in:state": "Bushehr",
+        "maritime": "yes",
+        "source": "12 nm measured from island coastline"
+      },
+      "nodes": 16,
+      "nodes_already_in_snapshot": 0,
+      "length_km": 57.668,
+      "bounds_lonlat_WSEN": [
+        50.0716,
+        27.88708,
+        50.4003,
+        28.19511
+      ],
+      "start": [
+        50.071603,
+        28.1742152
+      ],
+      "end": [
+        50.3668919,
+        27.887085
+      ]
+    },
+    {
+      "way": 305917632,
+      "version": 5,
+      "timestamp": "2022-07-12T08:22:01Z",
+      "tags": {
+        "admin_level": "2",
+        "border_type": "territorial",
+        "boundary": "administrative",
+        "maritime": "yes",
+        "source": "12 nm measured from island coastline"
+      },
+      "nodes": 12,
+      "nodes_already_in_snapshot": 0,
+      "length_km": 37.95,
+      "bounds_lonlat_WSEN": [
+        49.94524,
+        27.8818,
+        50.0716,
+        28.17422
+      ],
+      "start": [
+        49.9834428,
+        27.8818035
+      ],
+      "end": [
+        50.071603,
+        28.1742152
+      ]
+    },
+    {
+      "way": 305917647,
+      "version": 3,
+      "timestamp": "2022-01-19T15:42:42Z",
+      "tags": {
+        "admin_level": "2",
+        "border_type": "territorial",
+        "boundary": "administrative",
+        "maritime": "yes",
+        "source": "median line between two islands"
+      },
+      "nodes": 3,
+      "nodes_already_in_snapshot": 0,
+      "length_km": 37.749,
+      "bounds_lonlat_WSEN": [
+        49.98344,
+        27.8818,
+        50.36689,
+        27.88708
+      ],
+      "start": [
+        50.3668919,
+        27.887085
+      ],
+      "end": [
+        49.9834428,
+        27.8818035
+      ]
+    }
+  ],
+  "without_them": {
+    "area_km2": 42835.793,
+    "gap_km": 0.0
+  },
+  "with_them": {
+    "area_km2": 44128.911,
+    "gap_km": 0.0
+  },
+  "geometry_added_km2": 1293.118,
+  "geometry_removed_km2": 0.0,
+  "added_inside_land_part_km2": 0.0,
+  "added_inside_core_km2": 0.0,
+  "added_inside_clip_km2": 0.0,
+  "removed_inside_clip_km2": 0.0,
+  "added_within_8km_of_land_km2": 0.0,
+  "removed_inside_land_part_km2": 0.0,
+  "removed_inside_core_km2": 0.0,
+  "test": {
+    "name": "M1 the 3 missing ways change neither land part, core nor clip",
+    "tolerance_km2": 0.001,
+    "status": "PASS"
+  }
+}

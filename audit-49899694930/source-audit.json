@@ -1,0 +1,724 @@
+{
+  "A_missing_core_tiles": {
+    "z13": {
+      "expected_over_core": 1573,
+      "present": 1536,
+      "missing": 37,
+      "by_category": {
+        "land, nothing in OSM source (legitimately empty)": 34,
+        "land, OSM source HAS objects (check)": 3
+      }
+    },
+    "z14": {
+      "expected_over_core": 5964,
+      "present": 4966,
+      "missing": 998,
+      "by_category": {
+        "land, nothing in OSM source (legitimately empty)": 998
+      }
+    },
+    "tiles_with_source_objects": [
+      {
+        "z": 13,
+        "x": 5255,
+        "y": 3386,
+        "lon": 50.95459,
+        "lat": 29.7453,
+        "land_fraction": 1.0,
+        "osm_objects": "road",
+        "source_detail": "highway=track x7",
+        "z14_children_present": "3/4",
+        "category": "land, OSM source HAS objects (check)"
+      },
+      {
+        "z": 13,
+        "x": 5256,
+        "y": 3386,
+        "lon": 50.99854,
+        "lat": 29.7453,
+        "land_fraction": 1.0,
+        "osm_objects": "road",
+        "source_detail": "highway=track x7",
+        "z14_children_present": "4/4",
+        "category": "land, OSM source HAS objects (check)"
+      },
+      {
+        "z": 13,
+        "x": 5262,
+        "y": 3388,
+        "lon": 51.26221,
+        "lat": 29.66896,
+        "land_fraction": 1.0,
+        "osm_objects": "road",
+        "source_detail": "highway=track x5",
+        "z14_children_present": "3/4",
+        "category": "land, OSM source HAS objects (check)"
+      }
+    ]
+  },
+  "rendering_note": "A tile absent from the archive draws as the style background (land colour).",
+  "B_source_has_but_tile_lacks": {
+    "z14_tiles_present": 5559,
+    "tiles_with_source_objects_checked": 2358,
+    "tiles_where_source_has": {
+      "road": 2303,
+      "poi": 518,
+      "place": 465,
+      "building": 316
+    },
+    "of_those_tile_carries_layer": {
+      "road": 2303,
+      "poi": 466,
+      "place": 459,
+      "building": 316
+    },
+    "mismatches": {
+      "poi": 52,
+      "place": 6
+    },
+    "examples": {
+      "poi": [
+        [
+          14,
+          10475,
+          6751
+        ],
+        [
+          14,
+          10492,
+          6782
+        ],
+        [
+          14,
+          10497,
+          6803
+        ],
+        [
+          14,
+          10497,
+          6804
+        ],
+        [
+          14,
+          10497,
+          6805
+        ]
+      ],
+      "place": [
+        [
+          14,
+          10484,
+          6758
+        ],
+        [
+          14,
+          10485,
+          6761
+        ],
+        [
+          14,
+          10509,
+          6807
+        ],
+        [
+          14,
+          10531,
+          6806
+        ],
+        [
+          14,
+          10532,
+          6808
+        ]
+      ]
+    },
+    "mismatch_tile_to_objects": {
+      "poi": [
+        {
+          "tile": "14/10475/6751",
+          "objects": [
+            "n13521574499"
+          ],
+          "detail": {
+            "amenity=car_wash|named": 1
+          }
+        },
+        {
+          "tile": "14/10492/6782",
+          "objects": [
+            "w751605255"
+          ],
+          "detail": {
+            "healthcare=rehabilitation|named": 1
+          }
+        },
+        {
+          "tile": "14/10497/6803",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10497/6804",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10497/6805",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10498/6802",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10498/6803",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10498/6805",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10499/6801",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10499/6802",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10499/6805",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10500/6802",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10500/6805",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10501/6800",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10501/6804",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10501/6805",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10502/6803",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10502/6804",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10503/6803",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10504/6803",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10504/6804",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10505/6797",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10505/6798",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10505/6803",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10505/6804",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10505/6805",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10506/6805",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10506/6806",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10507/6806",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10508/6797",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10508/6798",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10508/6804",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10508/6806",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10508/6807",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10509/6798",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10509/6799",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10509/6800",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10509/6801",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10509/6802",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10509/6803",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10509/6804",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10509/6805",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10509/6806",
+          "objects": [
+            "w438530042"
+          ],
+          "detail": {
+            "leisure=nature_reserve|named": 1
+          }
+        },
+        {
+          "tile": "14/10509/6807",
+          "objects": [
+            "w1156857377"
+          ],
+          "detail": {
+            "emergency=ambulance_station|named": 1
+          }
+        },
+        {
+          "tile": "14/10513/6815",
+          "objects": [
+            "n8789859899"
+          ],
+          "detail": {
+            "leisure=horse_riding|named": 1
+          }
+        },
+        {
+          "tile": "14/10526/6851",
+          "objects": [
+            "w757436705"
+          ],
+          "detail": {
+            "emergency=ambulance_station|named": 1
+          }
+        },
+        {
+          "tile": "14/10534/6829",
+          "objects": [
+            "w1336459721"
+          ],
+          "detail": {
+            "leisure=park|named": 1
+          }
+        },
+        {
+          "tile": "14/10534/6872",
+          "objects": [
+            "n4790164426"
+          ],
+          "detail": {
+            "amenity=bench|unnamed": 1
+          }
+        },
+        {
+          "tile": "14/10542/6800",
+          "objects": [
+            "n7572752587"
+          ],
+          "detail": {
+            "historic=tomb|named": 1
+          }
+        },
+        {
+          "tile": "14/10554/6865",
+          "objects": [
+            "n11434286514"
+          ],
+          "detail": {
+            "craft=sawmill|named": 1
+          }
+        },
+        {
+          "tile": "14/10558/6868",
+          "objects": [
+            "n7078588344"
+          ],
+          "detail": {
+            "amenity=weighbridge|unnamed": 1
+          }
+        },
+        {
+          "tile": "14/10566/6865",
+          "objects": [
+            "n8440138554"
+          ],
+          "detail": {
+            "emergency=ambulance_station|named": 1
+          }
+        }
+      ],
+      "place": [
+        {
+          "tile": "14/10484/6758",
+          "objects": [
+            "n4338856812"
+          ],
+          "detail": {
+            "place=village|unnamed": 1
+          }
+        },
+        {
+          "tile": "14/10485/6761",
+          "objects": [
+            "n704278522"
+          ],
+          "detail": {
+            "place=village|unnamed": 1
+          }
+        },
+        {
+          "tile": "14/10509/6807",
+          "objects": [
+            "n10758109060"
+          ],
+          "detail": {
+            "place=square|named": 1
+          }
+        },
+        {
+          "tile": "14/10531/6806",
+          "objects": [
+            "n13068198288"
+          ],
+          "detail": {
+            "place=hamlet|unnamed": 1
+          }
+        },
+        {
+          "tile": "14/10532/6808",
+          "objects": [
+            "n13068198116"
+          ],
+          "detail": {
+            "place=hamlet|unnamed": 1
+          }
+        },
+        {
+          "tile": "14/10533/6808",
+          "objects": [
+            "n13068198034"
+          ],
+          "detail": {
+            "place=hamlet|unnamed": 1
+          }
+        }
+      ]
+    },
+    "mismatch_source_objects": {
+      "poi": {
+        "leisure=nature_reserve|named": 41,
+        "emergency=ambulance_station|named": 3,
+        "amenity=car_wash|named": 1,
+        "healthcare=rehabilitation|named": 1,
+        "leisure=horse_riding|named": 1,
+        "leisure=park|named": 1,
+        "amenity=bench|unnamed": 1,
+        "historic=tomb|named": 1,
+        "craft=sawmill|named": 1,
+        "amenity=weighbridge|unnamed": 1
+      },
+      "place": {
+        "place=hamlet|unnamed": 3,
+        "place=village|unnamed": 2,
+        "place=square|named": 1
+      }
+    },
+    "note": "POI/building tags in OSM may legitimately be dropped by the OpenMapTiles profile (e.g. unnamed or unmapped classes); roads and places must match."
+  },
+  "C_places": {
+    "osm_places_inside_core_by_class": {
+      "city": 1,
+      "town": 41,
+      "state": 1,
+      "village": 390,
+      "island": 1,
+      "hamlet": 71,
+      "neighbourhood": 83,
+      "locality": 18,
+      "square": 3,
+      "isolated_dwelling": 1,
+      "quarter": 1
+    },
+    "package_place_features_distinct_name_class": 566,
+    "city_town_village_in_core_not_in_package": 0,
+    "absent_examples": [],
+    "old_rectangle_places_removed_by_class_and_reason": {
+      "city": {
+        "in Fars": 1
+      },
+      "town": {
+        "in Fars": 58,
+        "in Kohgiluyeh and Boyer-Ahmad": 3,
+        "in Hormozgan": 2,
+        "in Khuzestan": 2
+      },
+      "village": {
+        "in Fars": 1349,
+        "in Hormozgan": 19,
+        "in Khuzestan": 44,
+        "in Kohgiluyeh and Boyer-Ahmad": 77
+      }
+    },
+    "old_rectangle_city_town_village_total": {
+      "city": 2,
+      "town": 106,
+      "village": 1879
+    }
+  }
+}
