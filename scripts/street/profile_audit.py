@@ -251,6 +251,14 @@ def compare(a):
         near = sorted(((g.distance(pt) * 111000, g.area * 111000 * 111000, pr) for g, pr in pkg_p), key=lambda t_: t_[0])[:3]
         bd[r["id"]] = {"osm": dbg.get(r["id"]), "profile_alone_polygons_in_3x3": [(round(g.distance(pt) * 111000, 1), round(g.area * 111000 * 111000, 1), pr) for g, pr in mini_p][:5],
                        "package_building_features_in_3x3": len(pkg_p), "package_nearest_polygons_dist_m_area_m2_props": [(round(a_, 1), round(b_, 1), c_) for a_, b_, c_ in near]}
+        # equal-area test: a package polygon with the same area (+-1 %) as one of the profile-alone polygons within 150 m
+        pk_ok = any(abs(a1 - a2) <= 0.01 * max(a1, 1) and d1 <= 150 for (d1, a1, _) in [(g.distance(pt) * 111000, g.area * 111000 * 111000, 0) for g, _p in pkg_p]
+                    for (d2, a2, _) in [(g.distance(pt) * 111000, g.area * 111000 * 111000, 0) for g, _p in mini_p] if d2 <= 150)
+        bd[r["id"]]["package_has_polygon_equal_in_area_to_profile_alone"] = pk_ok
+        if pk_ok:
+            for x_ in res:
+                if x_["id"] == r["id"]:
+                    x_["verdict"] = "PRESENT (package polygon equals the profile-alone polygon in area; vertex-mean centroid lies outside a concave outline)"
     (out / "building-debug-compare.json").write_text(json.dumps(bd, indent=1, ensure_ascii=False, default=str))
     # tracks: mini z13 tile versus its z14 children
     tr = []

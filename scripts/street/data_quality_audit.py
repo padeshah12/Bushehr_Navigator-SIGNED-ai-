@@ -282,8 +282,18 @@ def main():
 
     bt, bc, bunc = 0, 0, []
     for wid, pts in s.buildings:
-        cx = sum(p[0] for p in pts) / len(pts)
-        cy = sum(p[1] for p in pts) / len(pts)
+        if len(pts) >= 4 and pts[0] == pts[-1]:
+            try:
+                rp_ = Polygon(pts)
+                rp_ = rp_ if rp_.is_valid else rp_.buffer(0)
+                rep = rp_.representative_point()  # always inside the building (a vertex mean can fall outside a concave outline)
+                cx, cy = rep.x, rep.y
+            except Exception:
+                cx = sum(p[0] for p in pts) / len(pts)
+                cy = sum(p[1] for p in pts) / len(pts)
+        else:
+            cx = sum(p[0] for p in pts) / len(pts)
+            cy = sum(p[1] for p in pts) / len(pts)
         if not pcore.contains(Point(cx, cy)):
             continue
         bt += 1
