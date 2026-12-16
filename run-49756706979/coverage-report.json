@@ -1,0 +1,1468 @@
+{
+  "ok": true,
+  "failures": [],
+  "warnings": [
+    "corridor Bushehr-Ganaveh: only 7/10 samples have a major road within ~7 km"
+  ],
+  "areas": {
+    "Bushehr": {
+      "reference": {
+        "lat": 28.92639,
+        "lon": 50.85139,
+        "source": "https://en.wikipedia.org/wiki/Bushehr",
+        "confidence": "page"
+      },
+      "zoom": {
+        "z8": {
+          "tiles_of_9": 7,
+          "features": {
+            "transportation": 17,
+            "place": 262,
+            "water": 11,
+            "landcover": 61,
+            "landuse": 9
+          },
+          "road_classes": {
+            "trunk_construction": 4,
+            "ferry": 2,
+            "primary": 4,
+            "trunk": 6,
+            "primary_construction": 1
+          }
+        },
+        "z10": {
+          "tiles_of_9": 8,
+          "features": {
+            "transportation": 49,
+            "place": 986,
+            "water": 14,
+            "landcover": 95,
+            "landuse": 75,
+            "aeroway": 69
+          },
+          "road_classes": {
+            "ferry": 1,
+            "secondary": 20,
+            "trunk": 12,
+            "primary_construction": 1,
+            "primary": 12,
+            "trunk_construction": 3
+          }
+        },
+        "z12": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 660,
+            "place": 86,
+            "water": 19,
+            "landcover": 25,
+            "landuse": 73,
+            "aeroway": 77
+          },
+          "road_classes": {
+            "primary_construction": 5,
+            "minor": 191,
+            "tertiary": 237,
+            "primary": 116,
+            "secondary": 60,
+            "trunk": 51
+          }
+        },
+        "z13": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 815,
+            "building": 6,
+            "place": 15,
+            "water": 27,
+            "landcover": 41,
+            "landuse": 134,
+            "aeroway": 118
+          },
+          "road_classes": {
+            "pier": 2,
+            "service": 114,
+            "path": 22,
+            "minor": 194,
+            "tertiary": 256,
+            "primary": 129,
+            "secondary": 68,
+            "primary_construction": 3,
+            "trunk": 22,
+            "minor_construction": 3,
+            "track": 2
+          }
+        },
+        "z14": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 474,
+            "building": 17,
+            "place": 138,
+            "poi": 866,
+            "water": 9,
+            "landcover": 161,
+            "landuse": 111,
+            "aeroway": 147
+          },
+          "road_classes": {
+            "service": 91,
+            "path": 25,
+            "minor": 129,
+            "tertiary": 121,
+            "secondary": 28,
+            "primary": 67,
+            "minor_construction": 3,
+            "trunk": 7,
+            "track": 3
+          }
+        }
+      },
+      "osm_place": {
+        "km": 0.75,
+        "name": "بوشهر",
+        "name_en": "Bushehr",
+        "class": "city",
+        "lat": 28.9311,
+        "lon": 50.84584
+      }
+    },
+    "Borazjan": {
+      "reference": {
+        "lat": 29.26944,
+        "lon": 51.22,
+        "source": "https://en.wikipedia.org/wiki/Borazjan",
+        "confidence": "page"
+      },
+      "zoom": {
+        "z8": {
+          "tiles_of_9": 7,
+          "features": {
+            "transportation": 17,
+            "place": 262,
+            "water": 11,
+            "landcover": 61,
+            "landuse": 9
+          },
+          "road_classes": {
+            "trunk_construction": 4,
+            "ferry": 2,
+            "primary": 4,
+            "trunk": 6,
+            "primary_construction": 1
+          }
+        },
+        "z10": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 42,
+            "place": 1143,
+            "water": 9,
+            "landcover": 99,
+            "landuse": 45,
+            "aeroway": 56
+          },
+          "road_classes": {
+            "trunk": 12,
+            "secondary": 15,
+            "primary_construction": 1,
+            "primary": 12,
+            "trunk_construction": 2
+          }
+        },
+        "z12": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 651,
+            "place": 195,
+            "landcover": 65,
+            "landuse": 39,
+            "aeroway": 1
+          },
+          "road_classes": {
+            "trunk_construction": 12,
+            "minor": 73,
+            "tertiary": 121,
+            "primary": 35,
+            "trunk": 190,
+            "secondary": 220
+          }
+        },
+        "z13": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 536,
+            "building": 5,
+            "place": 42,
+            "water": 5,
+            "landcover": 67,
+            "landuse": 53
+          },
+          "road_classes": {
+            "minor": 60,
+            "tertiary": 74,
+            "secondary": 231,
+            "minor_construction": 2,
+            "service": 20,
+            "trunk": 119,
+            "primary": 26,
+            "path": 4
+          }
+        },
+        "z14": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 415,
+            "building": 16,
+            "place": 96,
+            "poi": 577,
+            "water": 2,
+            "landcover": 103,
+            "landuse": 83
+          },
+          "road_classes": {
+            "path": 22,
+            "service": 22,
+            "trunk": 16,
+            "secondary": 229,
+            "minor": 43,
+            "primary": 18,
+            "tertiary": 65
+          }
+        }
+      },
+      "osm_place": {
+        "km": 0.85,
+        "name": "برازجان",
+        "name_en": "Borazjan",
+        "class": "town",
+        "lat": 29.26611,
+        "lon": 51.21208
+      }
+    },
+    "Ganaveh": {
+      "reference": {
+        "lat": 29.58083,
+        "lon": 50.51722,
+        "source": "https://en.wikipedia.org/wiki/Bandar_Ganaveh",
+        "confidence": "page"
+      },
+      "zoom": {
+        "z8": {
+          "tiles_of_9": 4,
+          "features": {
+            "transportation": 11,
+            "place": 144,
+            "water": 7,
+            "landcover": 52,
+            "landuse": 7
+          },
+          "road_classes": {
+            "trunk_construction": 2,
+            "ferry": 2,
+            "primary": 2,
+            "trunk": 4,
+            "primary_construction": 1
+          }
+        },
+        "z10": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 33,
+            "place": 719,
+            "water": 13,
+            "landcover": 22,
+            "landuse": 23,
+            "aeroway": 14
+          },
+          "road_classes": {
+            "trunk_construction": 2,
+            "trunk": 11,
+            "primary": 4,
+            "secondary": 14,
+            "ferry": 2
+          }
+        },
+        "z12": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 438,
+            "place": 94,
+            "poi": 2,
+            "water": 17,
+            "landcover": 11,
+            "landuse": 22
+          },
+          "road_classes": {
+            "minor": 36,
+            "trunk": 94,
+            "trunk_construction": 3,
+            "secondary": 196,
+            "tertiary": 68,
+            "primary": 39,
+            "ferry": 2
+          }
+        },
+        "z13": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 439,
+            "building": 5,
+            "place": 42,
+            "poi": 2,
+            "water": 16,
+            "landcover": 37,
+            "landuse": 44
+          },
+          "road_classes": {
+            "service": 23,
+            "minor_construction": 2,
+            "minor": 37,
+            "trunk": 73,
+            "tertiary": 71,
+            "ferry": 2,
+            "trunk_construction": 3,
+            "secondary": 189,
+            "primary": 30,
+            "path": 5,
+            "pier": 4
+          }
+        },
+        "z14": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 410,
+            "building": 18,
+            "place": 58,
+            "poi": 1606,
+            "water": 22,
+            "landcover": 235,
+            "landuse": 103
+          },
+          "road_classes": {
+            "service": 20,
+            "path": 13,
+            "minor": 31,
+            "tertiary": 75,
+            "secondary": 215,
+            "trunk": 26,
+            "primary": 22,
+            "pier": 4,
+            "ferry": 1,
+            "trunk_construction": 3
+          }
+        }
+      },
+      "osm_place": {
+        "km": 0.15,
+        "name": "بندر گناوه",
+        "name_en": "Bandar Ganaveh",
+        "class": "town",
+        "lat": 29.58182,
+        "lon": 50.51831
+      }
+    },
+    "Deylam": {
+      "reference": {
+        "lat": 30.055,
+        "lon": 50.16528,
+        "source": "https://en.wikipedia.org/wiki/Bandar_Deylam",
+        "confidence": "page"
+      },
+      "zoom": {
+        "z8": {
+          "tiles_of_9": 4,
+          "features": {
+            "transportation": 11,
+            "place": 144,
+            "water": 7,
+            "landcover": 52,
+            "landuse": 7
+          },
+          "road_classes": {
+            "trunk_construction": 2,
+            "ferry": 2,
+            "primary": 2,
+            "trunk": 4,
+            "primary_construction": 1
+          }
+        },
+        "z10": {
+          "tiles_of_9": 6,
+          "features": {
+            "transportation": 25,
+            "place": 331,
+            "water": 8,
+            "landcover": 4,
+            "landuse": 14,
+            "aeroway": 10
+          },
+          "road_classes": {
+            "trunk_construction": 3,
+            "secondary": 8,
+            "primary": 5,
+            "trunk": 8,
+            "ferry": 1
+          }
+        },
+        "z12": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 122,
+            "place": 83,
+            "water": 16,
+            "landcover": 1,
+            "landuse": 9
+          },
+          "road_classes": {
+            "trunk_construction": 7,
+            "primary": 22,
+            "minor": 16,
+            "tertiary": 20,
+            "trunk": 28,
+            "secondary": 29
+          }
+        },
+        "z13": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 122,
+            "building": 2,
+            "place": 34,
+            "water": 14,
+            "landcover": 2,
+            "landuse": 10
+          },
+          "road_classes": {
+            "service": 10,
+            "minor": 16,
+            "trunk_construction": 8,
+            "primary": 21,
+            "tertiary": 19,
+            "trunk": 17,
+            "pier": 1,
+            "minor_construction": 2,
+            "secondary": 28
+          }
+        },
+        "z14": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 146,
+            "building": 6,
+            "place": 25,
+            "poi": 167,
+            "water": 11,
+            "landcover": 21,
+            "landuse": 16
+          },
+          "road_classes": {
+            "track": 4,
+            "service": 14,
+            "minor": 15,
+            "primary": 20,
+            "pier": 1,
+            "path": 5,
+            "secondary": 42,
+            "tertiary": 28,
+            "trunk_construction": 6,
+            "trunk": 10,
+            "minor_construction": 1
+          }
+        }
+      },
+      "osm_place": {
+        "km": 0.35,
+        "name": "بندر دیلم",
+        "name_en": "Bandar Deylam",
+        "class": "town",
+        "lat": 30.0529,
+        "lon": 50.16254
+      }
+    },
+    "Kangan": {
+      "reference": {
+        "lat": 27.83917,
+        "lon": 52.06083,
+        "source": "https://en.wikipedia.org/wiki/Bandar_Kangan",
+        "confidence": "page"
+      },
+      "zoom": {
+        "z8": {
+          "tiles_of_9": 4,
+          "features": {
+            "transportation": 10,
+            "place": 167,
+            "water": 8,
+            "landcover": 57,
+            "landuse": 6
+          },
+          "road_classes": {
+            "primary": 3,
+            "trunk_construction": 3,
+            "primary_construction": 1,
+            "trunk": 3
+          }
+        },
+        "z10": {
+          "tiles_of_9": 8,
+          "features": {
+            "transportation": 41,
+            "place": 564,
+            "water": 5,
+            "landcover": 14,
+            "landuse": 45,
+            "aeroway": 23
+          },
+          "road_classes": {
+            "trunk": 12,
+            "primary": 12,
+            "secondary": 13,
+            "trunk_construction": 4
+          }
+        },
+        "z12": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 696,
+            "place": 189,
+            "water": 5,
+            "landcover": 3,
+            "landuse": 23
+          },
+          "road_classes": {
+            "minor": 99,
+            "trunk": 140,
+            "primary": 116,
+            "tertiary": 168,
+            "secondary": 168,
+            "trunk_construction": 3,
+            "tertiary_construction": 2
+          }
+        },
+        "z13": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 585,
+            "building": 2,
+            "place": 49,
+            "water": 5,
+            "landcover": 5,
+            "landuse": 28,
+            "aeroway": 1
+          },
+          "road_classes": {
+            "minor_construction": 12,
+            "service": 14,
+            "trunk": 76,
+            "primary": 79,
+            "minor": 99,
+            "tertiary": 153,
+            "trunk_construction": 1,
+            "secondary": 146,
+            "path": 3,
+            "tertiary_construction": 2
+          }
+        },
+        "z14": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 427,
+            "building": 4,
+            "place": 18,
+            "poi": 384,
+            "water": 3,
+            "landcover": 17,
+            "landuse": 23,
+            "aeroway": 2
+          },
+          "road_classes": {
+            "service": 11,
+            "path": 13,
+            "track": 2,
+            "minor": 82,
+            "tertiary": 79,
+            "primary": 46,
+            "secondary": 154,
+            "trunk": 36,
+            "minor_construction": 4
+          }
+        }
+      },
+      "osm_place": {
+        "km": 0.36,
+        "name": "بندر کنگان",
+        "name_en": "Bander Kangan",
+        "class": "town",
+        "lat": 27.8371,
+        "lon": 52.06369
+      }
+    },
+    "Asaluyeh": {
+      "reference": {
+        "lat": 27.47444,
+        "lon": 52.61139,
+        "source": "https://en.wikipedia.org/wiki/Asaluyeh",
+        "confidence": "page"
+      },
+      "zoom": {
+        "z8": {
+          "tiles_of_9": 4,
+          "features": {
+            "transportation": 10,
+            "place": 167,
+            "water": 8,
+            "landcover": 57,
+            "landuse": 6
+          },
+          "road_classes": {
+            "primary": 3,
+            "trunk_construction": 3,
+            "primary_construction": 1,
+            "trunk": 3
+          }
+        },
+        "z10": {
+          "tiles_of_9": 7,
+          "features": {
+            "transportation": 40,
+            "place": 331,
+            "water": 7,
+            "landcover": 10,
+            "landuse": 42,
+            "aeroway": 45
+          },
+          "road_classes": {
+            "trunk": 13,
+            "trunk_construction": 3,
+            "primary": 11,
+            "secondary": 13
+          }
+        },
+        "z12": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 489,
+            "place": 69,
+            "water": 11,
+            "landcover": 8,
+            "landuse": 59,
+            "aeroway": 34
+          },
+          "road_classes": {
+            "minor": 82,
+            "tertiary": 224,
+            "secondary": 130,
+            "trunk": 45,
+            "tertiary_construction": 8
+          }
+        },
+        "z13": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 356,
+            "building": 4,
+            "place": 27,
+            "water": 11,
+            "landcover": 16,
+            "landuse": 31,
+            "aeroway": 11
+          },
+          "road_classes": {
+            "service": 71,
+            "minor": 51,
+            "tertiary": 109,
+            "secondary": 101,
+            "trunk": 17,
+            "tertiary_construction": 7
+          }
+        },
+        "z14": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 220,
+            "building": 6,
+            "place": 13,
+            "poi": 178,
+            "water": 8,
+            "landcover": 18,
+            "landuse": 22,
+            "aeroway": 14
+          },
+          "road_classes": {
+            "service": 47,
+            "minor": 27,
+            "tertiary": 44,
+            "secondary": 89,
+            "path": 2,
+            "trunk": 5,
+            "track": 1,
+            "tertiary_construction": 5
+          }
+        }
+      },
+      "osm_place": {
+        "km": 0.47,
+        "name": "عسلویه",
+        "name_en": "Asalouyeh",
+        "class": "town",
+        "lat": 27.47599,
+        "lon": 52.607
+      }
+    },
+    "Jam": {
+      "reference": {
+        "lat": 27.82111,
+        "lon": 52.33056,
+        "source": "https://en.wikipedia.org/wiki/Jam,_Iran",
+        "confidence": "page"
+      },
+      "zoom": {
+        "z8": {
+          "tiles_of_9": 4,
+          "features": {
+            "transportation": 10,
+            "place": 167,
+            "water": 8,
+            "landcover": 57,
+            "landuse": 6
+          },
+          "road_classes": {
+            "primary": 3,
+            "trunk_construction": 3,
+            "primary_construction": 1,
+            "trunk": 3
+          }
+        },
+        "z10": {
+          "tiles_of_9": 8,
+          "features": {
+            "transportation": 41,
+            "place": 564,
+            "water": 5,
+            "landcover": 14,
+            "landuse": 45,
+            "aeroway": 23
+          },
+          "road_classes": {
+            "trunk": 12,
+            "primary": 12,
+            "secondary": 13,
+            "trunk_construction": 4
+          }
+        },
+        "z12": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 616,
+            "place": 241,
+            "water": 7,
+            "landcover": 37,
+            "landuse": 20,
+            "aeroway": 5
+          },
+          "road_classes": {
+            "minor": 66,
+            "tertiary": 177,
+            "secondary": 194,
+            "trunk": 158,
+            "primary": 16,
+            "trunk_construction": 5
+          }
+        },
+        "z13": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 533,
+            "building": 4,
+            "place": 180,
+            "water": 11,
+            "landcover": 104,
+            "landuse": 30,
+            "aeroway": 6
+          },
+          "road_classes": {
+            "service": 14,
+            "minor": 58,
+            "tertiary": 164,
+            "secondary": 206,
+            "minor_construction": 5,
+            "trunk": 81,
+            "path": 2,
+            "trunk_construction": 1,
+            "primary": 2
+          }
+        },
+        "z14": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 455,
+            "building": 18,
+            "place": 138,
+            "poi": 630,
+            "water": 13,
+            "landcover": 126,
+            "landuse": 41,
+            "aeroway": 9
+          },
+          "road_classes": {
+            "minor": 49,
+            "tertiary": 162,
+            "secondary": 187,
+            "service": 19,
+            "track": 1,
+            "minor_construction": 5,
+            "trunk": 27,
+            "path": 5
+          }
+        }
+      },
+      "osm_place": {
+        "km": 0.71,
+        "name": "جم",
+        "name_en": "Jam",
+        "class": "town",
+        "lat": 27.82625,
+        "lon": 52.32634
+      }
+    },
+    "Dayyer": {
+      "reference": {
+        "lat": 27.84028,
+        "lon": 51.94,
+        "source": "https://en.wikipedia.org/wiki/Bandar_Deyr",
+        "confidence": "page"
+      },
+      "zoom": {
+        "z8": {
+          "tiles_of_9": 5,
+          "features": {
+            "transportation": 12,
+            "place": 204,
+            "water": 9,
+            "landcover": 58,
+            "landuse": 7
+          },
+          "road_classes": {
+            "ferry": 1,
+            "trunk": 4,
+            "primary": 3,
+            "trunk_construction": 3,
+            "primary_construction": 1
+          }
+        },
+        "z10": {
+          "tiles_of_9": 7,
+          "features": {
+            "transportation": 37,
+            "place": 528,
+            "water": 6,
+            "landcover": 12,
+            "landuse": 22,
+            "aeroway": 4
+          },
+          "road_classes": {
+            "trunk_construction": 4,
+            "trunk": 10,
+            "primary": 12,
+            "secondary": 11
+          }
+        },
+        "z12": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 309,
+            "place": 162,
+            "water": 7,
+            "landcover": 2,
+            "landuse": 17
+          },
+          "road_classes": {
+            "minor": 39,
+            "tertiary": 70,
+            "primary": 45,
+            "trunk": 89,
+            "secondary": 63,
+            "trunk_construction": 3
+          }
+        },
+        "z13": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 157,
+            "building": 2,
+            "place": 50,
+            "water": 6,
+            "landcover": 6,
+            "landuse": 18
+          },
+          "road_classes": {
+            "pier": 12,
+            "service": 8,
+            "minor": 21,
+            "secondary": 52,
+            "trunk": 25,
+            "tertiary": 28,
+            "primary": 5,
+            "trunk_construction": 3,
+            "minor_construction": 3
+          }
+        },
+        "z14": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 129,
+            "building": 2,
+            "place": 18,
+            "poi": 153,
+            "water": 4,
+            "landcover": 14,
+            "landuse": 16
+          },
+          "road_classes": {
+            "service": 5,
+            "minor": 14,
+            "secondary": 52,
+            "trunk": 14,
+            "primary": 5,
+            "pier": 7,
+            "path": 4,
+            "tertiary": 23,
+            "track": 1,
+            "trunk_construction": 1,
+            "minor_construction": 3
+          }
+        }
+      },
+      "osm_place": {
+        "km": 0.3,
+        "name": "بندر دیر",
+        "name_en": "Bandar Dayyer",
+        "class": "town",
+        "lat": 27.84128,
+        "lon": 51.93718
+      }
+    },
+    "Khormoj": {
+      "reference": {
+        "lat": 28.65722,
+        "lon": 51.38111,
+        "source": "https://en.wikipedia.org/wiki/Khormuj",
+        "confidence": "citation"
+      },
+      "zoom": {
+        "z8": {
+          "tiles_of_9": 7,
+          "features": {
+            "transportation": 17,
+            "place": 262,
+            "water": 11,
+            "landcover": 61,
+            "landuse": 9
+          },
+          "road_classes": {
+            "trunk_construction": 4,
+            "ferry": 2,
+            "primary": 4,
+            "trunk": 6,
+            "primary_construction": 1
+          }
+        },
+        "z10": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 41,
+            "place": 981,
+            "water": 5,
+            "landcover": 29,
+            "landuse": 22,
+            "aeroway": 6
+          },
+          "road_classes": {
+            "trunk_construction": 3,
+            "trunk": 9,
+            "secondary": 14,
+            "primary": 15
+          }
+        },
+        "z12": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 177,
+            "place": 113,
+            "landcover": 4,
+            "landuse": 11
+          },
+          "road_classes": {
+            "secondary": 53,
+            "trunk": 48,
+            "minor": 27,
+            "tertiary": 35,
+            "primary": 13,
+            "tertiary_construction": 1
+          }
+        },
+        "z13": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 167,
+            "building": 3,
+            "place": 32,
+            "landcover": 6,
+            "landuse": 25
+          },
+          "road_classes": {
+            "minor": 29,
+            "tertiary": 26,
+            "trunk": 21,
+            "service": 13,
+            "primary": 20,
+            "secondary": 58
+          }
+        },
+        "z14": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 189,
+            "building": 14,
+            "place": 16,
+            "poi": 304,
+            "water": 1,
+            "landcover": 45,
+            "landuse": 42
+          },
+          "road_classes": {
+            "track": 6,
+            "service": 16,
+            "minor": 43,
+            "tertiary": 30,
+            "primary": 19,
+            "trunk": 10,
+            "secondary": 62,
+            "path": 3
+          }
+        }
+      },
+      "osm_place": {
+        "km": 0.61,
+        "name": "خورموج",
+        "name_en": "Khormoj",
+        "class": "town",
+        "lat": 28.65429,
+        "lon": 51.37585
+      }
+    },
+    "Ahram": {
+      "reference": {
+        "lat": 28.88278,
+        "lon": 51.27556,
+        "source": "https://en.wikipedia.org/wiki/Ahram,_Iran",
+        "confidence": "page"
+      },
+      "zoom": {
+        "z8": {
+          "tiles_of_9": 7,
+          "features": {
+            "transportation": 17,
+            "place": 262,
+            "water": 11,
+            "landcover": 61,
+            "landuse": 9
+          },
+          "road_classes": {
+            "trunk_construction": 4,
+            "ferry": 2,
+            "primary": 4,
+            "trunk": 6,
+            "primary_construction": 1
+          }
+        },
+        "z10": {
+          "tiles_of_9": 8,
+          "features": {
+            "transportation": 50,
+            "place": 1082,
+            "water": 10,
+            "landcover": 37,
+            "landuse": 64,
+            "aeroway": 65
+          },
+          "road_classes": {
+            "primary_construction": 1,
+            "primary": 18,
+            "trunk": 12,
+            "secondary": 16,
+            "trunk_construction": 3
+          }
+        },
+        "z12": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 191,
+            "place": 193,
+            "water": 2,
+            "landcover": 5,
+            "landuse": 9
+          },
+          "road_classes": {
+            "tertiary_construction": 1,
+            "minor": 22,
+            "trunk": 33,
+            "tertiary": 48,
+            "secondary": 31,
+            "primary": 50,
+            "trunk_construction": 6
+          }
+        },
+        "z13": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 188,
+            "building": 4,
+            "place": 70,
+            "landcover": 14,
+            "landuse": 15
+          },
+          "road_classes": {
+            "trunk": 23,
+            "service": 7,
+            "minor_construction": 4,
+            "primary": 54,
+            "minor": 16,
+            "secondary": 43,
+            "tertiary": 33,
+            "trunk_construction": 8
+          }
+        },
+        "z14": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 147,
+            "building": 6,
+            "place": 20,
+            "poi": 89,
+            "landcover": 32,
+            "landuse": 15
+          },
+          "road_classes": {
+            "service": 6,
+            "primary": 40,
+            "track": 3,
+            "minor_construction": 4,
+            "minor": 10,
+            "trunk": 9,
+            "tertiary": 30,
+            "secondary": 37,
+            "trunk_construction": 8
+          }
+        }
+      },
+      "osm_place": {
+        "km": 0.13,
+        "name": "اهرم",
+        "name_en": "Ahram",
+        "class": "town",
+        "lat": 28.88301,
+        "lon": 51.27422
+      }
+    },
+    "Bandar Rig": {
+      "reference": {
+        "lat": 29.48722,
+        "lon": 50.63083,
+        "source": "https://en.wikipedia.org/wiki/Bandar-e_Rig",
+        "confidence": "citation"
+      },
+      "zoom": {
+        "z8": {
+          "tiles_of_9": 7,
+          "features": {
+            "transportation": 17,
+            "place": 262,
+            "water": 11,
+            "landcover": 61,
+            "landuse": 9
+          },
+          "road_classes": {
+            "trunk_construction": 4,
+            "ferry": 2,
+            "primary": 4,
+            "trunk": 6,
+            "primary_construction": 1
+          }
+        },
+        "z10": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 49,
+            "place": 1077,
+            "water": 15,
+            "landcover": 93,
+            "landuse": 55,
+            "aeroway": 63
+          },
+          "road_classes": {
+            "trunk_construction": 3,
+            "ferry": 2,
+            "trunk": 13,
+            "secondary": 20,
+            "primary": 10,
+            "primary_construction": 1
+          }
+        },
+        "z12": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 219,
+            "place": 120,
+            "water": 9,
+            "landcover": 7,
+            "landuse": 19
+          },
+          "road_classes": {
+            "trunk_construction": 2,
+            "primary": 13,
+            "trunk": 68,
+            "tertiary": 20,
+            "minor": 37,
+            "secondary": 79
+          }
+        },
+        "z13": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 111,
+            "building": 3,
+            "place": 29,
+            "water": 5,
+            "landcover": 6,
+            "landuse": 17
+          },
+          "road_classes": {
+            "minor": 14,
+            "secondary": 66,
+            "path": 4,
+            "service": 7,
+            "tertiary": 8,
+            "track": 4,
+            "trunk": 7,
+            "pier": 1
+          }
+        },
+        "z14": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 95,
+            "building": 4,
+            "place": 20,
+            "poi": 120,
+            "water": 6,
+            "landcover": 10,
+            "landuse": 28
+          },
+          "road_classes": {
+            "minor": 7,
+            "secondary": 62,
+            "path": 8,
+            "service": 9,
+            "tertiary": 2,
+            "trunk": 4,
+            "pier": 1,
+            "track": 2
+          }
+        }
+      },
+      "osm_place": {
+        "km": 0.13,
+        "name": "بندر ریگ",
+        "name_en": "Bandar Rig",
+        "class": "town",
+        "lat": 29.48757,
+        "lon": 50.62955
+      }
+    },
+    "Shabankareh": {
+      "reference": {
+        "lat": 29.46972,
+        "lon": 50.99389,
+        "source": "https://en.wikipedia.org/wiki/Shabankareh",
+        "confidence": "page"
+      },
+      "zoom": {
+        "z8": {
+          "tiles_of_9": 7,
+          "features": {
+            "transportation": 17,
+            "place": 262,
+            "water": 11,
+            "landcover": 61,
+            "landuse": 9
+          },
+          "road_classes": {
+            "trunk_construction": 4,
+            "ferry": 2,
+            "primary": 4,
+            "trunk": 6,
+            "primary_construction": 1
+          }
+        },
+        "z10": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 42,
+            "place": 1143,
+            "water": 9,
+            "landcover": 99,
+            "landuse": 45,
+            "aeroway": 56
+          },
+          "road_classes": {
+            "trunk": 12,
+            "secondary": 15,
+            "primary_construction": 1,
+            "primary": 12,
+            "trunk_construction": 2
+          }
+        },
+        "z12": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 168,
+            "place": 200,
+            "water": 1,
+            "landcover": 39,
+            "landuse": 15
+          },
+          "road_classes": {
+            "minor": 19,
+            "tertiary": 55,
+            "trunk": 35,
+            "secondary": 55,
+            "primary": 1,
+            "trunk_construction": 3
+          }
+        },
+        "z13": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 125,
+            "building": 3,
+            "place": 48,
+            "landcover": 53,
+            "landuse": 17
+          },
+          "road_classes": {
+            "minor": 12,
+            "secondary": 39,
+            "tertiary": 36,
+            "trunk": 26,
+            "service": 9,
+            "path": 2,
+            "primary": 1
+          }
+        },
+        "z14": {
+          "tiles_of_9": 9,
+          "features": {
+            "transportation": 125,
+            "building": 5,
+            "place": 84,
+            "poi": 285,
+            "water": 1,
+            "landcover": 147,
+            "landuse": 52
+          },
+          "road_classes": {
+            "minor": 12,
+            "tertiary": 26,
+            "secondary": 39,
+            "trunk": 21,
+            "service": 13,
+            "track": 7,
+            "path": 6,
+            "primary": 1
+          }
+        }
+      },
+      "osm_place": {
+        "km": 0.28,
+        "name": "شبانکاره",
+        "name_en": "Shabankareh",
+        "class": "town",
+        "lat": 29.46964,
+        "lon": 50.99098
+      }
+    }
+  },
+  "views": {
+    "Kharg Island": {
+      "transportation": 84,
+      "place": 24,
+      "water": 18,
+      "landcover": 8,
+      "landuse": 35,
+      "aeroway": 24
+    }
+  },
+  "corridors": {
+    "Bushehr - Borazjan": {
+      "straight_km": 52.3,
+      "samples": 7,
+      "with_major_road_nearby": 7
+    },
+    "Bushehr - Ganaveh": {
+      "straight_km": 79.7,
+      "samples": 10,
+      "with_major_road_nearby": 7
+    },
+    "Bushehr - Khormoj": {
+      "straight_km": 59.7,
+      "samples": 8,
+      "with_major_road_nearby": 8
+    },
+    "Borazjan - Ahram": {
+      "straight_km": 43.3,
+      "samples": 6,
+      "with_major_road_nearby": 6
+    },
+    "Khormoj - Ahram": {
+      "straight_km": 27.1,
+      "samples": 4,
+      "with_major_road_nearby": 4
+    },
+    "Ganaveh - Deylam": {
+      "straight_km": 62.7,
+      "samples": 8,
+      "with_major_road_nearby": 8
+    },
+    "Dayyer - Kangan": {
+      "straight_km": 11.9,
+      "samples": 3,
+      "with_major_road_nearby": 3
+    },
+    "Kangan - Jam": {
+      "straight_km": 26.6,
+      "samples": 4,
+      "with_major_road_nearby": 4
+    },
+    "Jam - Asaluyeh": {
+      "straight_km": 47.4,
+      "samples": 6,
+      "with_major_road_nearby": 6
+    },
+    "Bushehr - Shabankareh": {
+      "straight_km": 62.0,
+      "samples": 8,
+      "with_major_road_nearby": 8
+    }
+  },
+  "villages": {
+    "distinct_villages_z10": 364,
+    "sampled": 60,
+    "with_roads_z14": 60,
+    "with_buildings_z14": 23,
+    "with_neither": 0
+  },
+  "max_native_zoom": 14,
+  "note": "Zoom above 14 is overzoom of z14 data; it adds no detail."
+}
