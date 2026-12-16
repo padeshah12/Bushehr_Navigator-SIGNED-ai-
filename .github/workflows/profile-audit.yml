@@ -67,19 +67,17 @@ jobs:
           print("boundary layers identical to the release")
           PY
           osmium extract --overwrite --strategy=smart -p audit/layers/boundary-clip.poly .map-data/iran-latest.osm.pbf -o audit/clip.osm.pbf
-      - name: Profile source of the exact Planetiler release (for reading and citation)
+      - name: Profile source of the exact Planetiler release (submodule planetiler-openmaptiles; for reading and citation)
         run: |
-          git clone -q --depth 1 --branch "$PT_TAG" https://github.com/onthegomap/planetiler.git pt-src
+          set -e
+          git clone -q --depth 1 --branch "$PT_TAG" --recurse-submodules --shallow-submodules https://github.com/onthegomap/planetiler.git pt-src
           mkdir -p audit/out/profile-src
-          ls pt-src
-          mod=$(dirname "$(find pt-src -name Poi.java | head -1)")
-          echo "layer sources in: $mod"
-          find pt-src -name Poi.java -o -name Place.java -o -name Transportation.java
+          (cd pt-src && git rev-parse HEAD && git submodule status) | tee audit/out/profile-src/COMMITS.txt
+          find pt-src/planetiler-openmaptiles -name Poi.java -o -name Place.java -o -name Transportation.java -o -name Building.java | tee -a audit/out/profile-src/COMMITS.txt
+          mod=$(dirname "$(find pt-src/planetiler-openmaptiles -name Poi.java | head -1)")
           cp -r "$mod" audit/out/profile-src/layers
-          for f in $(find pt-src -path '*openmaptiles*' \( -name '*.yml' -o -name '*.yaml' -o -name 'OpenMapTilesProfile.java' \) | grep -v /test/); do mkdir -p audit/out/profile-src/other; cp "$f" audit/out/profile-src/other/ ; done
-          (cd pt-src && git rev-parse HEAD) > audit/out/profile-src/COMMIT.txt
-          find audit/out/profile-src -type f | sort > audit/out/profile-src/FILES.txt
-          wc -l audit/out/profile-src/FILES.txt
+          find pt-src/planetiler-openmaptiles \( -name '*.yml' -o -name '*.yaml' -o -name 'OpenMapTilesProfile.java' \) -not -path '*/test/*' -not -path '*/.git/*' -size -400k | while read f; do cp "$f" audit/out/profile-src/ ; done
+          du -sh audit/out/profile-src
       - name: Object-level collect (POI, place, tracks vs package)
         run: |
           PKG=$(dirname "$(find audit/pkg -name tiles.pmtiles | head -1)")
