@@ -71,7 +71,12 @@ jobs:
         run: |
           git clone -q --depth 1 --branch "$PT_TAG" https://github.com/onthegomap/planetiler.git pt-src
           mkdir -p audit/out/profile-src
-          cp -r pt-src/planetiler-openmaptiles/src/main audit/out/profile-src/
+          ls pt-src
+          mod=$(dirname "$(find pt-src -name Poi.java | head -1)")
+          echo "layer sources in: $mod"
+          find pt-src -name Poi.java -o -name Place.java -o -name Transportation.java
+          cp -r "$mod" audit/out/profile-src/layers
+          for f in $(find pt-src -path '*openmaptiles*' \( -name '*.yml' -o -name '*.yaml' -o -name 'OpenMapTilesProfile.java' \) | grep -v /test/); do mkdir -p audit/out/profile-src/other; cp "$f" audit/out/profile-src/other/ ; done
           (cd pt-src && git rev-parse HEAD) > audit/out/profile-src/COMMIT.txt
           find audit/out/profile-src -type f | sort > audit/out/profile-src/FILES.txt
           wc -l audit/out/profile-src/FILES.txt
@@ -110,6 +115,6 @@ jobs:
             --notes "Informational audit of release $TAG; approves nothing." profile-audit-src.tgz 2>/dev/null || true
           git config user.name ci; git config user.email ci@users.noreply.github.com
           git fetch origin ci-boundary-reports 2>/dev/null && git checkout -B ci-boundary-reports FETCH_HEAD || { git checkout --orphan ci-boundary-reports; git rm -rf . >/dev/null 2>&1 || true; }
-          mkdir -p profile-audit-${{ github.run_id }} && cp -r audit/out/* profile-audit-${{ github.run_id }}/
+          mkdir -p profile-audit-${{ github.run_id }} && cp -r audit/out/. profile-audit-${{ github.run_id }}/
           cp profile-audit-src.tgz profile-audit-${{ github.run_id }}/
           git add profile-audit-${{ github.run_id }} && git commit -qm "profile audit run ${{ github.run_id }}" && git push origin ci-boundary-reports
