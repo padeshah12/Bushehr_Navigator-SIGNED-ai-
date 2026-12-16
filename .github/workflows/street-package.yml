@@ -237,8 +237,12 @@ jobs:
           FILES="dist/bushehr-navigator-street-debug.apk dist/bushehr-street-package.zip dist/report/package-report.md dist/report/package-report.json dist/report/coverage-report.md dist/report/coverage-report.json dist/report/osm-boundary-269575.geojson dist/report/boundary-core.geojson dist/report/boundary-meta.json dist/report/boundary-report.md dist/report/boundary-clip-report.md dist/report/boundary-clip-report.json dist/report/old-vs-new.md"
           [ -f dist/report/osm-land-part.geojson ] && FILES="$FILES dist/report/osm-land-part.geojson"
           ok=0
+          # Hypothesis (matches 6 of 6 failed and 3 of 3 successful earlier runs, not yet proven): `--target <sha>` returns HTTP 403 when the
+          # tested commit is no longer the branch tip (a newer push arrived during the 25 min run). Pushing the tag first should avoid it and keeps
+          # the release pinned to the exact tested commit.
+          git tag -f "street-${{ github.run_id }}" "${{ github.sha }}" && git push -f origin "refs/tags/street-${{ github.run_id }}" || echo "tag push failed"
           for i in 1 2 3; do
-            if gh release create "street-${{ github.run_id }}" --prerelease --target "${{ github.sha }}" \
+            if gh release create "street-${{ github.run_id }}" --prerelease --verify-tag \
               --title "Bushehr street map build ${{ github.run_id }}" \
               --notes "Debug APK with the real Bushehr street package embedded, clipped to the OSM-based OPERATIONAL boundary (relation 269575 + 3 km margin). Not an official or legal boundary. ODbL review pending, not for production. Data (c) OpenStreetMap contributors, ODbL 1.0." \
               $FILES; then ok=1; break; fi
