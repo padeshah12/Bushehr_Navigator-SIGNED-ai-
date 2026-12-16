@@ -1,0 +1,212 @@
+[
+ {
+  "name": "T1 every named city/town/village in the core is in the package",
+  "status": "PASS",
+  "checked": 428,
+  "failed": 0,
+  "detail": "core counts by class: {'city': 1, 'town': 41, 'village': 390, 'hamlet': 71}; unnamed ones listed in core-settlements.csv: 4"
+ },
+ {
+  "name": "T2 villages in the core all present in the package",
+  "status": "NEEDS REVIEW",
+  "checked": 390,
+  "failed": 4,
+  "detail": "core villages=390 (390 earlier); position tolerance 0.004 deg; absent rows in core-settlements.csv"
+ },
+ {
+  "name": "T2b package place class equals OSM class",
+  "status": "PASS",
+  "checked": 428,
+  "failed": 0,
+  "detail": "examples: "
+ },
+ {
+  "name": "T3 every removed old-rectangle place lies outside the Bushehr core",
+  "status": "PASS",
+  "checked": 1555,
+  "failed": 0,
+  "detail": "removed city: n26082452 شیراز (Shiraz) in Fars; by province: {'Fars': 1408, 'Kohgiluyeh and Boyer-Ahmad': 80, 'Hormozgan': 21, 'Khuzestan': 46}; in Bushehr province but outside core (sea beyond 5 km?): []"
+ },
+ {
+  "name": "T4 every package z14 tile intersects the clip polygon (a tile cannot be wanted if it does not touch it)",
+  "status": "PASS",
+  "checked": 5559,
+  "failed": 0,
+  "detail": "tiles whose CENTRE is outside the polygon (edge tiles): 267, farthest centre 1583 m outside (a z14 tile is about 1.5-2 km wide). The first run of this audit used the centre test and reported FAIL (267 tiles); that criterion was wrong for edge tiles and is replaced by this one, both results are kept in the evidence. Tiles per OCHA province (centre): {'Bushehr': 3937, '(none)': 1248, 'Fars': 293, 'Khuzestan': 46, 'Hormozgan': 16, 'Kohgiluyeh and Boyer-Ahmad': 19}"
+ },
+ {
+  "name": "T4b tiles in neighbouring provinces stay within margin (3 km + 2 km tile slack) of the core",
+  "status": "PASS",
+  "checked": 5559,
+  "failed": 0,
+  "detail": "far tiles: []"
+ },
+ {
+  "name": "T5 roads highway=residential found in package",
+  "status": "PASS",
+  "checked": 48833,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=service found in package",
+  "status": "PASS",
+  "checked": 8394,
+  "failed": 0,
+  "detail": "rate 1.0 (class not required to be complete; shows what the profile keeps); examples []"
+ },
+ {
+  "name": "T5 roads highway=tertiary found in package",
+  "status": "PASS",
+  "checked": 6068,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=secondary found in package",
+  "status": "PASS",
+  "checked": 4068,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5i roads highway=footway (informational: what the profile keeps)",
+  "status": "INFO",
+  "checked": 3278,
+  "failed": 0,
+  "detail": "rate 1.0; no pass/fail rule for this class"
+ },
+ {
+  "name": "T5 roads highway=unclassified found in package",
+  "status": "PASS",
+  "checked": 2893,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=trunk found in package",
+  "status": "PASS",
+  "checked": 2702,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=primary found in package",
+  "status": "PASS",
+  "checked": 1424,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=secondary_link found in package",
+  "status": "PASS",
+  "checked": 1174,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=track found in package",
+  "status": "PASS",
+  "checked": 1145,
+  "failed": 0,
+  "detail": "rate 1.0 (class not required to be complete; shows what the profile keeps); examples []"
+ },
+ {
+  "name": "T5 roads highway=tertiary_link found in package",
+  "status": "PASS",
+  "checked": 872,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=trunk_link found in package",
+  "status": "PASS",
+  "checked": 793,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5i roads highway=pedestrian (informational: what the profile keeps)",
+  "status": "INFO",
+  "checked": 501,
+  "failed": 2,
+  "detail": "rate 0.996; no pass/fail rule for this class"
+ },
+ {
+  "name": "T5 roads highway=primary_link found in package",
+  "status": "PASS",
+  "checked": 491,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=living_street found in package",
+  "status": "PASS",
+  "checked": 266,
+  "failed": 0,
+  "detail": "rate 1.0 (class not required to be complete; shows what the profile keeps); examples []"
+ },
+ {
+  "name": "T5i roads highway=path (informational: what the profile keeps)",
+  "status": "INFO",
+  "checked": 222,
+  "failed": 0,
+  "detail": "rate 1.0; no pass/fail rule for this class"
+ },
+ {
+  "name": "T5i roads highway=steps (informational: what the profile keeps)",
+  "status": "INFO",
+  "checked": 114,
+  "failed": 0,
+  "detail": "rate 1.0; no pass/fail rule for this class"
+ },
+ {
+  "name": "T5i roads highway=cycleway (informational: what the profile keeps)",
+  "status": "INFO",
+  "checked": 14,
+  "failed": 0,
+  "detail": "rate 1.0; no pass/fail rule for this class"
+ },
+ {
+  "name": "T5i roads highway=bridleway (informational: what the profile keeps)",
+  "status": "INFO",
+  "checked": 4,
+  "failed": 0,
+  "detail": "rate 1.0; no pass/fail rule for this class"
+ },
+ {
+  "name": "T6 OSM building ways (centroid) found as package building polygons",
+  "status": "PASS",
+  "checked": 6163,
+  "failed": 0,
+  "detail": "examples []; relation multipolygons not checked"
+ },
+ {
+  "name": "T6b OSM multipolygon building relations (representative point) found as package polygons",
+  "status": "PASS",
+  "checked": 259,
+  "failed": 0,
+  "detail": "examples []"
+ },
+ {
+  "name": "T7 old-vs-new z12 differences occur only where the 3x3 window leaves the clip polygon",
+  "status": "NEEDS REVIEW",
+  "checked": 12,
+  "failed": 3,
+  "detail": "[{'area': 'Deylam', 'z12_old': 233, 'z12_new': 231, 'window_outside_clip_fraction': 0.183}, {'area': 'Asaluyeh', 'z12_old': 708, 'z12_new': 670, 'window_outside_clip_fraction': 0.124}, {'area': 'Jam', 'z12_old': 931, 'z12_new': 926, 'window_outside_clip_fraction': 0.002}]; unexplained: ['Bushehr (window leaves the clip but nothing was lost: check)', 'Ganaveh (window leaves the clip but nothing was lost: check)', 'Jam']; counts come from the earlier release report, not recomputed here"
+ },
+ {
+  "name": "T8 Bushehr-Ganaveh corridor warning (7/10): straight-line samples that lie over water",
+  "status": "PASS",
+  "checked": 10,
+  "failed": 0,
+  "detail": "5 of 10 equally spaced samples are not on land (lon, lat, metres from land): [(50.8143, 28.9991, 1100), (50.7771, 29.0718, 6520), (50.6286, 29.3627, 4028), (50.5915, 29.4354, 4732), (50.5543, 29.5081, 877)]; the report's 3 misses are consistent with this only if they are these samples; old and new package gave the same 7/10"
+ },
+ {
+  "name": "T9 core villages with any OSM building mapped within ~1 km (source side of the 23/60 'villages with buildings' figure)",
+  "status": "INFO",
+  "checked": 390,
+  "failed": 0,
+  "detail": "118 of 390 core villages have a mapped building nearby in the source; package-side building completeness is T6/T6b"
+ }
+]
