@@ -1,0 +1,170 @@
+{
+  "ok": true,
+  "failures": [],
+  "per_zoom": {
+    "0": {
+      "tiles": 1,
+      "outside_clip_polygon": 0,
+      "intersecting_exact_boundary": 1,
+      "expected_over_boundary": 0,
+      "missing_over_boundary": 0,
+      "missing_examples": []
+    },
+    "1": {
+      "tiles": 1,
+      "outside_clip_polygon": 0,
+      "intersecting_exact_boundary": 1,
+      "expected_over_boundary": 0,
+      "missing_over_boundary": 0,
+      "missing_examples": []
+    },
+    "2": {
+      "tiles": 1,
+      "outside_clip_polygon": 0,
+      "intersecting_exact_boundary": 1,
+      "expected_over_boundary": 0,
+      "missing_over_boundary": 0,
+      "missing_examples": []
+    },
+    "3": {
+      "tiles": 1,
+      "outside_clip_polygon": 0,
+      "intersecting_exact_boundary": 1,
+      "expected_over_boundary": 0,
+      "missing_over_boundary": 0,
+      "missing_examples": []
+    },
+    "4": {
+      "tiles": 1,
+      "outside_clip_polygon": 0,
+      "intersecting_exact_boundary": 1,
+      "expected_over_boundary": 0,
+      "missing_over_boundary": 0,
+      "missing_examples": []
+    },
+    "5": {
+      "tiles": 1,
+      "outside_clip_polygon": 0,
+      "intersecting_exact_boundary": 1,
+      "expected_over_boundary": 0,
+      "missing_over_boundary": 0,
+      "missing_examples": []
+    },
+    "6": {
+      "tiles": 2,
+      "outside_clip_polygon": 0,
+      "intersecting_exact_boundary": 2,
+      "expected_over_boundary": 2,
+      "missing_over_boundary": 0,
+      "missing_examples": []
+    },
+    "7": {
+      "tiles": 4,
+      "outside_clip_polygon": 0,
+      "intersecting_exact_boundary": 4,
+      "expected_over_boundary": 4,
+      "missing_over_boundary": 0,
+      "missing_examples": []
+    },
+    "8": {
+      "tiles": 7,
+      "outside_clip_polygon": 0,
+      "intersecting_exact_boundary": 7,
+      "expected_over_boundary": 7,
+      "missing_over_boundary": 0,
+      "missing_examples": []
+    },
+    "9": {
+      "tiles": 15,
+      "outside_clip_polygon": 0,
+      "intersecting_exact_boundary": 14,
+      "expected_over_boundary": 14,
+      "missing_over_boundary": 0,
+      "missing_examples": []
+    },
+    "10": {
+      "tiles": 46,
+      "outside_clip_polygon": 0,
+      "intersecting_exact_boundary": 44,
+      "expected_over_boundary": 44,
+      "missing_over_boundary": 0,
+      "missing_examples": []
+    },
+    "11": {
+      "tiles": 142,
+      "outside_clip_polygon": 0,
+      "intersecting_exact_boundary": 131,
+      "expected_over_boundary": 131,
+      "missing_over_boundary": 0,
+      "missing_examples": []
+    },
+    "12": {
+      "tiles": 482,
+      "outside_clip_polygon": 0,
+      "intersecting_exact_boundary": 439,
+      "expected_over_boundary": 439,
+      "missing_over_boundary": 0,
+      "missing_examples": []
+    },
+    "13": {
+      "tiles": 1703,
+      "outside_clip_polygon": 0,
+      "intersecting_exact_boundary": 1536,
+      "expected_over_boundary": 1573,
+      "missing_over_boundary": 37,
+      "missing_examples": [
+        [
+          5243,
+          3378
+        ],
+        [
+          5243,
+          3379
+        ],
+        [
+          5247,
+          3383
+        ],
+        [
+          5249,
+          3386
+        ],
+        [
+          5250,
+          3386
+        ]
+      ]
+    },
+    "14": {
+      "tiles": 5559,
+      "outside_clip_polygon": 0,
+      "intersecting_exact_boundary": 4966,
+      "expected_over_boundary": 5964,
+      "missing_over_boundary": 998,
+      "missing_examples": [
+        [
+          10476,
+          6752
+        ],
+        [
+          10476,
+          6753
+        ],
+        [
+          10477,
+          6746
+        ],
+        [
+          10478,
+          6746
+        ],
+        [
+          10478,
+          6747
+        ]
+      ]
+    }
+  },
+  "z10_tile_area_outside_exact_boundary_pct": 52.15,
+  "note": "Tile granularity: edge tiles keep features that cross the boundary; the margin and these edge tiles are the only data beyond the line."
+}
