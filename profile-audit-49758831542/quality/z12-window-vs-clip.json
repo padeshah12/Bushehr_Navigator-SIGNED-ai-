@@ -1,0 +1,74 @@
+[
+ {
+  "area": "Bushehr",
+  "z12_old": 940,
+  "z12_new": 940,
+  "window_outside_clip_fraction": 0.078
+ },
+ {
+  "area": "Borazjan",
+  "z12_old": 951,
+  "z12_new": 951,
+  "window_outside_clip_fraction": 0.0
+ },
+ {
+  "area": "Ganaveh",
+  "z12_old": 584,
+  "z12_new": 584,
+  "window_outside_clip_fraction": 0.164
+ },
+ {
+  "area": "Deylam",
+  "z12_old": 233,
+  "z12_new": 231,
+  "window_outside_clip_fraction": 0.183
+ },
+ {
+  "area": "Kangan",
+  "z12_old": 916,
+  "z12_new": 916,
+  "window_outside_clip_fraction": 0.004
+ },
+ {
+  "area": "Asaluyeh",
+  "z12_old": 708,
+  "z12_new": 670,
+  "window_outside_clip_fraction": 0.124
+ },
+ {
+  "area": "Jam",
+  "z12_old": 931,
+  "z12_new": 926,
+  "window_outside_clip_fraction": 0.002
+ },
+ {
+  "area": "Dayyer",
+  "z12_old": 497,
+  "z12_new": 497,
+  "window_outside_clip_fraction": 0.012
+ },
+ {
+  "area": "Khormoj",
+  "z12_old": 305,
+  "z12_new": 305,
+  "window_outside_clip_fraction": 0.0
+ },
+ {
+  "area": "Ahram",
+  "z12_old": 400,
+  "z12_new": 400,
+  "window_outside_clip_fraction": 0.0
+ },
+ {
+  "area": "Bandar Rig",
+  "z12_old": 374,
+  "z12_new": 374,
+  "window_outside_clip_fraction": 0.022
+ },
+ {
+  "area": "Shabankareh",
+  "z12_old": 423,
+  "z12_new": 423,
+  "window_outside_clip_fraction": 0.0
+ }
+]
