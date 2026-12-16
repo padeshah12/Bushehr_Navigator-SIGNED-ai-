@@ -28,7 +28,7 @@ from shapely.prepared import prep
 from shapely.geometry import Point
 
 sys.path.insert(0, str(Path(__file__).parent))
-from pmtiles_reader import PMTiles, decode_mvt, tileid_to_zxy  # noqa: E402
+from pmtiles_reader import PMTiles, decode_mvt, tile_point_to_lonlat, tileid_to_zxy  # noqa: E402
 from source_tile_audit import POI_KEYS, tile_of  # noqa: E402
 
 Z13_TILES = {(5255, 3386), (5256, 3386), (5262, 3388)}
@@ -66,6 +66,7 @@ class Objs(osmium.SimpleHandler):
             self._row(f"w{w.id}", "poi", f"{k}={t[k]}", t, lon, lat)
         if w.id in self.extra_buildings:
             self._row(f"w{w.id}", "building", "building=" + t.get("building", ""), t, lon, lat)
+            self.rows[-1]["debug"] = {"all_tags": t, "nodes": len(pts), "closed": w.is_closed(), "ring_lonlat": [(round(x, 6), round(y, 6)) for x, y in pts][:60]}
         if t.get("highway") == "track":
             tiles = {tile_of(x, y) for x, y in pts}
             if any((tx // 2, ty // 2) in Z13_TILES for tx, ty in tiles):
@@ -125,6 +126,7 @@ def collect(a):
         w = csv.DictWriter(f, fieldnames=list(rows[0].keys()))
         w.writeheader()
         w.writerows(miss)
+    (out / "building-debug.json").write_text(json.dumps({r["id"]: r.get("debug") for r in h.rows if r["kind"] == "building"}, indent=1, ensure_ascii=False))
     (out / "missing-ids.txt").write_text("\n".join(sorted({m["id"] for m in miss})) + "\n")
     c = Counter((r["kind"], r["package"]) for r in rows)
     summ = {f"{k}:{v}": n for (k, v), n in sorted(c.items())}
@@ -222,6 +224,34 @@ def compare(a):
         w.writerows(tl)
     cls[("tile-level", "objects-in-layerless-tiles", "n")] = len(tl)
     cls[("tile-level", "tiles", "n")] = len({t["z14"] + t["kind"] for t in tl})
+    # building debug: where does the profile put it, and what does the package hold near it
+    from shapely.geometry import Polygon as _P, Point as _Pt
+    bd = {}
+    dbg = json.loads((out / "building-debug.json").read_text()) if (out / "building-debug.json").is_file() else {}
+    for r in rows:
+        if r["kind"] != "building":
+            continue
+        z, x, y = map(int, r["z14"].split("/"))
+        pt = _Pt(float(r["lon"]), float(r["lat"]))
+
+        def polys(tile_get, tx, ty):
+            res_ = []
+            t = tile_get(tx, ty)
+            for f in (t or {}).get("building", []):
+                for p_ in f.get("paths", []):
+                    if len(p_) > 2:
+                        ll = [tile_point_to_lonlat(14, tx, ty, px, py, f["extent"]) for px, py in p_]
+                        res_.append((_P(ll).buffer(0), f["props"]))
+            return res_
+        mini_p, pkg_p = [], []
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                mini_p += polys(lambda a_, b_: idx.get((14, a_, b_)), x + dx, y + dy)
+                pkg_p += polys(pkg_tile, x + dx, y + dy)
+        near = sorted(((g.distance(pt) * 111000, g.area * 111000 * 111000, pr) for g, pr in pkg_p), key=lambda t_: t_[0])[:3]
+        bd[r["id"]] = {"osm": dbg.get(r["id"]), "profile_alone_polygons_in_3x3": [(round(g.distance(pt) * 111000, 1), round(g.area * 111000 * 111000, 1), pr) for g, pr in mini_p][:5],
+                       "package_building_features_in_3x3": len(pkg_p), "package_nearest_polygons_dist_m_area_m2_props": [(round(a_, 1), round(b_, 1), c_) for a_, b_, c_ in near]}
+    (out / "building-debug-compare.json").write_text(json.dumps(bd, indent=1, ensure_ascii=False, default=str))
     # tracks: mini z13 tile versus its z14 children
     tr = []
     for (tx, ty) in sorted(Z13_TILES):
