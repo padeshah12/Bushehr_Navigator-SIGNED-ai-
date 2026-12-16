@@ -110,8 +110,18 @@ jobs:
           java -Xmx4g -jar tools/planetiler.jar --osm-path=audit/mini.osm.pbf --output=audit/mini.pmtiles --bounds="$BBOX" --maxzoom=14 \
             --download --force --tmpdir=audit/pt-tmp 2>&1 | tail -25
           cp audit/mini.osm.pbf audit/out/profile/
+      - name: Same Planetiler run for the missing park/protected-area relations (osmium getid on relations is attempted, failure is reported not hidden)
+        run: |
+          if [ -s audit/out/profile/missing-relation-ids.txt ] && [ "$(grep -c . audit/out/profile/missing-relation-ids.txt)" -gt 0 ]; then
+            BBOX=$(python3 -c "import json;print(','.join(map(str,json.load(open('audit/layers/bbox.json'))['bbox'])))")
+            if osmium getid -r -i audit/out/profile/missing-relation-ids.txt audit/clip.osm.pbf -o audit/mini-rel.osm.pbf --overwrite; then
+              java -Xmx4g -jar tools/planetiler.jar --osm-path=audit/mini-rel.osm.pbf --output=audit/mini-rel.pmtiles --bounds="$BBOX" --maxzoom=14 --download --force --tmpdir=audit/pt-tmp2 2>&1 | tail -5
+            else
+              echo "osmium getid failed for relations (exit $?): relation parks stay NOT-TESTED" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
       - name: Compare profile output with the package
-        run: python scripts/street/profile_audit.py compare --mini audit/mini.pmtiles --package "$PKG" --out audit/out/profile
+        run: python scripts/street/profile_audit.py compare --mini audit/mini.pmtiles --mini-rel audit/mini-rel.pmtiles --package "$PKG" --out audit/out/profile
       - name: The 3 relation ways missing from the extract (fetched from the OSM API)
         run: python scripts/street/missing_ways_impact.py --pbf .map-data/iran-latest.osm.pbf --layers audit/layers --out audit/out/profile/missing-ways.json
       - name: Stage 3 test summary (PASS / FAIL / NEEDS REVIEW)

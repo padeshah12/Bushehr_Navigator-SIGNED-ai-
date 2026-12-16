@@ -160,6 +160,7 @@ def collect(a):
         w.writeheader()
         w.writerows(miss)
     (out / "building-debug.json").write_text(json.dumps({r["id"]: r.get("debug") for r in h.rows if r["kind"] == "building"}, indent=1, ensure_ascii=False))
+    (out / "missing-relation-ids.txt").write_text("\n".join(sorted({m["id"] for m in miss if m["id"].startswith("r")})) + "\n")
     (out / "missing-ids.txt").write_text("\n".join(sorted({m["id"] for m in miss if not m["id"].startswith("r")})) + "\n")
     pcls = Counter()
     for (xx, yy) in have:
@@ -188,6 +189,13 @@ def mini_index(path):
 def compare(a):
     out = Path(a.out)
     pm, idx = mini_index(a.mini)
+    rel_ran = False
+    if a.mini_rel and Path(a.mini_rel).is_file():
+        pm2, idx2 = mini_index(a.mini_rel)
+        for k, v in idx2.items():
+            for layer, items in v.items():
+                idx.setdefault(k, {}).setdefault(layer, []).extend(items)
+        rel_ran = True
     rows = list(csv.DictReader(open(out / "missing-objects.csv", encoding="utf-8")))
     allobj = list(csv.DictReader(open(out / "objects.csv", encoding="utf-8")))
     pk = PMTiles(Path(a.package) / "tiles.pmtiles")
@@ -210,7 +218,7 @@ def compare(a):
         for dx in (-1, 0, 1):
             for dy in (-1, 0, 1):
                 feats += idx.get((14, x + dx, y + dy), {}).get(layer, [])
-        if r["kind"] == "park" and r["id"].startswith("r"):
+        if r["kind"] == "park" and r["id"].startswith("r") and not rel_ran:
             res.append({**r, "verdict": "NOT-TESTED (relation: no profile run possible)", "profile_output": ""})
             cls[("park", "named" if r["name"] else "unnamed", "NOT-TESTED")] += 1
             continue
@@ -352,6 +360,7 @@ def main():
     c.add_argument("--buildings-json", default="")
     m = sub.add_parser("compare")
     m.add_argument("--mini", required=True)
+    m.add_argument("--mini-rel", default="")
     m.add_argument("--package", required=True)
     m.add_argument("--out", required=True)
     a = ap.parse_args()
