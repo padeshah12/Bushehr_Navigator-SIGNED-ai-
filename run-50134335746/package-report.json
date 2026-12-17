@@ -1,0 +1,769 @@
+{
+  "ok": true,
+  "failures": [],
+  "notes": [
+    "light style: 53 layers, source-layers ['aerodrome_label', 'aeroway', 'boundary', 'building', 'landcover', 'landuse', 'park', 'place', 'poi', 'transportation', 'transportation_name', 'water', 'water_name', 'waterway']",
+    "dark style: 53 layers, source-layers ['aerodrome_label', 'aeroway', 'boundary', 'building', 'landcover', 'landuse', 'park', 'place', 'poi', 'transportation', 'transportation_name', 'water', 'water_name', 'waterway']"
+  ],
+  "package": {
+    "id": "bushehr-street",
+    "version": 26121719,
+    "dataDate": "2026-12-13",
+    "bounds": [
+      50.03823,
+      27.21105,
+      52.94365,
+      30.32198
+    ],
+    "zoom": [
+      0,
+      14
+    ],
+    "tilesMB": 7.66,
+    "glyphFiles": 512,
+    "glyphsMB": 0.74,
+    "totalMB": 12.27,
+    "readiness": "BOUNDARY_UNAPPROVED (boundary status in manifest: operational-osm)"
+  },
+  "archive": {
+    "tiles": 7966,
+    "tilesPerZoom": {
+      "0": 1,
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1,
+      "6": 2,
+      "7": 4,
+      "8": 7,
+      "9": 15,
+      "10": 46,
+      "11": 142,
+      "12": 482,
+      "13": 1703,
+      "14": 5559
+    },
+    "openMs": 0.3,
+    "metadataName": "OpenMapTiles",
+    "metadataVectorLayers": [
+      "aerodrome_label",
+      "aeroway",
+      "boundary",
+      "building",
+      "housenumber",
+      "landcover",
+      "landuse",
+      "mountain_peak",
+      "park",
+      "place",
+      "poi",
+      "transportation",
+      "transportation_name",
+      "water",
+      "water_name",
+      "waterway"
+    ]
+  },
+  "topZoomTileBytes": {
+    "count": 5559,
+    "mean": 701,
+    "p95": 2053,
+    "max": 61959
+  },
+  "sampleReadMs": {
+    "tiles": 325,
+    "present": 316,
+    "totalMs": 2.6
+  },
+  "cities": {
+    "Bushehr": {
+      "z8": {
+        "aerodrome_label": 1,
+        "boundary": 1,
+        "landcover": 48,
+        "landuse": 4,
+        "mountain_peak": 18,
+        "park": 12,
+        "place": 49,
+        "transportation": 4,
+        "transportation_name": 17,
+        "water": 4
+      },
+      "z12": {
+        "aerodrome_label": 4,
+        "aeroway": 67,
+        "boundary": 1,
+        "landcover": 14,
+        "landuse": 30,
+        "place": 4,
+        "transportation": 425,
+        "transportation_name": 7,
+        "water": 5
+      },
+      "z14": {
+        "aerodrome_label": 1,
+        "aeroway": 53,
+        "building": 1,
+        "landcover": 17,
+        "landuse": 9,
+        "place": 18,
+        "poi": 33,
+        "transportation": 27,
+        "transportation_name": 11
+      }
+    },
+    "Borazjan": {
+      "z8": {
+        "aerodrome_label": 1,
+        "boundary": 1,
+        "landcover": 48,
+        "landuse": 4,
+        "mountain_peak": 18,
+        "park": 12,
+        "place": 49,
+        "transportation": 4,
+        "transportation_name": 17,
+        "water": 4
+      },
+      "z12": {
+        "boundary": 2,
+        "landcover": 18,
+        "landuse": 14,
+        "place": 23,
+        "transportation": 361,
+        "transportation_name": 27,
+        "waterway": 19
+      },
+      "z14": {
+        "boundary": 1,
+        "building": 1,
+        "housenumber": 1,
+        "landcover": 19,
+        "landuse": 15,
+        "place": 14,
+        "poi": 110,
+        "transportation": 71,
+        "transportation_name": 246,
+        "waterway": 8
+      }
+    },
+    "Ganaveh": {
+      "z8": {
+        "boundary": 2,
+        "landcover": 1,
+        "landuse": 1,
+        "park": 4,
+        "place": 29,
+        "transportation": 4,
+        "transportation_name": 7,
+        "water": 1
+      },
+      "z12": {
+        "boundary": 2,
+        "landcover": 6,
+        "landuse": 12,
+        "place": 12,
+        "poi": 2,
+        "transportation": 256,
+        "transportation_name": 9,
+        "water": 6,
+        "waterway": 6
+      },
+      "z14": {
+        "boundary": 1,
+        "building": 1,
+        "landcover": 4,
+        "landuse": 12,
+        "place": 9,
+        "poi": 191,
+        "transportation": 47,
+        "transportation_name": 176,
+        "water": 1,
+        "water_name": 1,
+        "waterway": 4
+      }
+    },
+    "Deylam": {
+      "z8": {
+        "boundary": 2,
+        "landcover": 1,
+        "landuse": 1,
+        "park": 4,
+        "place": 29,
+        "transportation": 4,
+        "transportation_name": 7,
+        "water": 1
+      },
+      "z12": {
+        "boundary": 2,
+        "landuse": 3,
+        "place": 10,
+        "transportation": 68,
+        "transportation_name": 3,
+        "water": 8,
+        "waterway": 3
+      },
+      "z14": {
+        "boundary": 1,
+        "building": 2,
+        "landcover": 6,
+        "landuse": 2,
+        "place": 3,
+        "poi": 36,
+        "transportation": 43,
+        "transportation_name": 71
+      }
+    },
+    "Kangan": {
+      "z8": {
+        "boundary": 2,
+        "landcover": 5,
+        "landuse": 1,
+        "mountain_peak": 9,
+        "park": 8,
+        "place": 38,
+        "transportation": 3,
+        "transportation_name": 11,
+        "water": 2
+      },
+      "z12": {
+        "boundary": 3,
+        "landcover": 1,
+        "landuse": 4,
+        "place": 19,
+        "transportation": 242,
+        "transportation_name": 2,
+        "water": 1,
+        "waterway": 3
+      },
+      "z14": {
+        "boundary": 1,
+        "building": 1,
+        "housenumber": 2,
+        "landcover": 1,
+        "landuse": 5,
+        "place": 2,
+        "poi": 105,
+        "transportation": 98,
+        "transportation_name": 221,
+        "waterway": 4
+      }
+    },
+    "Asaluyeh": {
+      "z8": {
+        "boundary": 2,
+        "landcover": 5,
+        "landuse": 1,
+        "mountain_peak": 9,
+        "park": 8,
+        "place": 38,
+        "transportation": 3,
+        "transportation_name": 11,
+        "water": 2
+      },
+      "z12": {
+        "aerodrome_label": 2,
+        "aeroway": 3,
+        "boundary": 2,
+        "landcover": 1,
+        "landuse": 11,
+        "place": 6,
+        "transportation": 149,
+        "transportation_name": 6,
+        "water": 2,
+        "waterway": 13
+      },
+      "z14": {
+        "aerodrome_label": 2,
+        "aeroway": 4,
+        "boundary": 2,
+        "building": 1,
+        "housenumber": 2,
+        "landcover": 4,
+        "landuse": 3,
+        "place": 2,
+        "poi": 61,
+        "transportation": 53,
+        "transportation_name": 93,
+        "water": 1
+      }
+    },
+    "Jam": {
+      "z8": {
+        "boundary": 2,
+        "landcover": 5,
+        "landuse": 1,
+        "mountain_peak": 9,
+        "park": 8,
+        "place": 38,
+        "transportation": 3,
+        "transportation_name": 11,
+        "water": 2
+      },
+      "z12": {
+        "aerodrome_label": 1,
+        "aeroway": 5,
+        "boundary": 2,
+        "landcover": 17,
+        "landuse": 10,
+        "place": 36,
+        "transportation": 378,
+        "transportation_name": 11,
+        "water": 2,
+        "waterway": 2
+      },
+      "z14": {
+        "aeroway": 1,
+        "boundary": 2,
+        "building": 6,
+        "housenumber": 2,
+        "landcover": 30,
+        "landuse": 12,
+        "place": 23,
+        "poi": 209,
+        "transportation": 150,
+        "transportation_name": 237,
+        "waterway": 4
+      }
+    },
+    "Dayyer": {
+      "z8": {
+        "landcover": 3,
+        "landuse": 1,
+        "mountain_peak": 10,
+        "park": 11,
+        "place": 39,
+        "transportation": 3,
+        "transportation_name": 3,
+        "water": 2
+      },
+      "z12": {
+        "boundary": 1,
+        "landuse": 3,
+        "place": 22,
+        "transportation": 36,
+        "transportation_name": 2,
+        "water": 1,
+        "waterway": 2
+      },
+      "z14": {
+        "boundary": 1,
+        "landcover": 1,
+        "landuse": 4,
+        "place": 2,
+        "poi": 44,
+        "transportation": 21,
+        "transportation_name": 45,
+        "water_name": 1
+      }
+    },
+    "Khormoj": {
+      "z8": {
+        "aerodrome_label": 1,
+        "boundary": 1,
+        "landcover": 48,
+        "landuse": 4,
+        "mountain_peak": 18,
+        "park": 12,
+        "place": 49,
+        "transportation": 4,
+        "transportation_name": 17,
+        "water": 4
+      },
+      "z12": {
+        "boundary": 2,
+        "landcover": 2,
+        "landuse": 5,
+        "place": 14,
+        "transportation": 107,
+        "transportation_name": 9,
+        "waterway": 4
+      },
+      "z14": {
+        "boundary": 1,
+        "building": 8,
+        "landcover": 25,
+        "landuse": 19,
+        "place": 2,
+        "poi": 117,
+        "transportation": 69,
+        "transportation_name": 225,
+        "water": 1,
+        "water_name": 1,
+        "waterway": 2
+      }
+    },
+    "Ahram": {
+      "z8": {
+        "aerodrome_label": 1,
+        "boundary": 1,
+        "landcover": 48,
+        "landuse": 4,
+        "mountain_peak": 18,
+        "park": 12,
+        "place": 49,
+        "transportation": 4,
+        "transportation_name": 17,
+        "water": 4
+      },
+      "z12": {
+        "boundary": 1,
+        "landcover": 4,
+        "landuse": 3,
+        "mountain_peak": 1,
+        "park": 1,
+        "place": 21,
+        "transportation": 89,
+        "transportation_name": 7,
+        "waterway": 3
+      },
+      "z14": {
+        "building": 1,
+        "landcover": 5,
+        "landuse": 3,
+        "place": 2,
+        "poi": 19,
+        "transportation": 22,
+        "transportation_name": 19,
+        "waterway": 1
+      }
+    },
+    "Bandar Rig": {
+      "z8": {
+        "aerodrome_label": 1,
+        "boundary": 1,
+        "landcover": 48,
+        "landuse": 4,
+        "mountain_peak": 18,
+        "park": 12,
+        "place": 49,
+        "transportation": 4,
+        "transportation_name": 17,
+        "water": 4
+      },
+      "z12": {
+        "boundary": 2,
+        "landcover": 1,
+        "landuse": 4,
+        "place": 15,
+        "transportation": 56,
+        "transportation_name": 3,
+        "water": 1,
+        "waterway": 6
+      },
+      "z14": {
+        "boundary": 2,
+        "building": 2,
+        "landcover": 7,
+        "landuse": 15,
+        "place": 2,
+        "poi": 66,
+        "transportation": 40,
+        "transportation_name": 84,
+        "water": 1,
+        "waterway": 1
+      }
+    },
+    "Shabankareh": {
+      "z8": {
+        "aerodrome_label": 1,
+        "boundary": 1,
+        "landcover": 48,
+        "landuse": 4,
+        "mountain_peak": 18,
+        "park": 12,
+        "place": 49,
+        "transportation": 4,
+        "transportation_name": 17,
+        "water": 4
+      },
+      "z12": {
+        "boundary": 1,
+        "landcover": 17,
+        "landuse": 4,
+        "place": 25,
+        "transportation": 61,
+        "transportation_name": 2,
+        "waterway": 20
+      },
+      "z14": {
+        "boundary": 1,
+        "building": 2,
+        "housenumber": 1,
+        "landcover": 70,
+        "landuse": 29,
+        "place": 11,
+        "poi": 166,
+        "transportation": 66,
+        "transportation_name": 116,
+        "water": 1,
+        "waterway": 11
+      }
+    },
+    "Kharg Island": {
+      "z8": {
+        "aerodrome_label": 1,
+        "landcover": 1,
+        "landuse": 1,
+        "park": 8,
+        "place": 37,
+        "transportation": 2,
+        "transportation_name": 2,
+        "water": 1
+      },
+      "z12": {
+        "aerodrome_label": 1,
+        "aeroway": 24,
+        "landcover": 6,
+        "landuse": 31,
+        "park": 3,
+        "place": 3,
+        "transportation": 68,
+        "transportation_name": 3,
+        "water": 5,
+        "waterway": 10
+      },
+      "z14": {
+        "aerodrome_label": 1,
+        "aeroway": 32,
+        "building": 1,
+        "landcover": 12,
+        "landuse": 9,
+        "mountain_peak": 2,
+        "park": 3,
+        "place": 2,
+        "poi": 59,
+        "transportation": 29,
+        "transportation_name": 15,
+        "water": 1,
+        "waterway": 7
+      }
+    }
+  },
+  "places": {
+    "tilesScannedZ10": 46,
+    "byClass": {
+      "town": 42,
+      "village": 352,
+      "island": 5,
+      "city": 1,
+      "state": 1
+    },
+    "withPersianName": 401,
+    "namedPlaces": 401,
+    "withEnglishName": 401,
+    "examples": [
+      "آب پخش",
+      "آباد",
+      "آبدان",
+      "انارستان",
+      "اهرم",
+      "بادوله",
+      "برازجان",
+      "بردخون",
+      "بردستان",
+      "بندر امام حسن",
+      "بندر دیر",
+      "بندر دیلم",
+      "بندر ریگ",
+      "بندر سیراف",
+      "بندر کنگان",
+      "بندر گناوه",
+      "بهارستان",
+      "بوشهر",
+      "بوشکان",
+      "بیدخون",
+      "تنگ ارم",
+      "جائنک",
+      "جم",
+      "خارک",
+      "خورموج",
+      "دالکی",
+      "دلوار",
+      "دوراهک",
+      "ریز",
+      "سعدآباد",
+      "شاه عبدالله",
+      "شبانکاره",
+      "شنبه",
+      "شیرینو",
+      "عالیشهر",
+      "عسلویه",
+      "فاریاب",
+      "نخل تقی",
+      "وحدتیه",
+      "چاه مبارک"
+    ],
+    "namePairs": [
+      [
+        "آب پخش",
+        "Ab Pakhsh"
+      ],
+      [
+        "آباد",
+        "Abad"
+      ],
+      [
+        "آبدان",
+        "Abedan"
+      ],
+      [
+        "انارستان",
+        "Anarestan"
+      ],
+      [
+        "اهرم",
+        "Ahram"
+      ],
+      [
+        "بادوله",
+        "Baduleh"
+      ],
+      [
+        "برازجان",
+        "Borazjan"
+      ],
+      [
+        "بردخون",
+        "Bordekhoon"
+      ],
+      [
+        "بردستان",
+        "Bardestan"
+      ],
+      [
+        "بندر امام حسن",
+        "Bandar Imam Hasan"
+      ],
+      [
+        "بندر دیر",
+        "Bandar Dayyer"
+      ],
+      [
+        "بندر دیلم",
+        "Bandar Deylam"
+      ],
+      [
+        "بندر ریگ",
+        "Bandar Rig"
+      ],
+      [
+        "بندر سیراف",
+        "Bandar Siraf"
+      ],
+      [
+        "بندر کنگان",
+        "Bander Kangan"
+      ],
+      [
+        "بندر گناوه",
+        "Bandar Ganaveh"
+      ],
+      [
+        "بهارستان",
+        "بهارستان"
+      ],
+      [
+        "بوشهر",
+        "Bushehr"
+      ],
+      [
+        "بوشکان",
+        "Bushkan"
+      ],
+      [
+        "بیدخون",
+        "Bidkhun"
+      ],
+      [
+        "تنگ ارم",
+        "Tang-e Eram"
+      ],
+      [
+        "جائنک",
+        "Jaeinak"
+      ],
+      [
+        "جم",
+        "Jam"
+      ],
+      [
+        "خارک",
+        "Kharg"
+      ],
+      [
+        "خورموج",
+        "Khormoj"
+      ],
+      [
+        "دالکی",
+        "Dalaki"
+      ],
+      [
+        "دلوار",
+        "Delvar"
+      ],
+      [
+        "دوراهک",
+        "Dowrahak"
+      ],
+      [
+        "ریز",
+        "Riz"
+      ],
+      [
+        "سعدآباد",
+        "Saadabad"
+      ],
+      [
+        "شاه عبدالله",
+        "Shah Abdolah"
+      ],
+      [
+        "شبانکاره",
+        "Shabankareh"
+      ],
+      [
+        "شنبه",
+        "Shonbeh"
+      ],
+      [
+        "شیرینو",
+        "Shirinu"
+      ],
+      [
+        "عالیشهر",
+        "Alishahr"
+      ],
+      [
+        "عسلویه",
+        "Asalouyeh"
+      ],
+      [
+        "فاریاب",
+        "Faryab"
+      ],
+      [
+        "نخل تقی",
+        "Nakhl-e Taghi"
+      ],
+      [
+        "وحدتیه",
+        "Vahdatiyeh"
+      ],
+      [
+        "چاه مبارک",
+        "Chah Mobarak"
+      ]
+    ]
+  },
+  "roads": {
+    "trunk_construction": 13,
+    "secondary": 60,
+    "primary": 49,
+    "trunk": 47,
+    "ferry": 2,
+    "primary_construction": 1
+  }
+}
