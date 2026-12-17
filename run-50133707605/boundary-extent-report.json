@@ -1,0 +1,278 @@
+{
+  "rectangle_lonlat_WSEN": [
+    49.8428,
+    27.1129,
+    53.1709,
+    30.4793
+  ],
+  "rectangle_area_km2": 121125.0,
+  "osm": {
+    "area_km2": 23763.0,
+    "inside_rectangle_km2": 23763.0,
+    "outside_rectangle_km2": 0.0
+  },
+  "ocha": {
+    "area_km2": 22575.3,
+    "inside_rectangle_km2": 22575.3,
+    "outside_rectangle_km2": 0.0
+  },
+  "rectangle_share_inside_osm_pct": 19.62,
+  "rectangle_share_inside_ocha_pct": 18.64,
+  "rectangle_share_outside_both_pct": 80.07,
+  "agreement_km2": 22193.2,
+  "osm_only_km2": 1569.8,
+  "ocha_only_km2": 382.1,
+  "osm_only_largest_parts": [
+    {
+      "area_km2": 616.38,
+      "point_lonlat": [
+        50.6934,
+        29.9091
+      ],
+      "bounds_lonlat": [
+        50.5276,
+        29.7084,
+        51.256,
+        30.106
+      ]
+    },
+    {
+      "area_km2": 367.99,
+      "point_lonlat": [
+        52.1455,
+        28.2784
+      ],
+      "bounds_lonlat": [
+        51.9858,
+        27.8063,
+        52.4889,
+        28.7251
+      ]
+    },
+    {
+      "area_km2": 176.08,
+      "point_lonlat": [
+        52.654,
+        27.5677
+      ],
+      "bounds_lonlat": [
+        52.5068,
+        27.3555,
+        52.9709,
+        27.7741
+      ]
+    },
+    {
+      "area_km2": 105.24,
+      "point_lonlat": [
+        50.1077,
+        30.2006
+      ],
+      "bounds_lonlat": [
+        50.0428,
+        30.1219,
+        50.188,
+        30.2793
+      ]
+    },
+    {
+      "area_km2": 77.62,
+      "point_lonlat": [
+        50.4817,
+        30.1788
+      ],
+      "bounds_lonlat": [
+        50.3367,
+        30.1381,
+        50.6015,
+        30.2189
+      ]
+    },
+    {
+      "area_km2": 48.81,
+      "point_lonlat": [
+        51.3202,
+        29.525
+      ],
+      "bounds_lonlat": [
+        51.2738,
+        29.4615,
+        51.4165,
+        29.5975
+      ]
+    },
+    {
+      "area_km2": 26.96,
+      "point_lonlat": [
+        50.1528,
+        29.9699
+      ],
+      "bounds_lonlat": [
+        50.1382,
+        29.8821,
+        50.2105,
+        30.0576
+      ]
+    },
+    {
+      "area_km2": 20.31,
+      "point_lonlat": [
+        51.4936,
+        27.9045
+      ],
+      "bounds_lonlat": [
+        51.3999,
+        27.8416,
+        51.5949,
+        27.9675
+      ]
+    }
+  ],
+  "ocha_only_largest_parts": [
+    {
+      "area_km2": 161.93,
+      "point_lonlat": [
+        52.7455,
+        27.3219
+      ],
+      "bounds_lonlat": [
+        52.6734,
+        27.2743,
+        52.9438,
+        27.3695
+      ]
+    },
+    {
+      "area_km2": 84.66,
+      "point_lonlat": [
+        51.7916,
+        29.0571
+      ],
+      "bounds_lonlat": [
+        51.6796,
+        28.889,
+        51.9103,
+        29.2277
+      ]
+    },
+    {
+      "area_km2": 36.8,
+      "point_lonlat": [
+        51.2699,
+        29.6517
+      ],
+      "bounds_lonlat": [
+        51.2469,
+        29.5974,
+        51.2996,
+        29.7084
+      ]
+    },
+    {
+      "area_km2": 35.19,
+      "point_lonlat": [
+        50.2338,
+        30.2552
+      ],
+      "bounds_lonlat": [
+        50.188,
+        30.2162,
+        50.3367,
+        30.295
+      ]
+    },
+    {
+      "area_km2": 15.16,
+      "point_lonlat": [
+        51.956,
+        28.809
+      ],
+      "bounds_lonlat": [
+        51.9166,
+        28.7251,
+        51.9858,
+        28.8774
+      ]
+    },
+    {
+      "area_km2": 13.93,
+      "point_lonlat": [
+        51.5034,
+        29.4497
+      ],
+      "bounds_lonlat": [
+        51.4165,
+        29.4233,
+        51.5525,
+        29.4751
+      ]
+    },
+    {
+      "area_km2": 13.6,
+      "point_lonlat": [
+        50.8805,
+        29.0369
+      ],
+      "bounds_lonlat": [
+        50.8665,
+        29.0047,
+        50.8953,
+        29.0732
+      ]
+    },
+    {
+      "area_km2": 7.4,
+      "point_lonlat": [
+        50.7747,
+        29.1564
+      ],
+      "bounds_lonlat": [
+        50.7413,
+        29.1443,
+        50.818,
+        29.1682
+      ]
+    }
+  ],
+  "note": "'Outside both' includes sea (the Gulf) and neighbouring provinces; the rectangle was chosen so that neither candidate is clipped, so no boundary decision is baked into the tiles.",
+  "ocha_admin1_overlapping_rectangle_outside_bushehr": [
+    {
+      "province_name_fields": {
+        "adm0_name": "Iran (Islamic Republic of)"
+      },
+      "rectangle_area_outside_bushehr_km2": 52621.2
+    },
+    {
+      "province_name_fields": {
+        "adm1_name": "Fars",
+        "adm1_name1": "فارس",
+        "adm0_name": "Iran (Islamic Republic of)"
+      },
+      "rectangle_area_outside_bushehr_km2": 46433.0
+    },
+    {
+      "province_name_fields": {
+        "adm1_name": "Kohgiluyeh and Boyer-Ahmad",
+        "adm1_name1": "کهگیلویه و بویراحمد",
+        "adm0_name": "Iran (Islamic Republic of)"
+      },
+      "rectangle_area_outside_bushehr_km2": 3425.5
+    },
+    {
+      "province_name_fields": {
+        "adm1_name": "Khuzestan",
+        "adm1_name1": "خوزستان",
+        "adm0_name": "Iran (Islamic Republic of)"
+      },
+      "rectangle_area_outside_bushehr_km2": 1903.5
+    },
+    {
+      "province_name_fields": {
+        "adm1_name": "Hormozgan",
+        "adm1_name1": "هرمزگان",
+        "adm0_name": "Iran (Islamic Republic of)"
+      },
+      "rectangle_area_outside_bushehr_km2": 632.6
+    }
+  ]
+}
