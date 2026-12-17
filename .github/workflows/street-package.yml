@@ -140,7 +140,7 @@ jobs:
       # ------------------------------------------------- styles + package + checks
       - name: Styles, package, verification report
         run: |
-          python3 scripts/street/build_styles.py --out dist/styles --maxzoom "$MAXZOOM"
+          python3 scripts/street/build_styles.py --out dist/styles --maxzoom "$MAXZOOM" --clip .map-data/tiles-cache/boundary/boundary-clip.geojson
           python3 - <<'PY'
           import json
           from pathlib import Path

@@ -433,13 +433,29 @@ results["stage4"]["search_offline"] = {"query": "Bushehr", "typed_in_field": has
                                        "status": "NOT IMPLEMENTED: the place index is never filled with real data; the app itself says so"}
 check("stage4 search: typing works and the app stays alive", has_query and alive(), "emulator, offline")
 print("SEARCH finds real places:", not no_result, flush=True)
-# state across tabs: the query must survive a tab round trip
-tap_label("نقشه"); time.sleep(3)
-tap_label("جست‌وجو"); time.sleep(3)
-check("stage4 search query survives switching tabs", any("Bushehr" in t for t in texts()) and alive(), "emulator")
-tap_label("ذخیره‌ها"); time.sleep(3)
+# state across tabs: the query must survive a tab round trip. The on-screen keyboard covers the tab bar,
+# so it is hidden first (BACK only when the IME is really shown, otherwise BACK would leave the app).
+def hide_ime():
+    if "mInputShown=true" in sh("dumpsys", "input_method"):
+        adb("shell", "input", "keyevent", "4")
+        time.sleep(2)
+    return "mInputShown=true" not in sh("dumpsys", "input_method")
+
+
+check("stage4 keyboard can be dismissed", hide_ime(), "emulator")
+tapped_map = tap_label("نقشه"); time.sleep(3)
+on_map = any(PACKAGE_NAME_FA in t for t in texts())
+check("stage4 tab bar works after the keyboard: map tab reached", tapped_map and on_map, "emulator")
+tapped_search = tap_label("جست‌وجو"); time.sleep(3)
+st2 = texts()
+check("stage4 search query survives switching tabs", tapped_search and any("Bushehr" in t for t in st2) and alive(), "emulator")
+hide_ime()
+tapped_saved = tap_label("ذخیره‌ها"); time.sleep(3)
+st3 = texts()
+check("stage4 saved tab reached and differs from the search screen",
+      tapped_saved and not any("نتیجه‌ای پیدا نشد" in t for t in st3), "emulator")
 shot("42-saved-empty")
-results["stage4"]["saved_tab"] = {"texts": sorted(t for t in texts() if t)[:15],
+results["stage4"]["saved_tab"] = {"texts": sorted(t for t in st3 if t)[:15],
                                   "status": "cannot be exercised end to end: saving needs a search result and search has no data"}
 
 # repeated cold starts (emulator, software rendering)

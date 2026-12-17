@@ -74,7 +74,27 @@ def persian_only():
     return ["coalesce", ["get", "name"], ["get", "name_en"], ["get", "name:latin"], ""]
 
 
-def build(c, dark):
+def outside_mask(clip_path, tolerance=0.0004):
+    """GeoJSON polygon: everything inside a padded box EXCEPT the clip polygon the tiles were cut with.
+
+    Tiles are cut to the clip polygon, so outside it the style background (land colour) would show even over
+    open sea. The mask paints that area as a neutral 'no data' tone instead of letting it pass for land.
+    """
+    from shapely.geometry import box, mapping, shape
+    from shapely.ops import unary_union
+    data = json.loads(Path(clip_path).read_text(encoding="utf-8"))
+    feats = data.get("features") if data.get("type") == "FeatureCollection" else [data]
+    geoms = [shape(f["geometry"] if f.get("type") == "Feature" else f) for f in feats]
+    clip = unary_union(geoms)
+    minx, miny, maxx, maxy = clip.bounds
+    world = box(minx - 3, miny - 3, maxx + 3, maxy + 3)
+    # simplify the HOLE outwards: buffer after simplify so the mask never covers data
+    hole = clip.simplify(tolerance, preserve_topology=True).buffer(tolerance * 1.5)
+    mask = world.difference(hole)
+    return {"type": "Feature", "properties": {}, "geometry": mapping(mask)}
+
+
+def build(c, dark, mask=None):
     L = []
 
     def add(layer):
@@ -229,12 +249,20 @@ def build(c, dark):
          "layout": {"text-field": bilingual(), "text-font": FONT_BOLD, "text-size": z((2, 12), (6, 18))},
          "paint": halo(1.8)})
 
+    sources = {SRC: {"type": "vector", "url": "{{TILES_URL}}", "attribution": "© OpenStreetMap contributors · © OpenMapTiles"}}
+    if mask is not None:
+        sources["outside-coverage"] = {"type": "geojson", "data": mask}
+        layer = {"id": "outside-coverage", "type": "fill", "source": "outside-coverage",
+                 "paint": {"fill-color": "#0B1216" if dark else "#9AA5AA", "fill-opacity": 0.92 if dark else 0.85}}
+        first_symbol = next((i for i, l in enumerate(L) if l["type"] == "symbol"), len(L))
+        L.insert(first_symbol, layer)
+
     return {
         "version": 8,
         "name": "Bushehr Navigator street " + ("dark" if dark else "light"),
         "metadata": {"generator": "scripts/street/build_styles.py", "schema": "openmaptiles",
                      "labels": "name (fa) + name_en"},
-        "sources": {SRC: {"type": "vector", "url": "{{TILES_URL}}", "attribution": "© OpenStreetMap contributors · © OpenMapTiles"}},
+        "sources": sources,
         "glyphs": "{{GLYPHS_URL}}",
         "layers": L,
     }
@@ -244,11 +272,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", required=True)
     ap.add_argument("--maxzoom", type=int, default=14)
+    ap.add_argument("--clip", help="boundary-clip.geojson: paint everything outside it as 'outside coverage'")
     a = ap.parse_args()
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
+    mask = outside_mask(a.clip) if a.clip else None
     for name, palette, dark in (("light", LIGHT, False), ("dark", DARK, True)):
-        style = build(palette, dark)
+        style = build(palette, dark, mask)
         style["sources"][SRC]["minzoom"] = 0
         style["sources"][SRC]["maxzoom"] = a.maxzoom
         text = json.dumps(style, ensure_ascii=False, indent=1)
