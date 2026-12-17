@@ -101,21 +101,27 @@ fun OfflineMapScreen(
     // Debug builds only: `am start --ed dbg_lat .. --ed dbg_lon .. --ed dbg_zoom ..` frames a place for
     // the emulator screenshots. Release builds ignore it.
     val debuggable = remember { (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0 }
-    LaunchedEffect(loadState) {
+    LaunchedEffect(loadState, mapPackage) {
         val intent = (context as? android.app.Activity)?.intent
-        if (debuggable && loadState is MapLoadState.Ready && intent != null && intent.hasExtra("dbg_zoom")) {
+        if (debuggable && mapPackage != null && loadState is MapLoadState.Ready && intent != null && intent.hasExtra("dbg_zoom")) {
             val lat = intent.getDoubleExtra("dbg_lat", 0.0)
             val lon = intent.getDoubleExtra("dbg_lon", 0.0)
             val zoom = intent.getDoubleExtra("dbg_zoom", 0.0)
             // A slow device can still be running the initial fit-to-package animation; keep jumping
             // until the camera really stays where it was asked to be (the log below reports the truth).
-            for (attempt in 1..8) {
+            for (attempt in 1..10) {
                 kotlinx.coroutines.delay(1500)
                 controller.jumpTo(lat, lon, zoom)
                 kotlinx.coroutines.delay(1500)
                 // debug builds only: shows in logcat why a jump did not stick (clamped by bounds / zoom limits?)
                 android.util.Log.i("BushehrDbg", "attempt $attempt " + controller.cameraDescription() + " wanted $lat,$lon,$zoom")
-                if (controller.cameraAt(lat, lon, zoom)) break
+                // The map surface re-applies the package's initial camera and style once the package appears
+                // after the first (no-package) style; require the camera to still be right 3 s later.
+                if (controller.cameraAt(lat, lon, zoom)) {
+                    kotlinx.coroutines.delay(3000)
+                    android.util.Log.i("BushehrDbg", "recheck $attempt " + controller.cameraDescription())
+                    if (controller.cameraAt(lat, lon, zoom)) break
+                }
             }
             kotlinx.coroutines.delay(1500) // let tiles for the final view draw before the "final" line
             android.util.Log.i("BushehrDbg", "final " + controller.cameraDescription())
