@@ -72,4 +72,7 @@ Outputs under .map-data/: verified Iran PBF plus checksum/provenance files, boun
 
 ## Current status
 
+**Update 2026-12-14:** a real street package now exists and runs in the app. See `docs/OFFLINE_STREET_PACKAGE.md` (rectangle cut, boundary still unapproved). The paragraph below is the earlier state.
+
+
 An OSM-derived Bushehr province boundary candidate is committed. A GitHub Actions audit successfully downloaded the OCHA COD-AB reference and compared both geometries; the measured 8.0842% symmetric difference and 10.95 km Hausdorff distance are material, so the candidate is explicitly **not approved** for production clipping. See `docs/BOUNDARY_QA.md` and `data/boundaries/audits/2026-12-11-ocha-osm-comparison.json`. The checksum-aware Iran extract downloader and map packaging scripts are developer tooling. No Iran PBF or street map archive has been generated, and offline rendering in Android is not yet verified.

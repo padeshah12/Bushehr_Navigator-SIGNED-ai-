@@ -56,4 +56,42 @@ class MapStyleBuilderTest {
             assertFalse(text.contains("http"))
         }
     }
+
+    @Test
+    fun glyphPlaceholderBecomesALocalFileTemplateThatKeepsRendererTokens() {
+        val style = MapStyleBuilder.build(
+            """{"glyphs":"{{GLYPHS_URL}}","u":"{{TILES_URL}}"}""",
+            File("/data/pkg/tiles.pmtiles")
+        )
+        val glyphs = JSONObject(style).getString("glyphs")
+        assertEquals("file:///data/pkg/glyph-{fontstack}-{range}.pbf", glyphs)
+        assertFalse(Regex("(?i)https?://").containsMatchIn(style))
+    }
+
+    @Test
+    fun manifestGlyphFilesAreParsedAndCountAsPayload() {
+        val dir = SamplePackageFixture.copyTo(temp.root)
+        val json = JSONObject(File(dir, "manifest.json").readText())
+        json.put(
+            "glyphs",
+            JSONObject().put(
+                "files",
+                org.json.JSONArray().put(
+                    JSONObject().put("file", "glyph-Vazirmatn-Regular-0-255.pbf").put("sha256", "a".repeat(64))
+                )
+            )
+        )
+        val manifest = (MapPackageManifestParser.parse(json.toString()) as ManifestParseResult.Success).manifest
+        assertEquals(listOf("glyph-Vazirmatn-Regular-0-255.pbf"), manifest.glyphs.map { it.file })
+        assertTrue(manifest.payloadFiles().contains("glyph-Vazirmatn-Regular-0-255.pbf"))
+    }
+
+    @Test
+    fun styleThatNeedsGlyphsIsRejectedWhenManifestListsNone() {
+        val dir = SamplePackageFixture.copyTo(temp.root)
+        val style = File(dir, "style-light.json")
+        style.writeText(style.readText().replaceFirst("\"version\"", "\"glyphs\":\"{{GLYPHS_URL}}\",\"version\""))
+        val report = MapPackageValidator().validate(dir, VerifyLevel.QUICK)
+        assertTrue(report.issues.any { it.code == IssueCode.STYLE_GLYPHS_MISSING })
+    }
 }

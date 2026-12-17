@@ -1,0 +1,184 @@
+[
+ {
+  "name": "S1 highway=track absent in z13 is the profile's rule; z14 children equal profile output",
+  "status": "PASS",
+  "checked": 3,
+  "failed": 0,
+  "detail": "profile alone gives 0 z13 transportation features; z14 children: 13/5255/3386 profile={'track': 3} package={'track': 3}; 13/5256/3386 profile={'track': 4} package={'track': 4}; 13/5262/3388 profile={'track': 3} package={'track': 3}"
+ },
+ {
+  "name": "S2 named POIs missing from the package: does the profile itself drop them",
+  "status": "PASS",
+  "checked": 370,
+  "failed": 0,
+  "detail": "{'poi|named|INTENTIONAL-PROFILE': 370}"
+ },
+ {
+  "name": "S3 unnamed POIs: package holds at least what the profile alone emits per (tile, subclass)",
+  "status": "PASS",
+  "checked": 2173,
+  "failed": 0,
+  "detail": "source unnamed objects 1417, package features in same cells 2240"
+ },
+ {
+  "name": "S4 objects in z14 tiles that carry no POI/place layer: all explained by the profile",
+  "status": "PASS",
+  "checked": 17,
+  "failed": 0,
+  "detail": "Counter({'INTENTIONAL-PROFILE': 17}); n704278522 place=village (unnamed) 14/10485/6761; n4338856812 place=village (unnamed) 14/10484/6758; n4790164426 amenity=bench (unnamed) 14/10534/6872; n7078588344 amenity=weighbridge (unnamed) 14/10558/6868; n7572752587 historic=tomb گور دختر 14/10542/6800; n8440138554 emergency=ambulance_station پایگاه اورژانس جاده ای گندمزار 14/10566/6865; n8789859899 leisure=horse_riding باشگاه سوار کاری خلیج فارس 14/10513/6815; n10758109060 place=square سراهی شیف 14/10509/6807; n11434286514 craft=sawmill پالت سازی تجارت سپهر جنوب 14/10554/6865; n13068198034 place=hamlet (unnamed) 14/10533/6808; n13068198116 place=hamlet (unnamed) 14/10532/6808; n13068198288 place=hamlet (unnamed) 14/10531/6806; n13521574499 amenity=car_wash کارواش آراد 14/10475/6751; w438530042 leisure=nature_reserve منطقه حفاظت شده حله 14/10503/6802; w751605255 healthcare=rehabilitation مرکز ترک اعتیاد گشویی 14/10492/6782; w757436705 emergency=ambulance_station پایگاه امداد جاده ای گلستان 14/10526/6851; w1156857377 emergency=ambulance_station پایگاه امداد نجات 14/10509/6807"
+ },
+ {
+  "name": "S5 named places missing from the package are dropped by the profile itself",
+  "status": "PASS",
+  "checked": 21,
+  "failed": 0,
+  "detail": "{'place|named|INTENTIONAL-PROFILE': 21}"
+ },
+ {
+  "name": "S6 buildings flagged by the centroid test: package polygon equals the profile output",
+  "status": "PASS",
+  "checked": 0,
+  "failed": 0,
+  "detail": ""
+ },
+ {
+  "name": "T1 every named city/town/village in the core is in the package",
+  "status": "PASS",
+  "checked": 428,
+  "failed": 0,
+  "detail": "core counts by class: {'city': 1, 'town': 41, 'village': 390, 'hamlet': 71}; unnamed ones listed in core-settlements.csv: 4"
+ },
+ {
+  "name": "T2 villages in the core all present in the package",
+  "status": "NEEDS REVIEW",
+  "checked": 390,
+  "failed": 4,
+  "detail": "core villages=390 (390 earlier); position tolerance 0.004 deg; absent rows in core-settlements.csv"
+ },
+ {
+  "name": "T2b package place class equals OSM class",
+  "status": "PASS",
+  "checked": 428,
+  "failed": 0,
+  "detail": "examples: "
+ },
+ {
+  "name": "T3 every removed old-rectangle place lies outside the Bushehr core",
+  "status": "PASS",
+  "checked": 1555,
+  "failed": 0,
+  "detail": "removed city: n26082452 شیراز (Shiraz) in Fars; by province: {'Fars': 1408, 'Kohgiluyeh and Boyer-Ahmad': 80, 'Hormozgan': 21, 'Khuzestan': 46}; in Bushehr province but outside core (sea beyond 5 km?): []"
+ },
+ {
+  "name": "T4 every package z14 tile intersects the clip polygon (a tile cannot be wanted if it does not touch it)",
+  "status": "PASS",
+  "checked": 5559,
+  "failed": 0,
+  "detail": "tiles whose CENTRE is outside the polygon (edge tiles): 267, farthest centre 1583 m outside (a z14 tile is about 1.5-2 km wide). The first run of this audit used the centre test and reported FAIL (267 tiles); that criterion was wrong for edge tiles and is replaced by this one, both results are kept in the evidence. Tiles per OCHA province (centre): {'Bushehr': 3937, '(none)': 1248, 'Fars': 293, 'Khuzestan': 46, 'Hormozgan': 16, 'Kohgiluyeh and Boyer-Ahmad': 19}"
+ },
+ {
+  "name": "T4b tiles in neighbouring provinces stay within margin (3 km + 2 km tile slack) of the core",
+  "status": "PASS",
+  "checked": 5559,
+  "failed": 0,
+  "detail": "far tiles: []"
+ },
+ {
+  "name": "T5 roads highway=residential found in package",
+  "status": "PASS",
+  "checked": 48833,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=service found in package",
+  "status": "PASS",
+  "checked": 8394,
+  "failed": 0,
+  "detail": "rate 1.0 (class not required to be complete; shows what the profile keeps); examples []"
+ },
+ {
+  "name": "T5 roads highway=tertiary found in package",
+  "status": "PASS",
+  "checked": 6068,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=secondary found in package",
+  "status": "PASS",
+  "checked": 4068,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=unclassified found in package",
+  "status": "PASS",
+  "checked": 2893,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=trunk found in package",
+  "status": "PASS",
+  "checked": 2702,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=primary found in package",
+  "status": "PASS",
+  "checked": 1424,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=secondary_link found in package",
+  "status": "PASS",
+  "checked": 1174,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=track found in package",
+  "status": "PASS",
+  "checked": 1145,
+  "failed": 0,
+  "detail": "rate 1.0 (class not required to be complete; shows what the profile keeps); examples []"
+ },
+ {
+  "name": "T5 roads highway=tertiary_link found in package",
+  "status": "PASS",
+  "checked": 872,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=trunk_link found in package",
+  "status": "PASS",
+  "checked": 793,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=primary_link found in package",
+  "status": "PASS",
+  "checked": 491,
+  "failed": 0,
+  "detail": "rate 1.0; examples []"
+ },
+ {
+  "name": "T5 roads highway=living_street found in package",
+  "status": "PASS",
+  "checked": 266,
+  "failed": 0,
+  "detail": "rate 1.0 (class not required to be complete; shows what the profile keeps); examples []"
+ },
+ {
+  "name": "T6 OSM building ways (centroid) found as package building polygons",
+  "status": "PASS",
+  "checked": 6163,
+  "failed": 0,
+  "detail": "examples []; relation multipolygons not checked"
+ }
+]

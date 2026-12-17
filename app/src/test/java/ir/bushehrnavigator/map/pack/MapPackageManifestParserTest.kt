@@ -44,6 +44,27 @@ class MapPackageManifestParserTest {
     }
 
     @Test
+    fun operationalOsmBoundaryIsParsedButNeverMeansApprovedOrLicenceReviewed() {
+        val operational = (parse {
+            it.getJSONObject("coverage").put("kind", "province")
+            it.getJSONObject("boundary").put("status", "operational-osm")
+        } as ManifestParseResult.Success).manifest
+        assertEquals(BoundaryStatus.OPERATIONAL_OSM, operational.boundary.status)
+        // the boundary decision does not replace the ODbL review: still not ready for production
+        assertEquals(ProductionReadiness.LICENSE_UNREVIEWED, operational.readiness)
+
+        val reviewed = (parse {
+            it.getJSONObject("coverage").put("kind", "province")
+            it.getJSONObject("boundary").put("status", "operational-osm")
+            it.getJSONObject("license").put("redistributionReviewed", true)
+        } as ManifestParseResult.Success).manifest
+        assertEquals(ProductionReadiness.READY, reviewed.readiness)
+
+        val sample = (parse { it.getJSONObject("boundary").put("status", "operational-osm") } as ManifestParseResult.Success).manifest
+        assertEquals(ProductionReadiness.SAMPLE_ONLY, sample.readiness)
+    }
+
+    @Test
     fun provinceNeedsApprovedBoundaryAndReviewedLicenceToBeReady() {
         val approved = (parse {
             it.getJSONObject("coverage").put("kind", "province")

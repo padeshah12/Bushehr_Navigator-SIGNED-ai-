@@ -64,7 +64,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import ir.bushehrnavigator.data.OfflinePlace
+import ir.bushehrnavigator.data.ExploreItem
 import ir.bushehrnavigator.data.OfflinePlaceIndex
+import ir.bushehrnavigator.data.PlaceCategories
+import ir.bushehrnavigator.data.PlaceImport
+import ir.bushehrnavigator.data.SavedPlace
+import ir.bushehrnavigator.data.SavedPlacesCodec
+import androidx.compose.foundation.clickable
 import ir.bushehrnavigator.ui.glass.GlassChip
 import ir.bushehrnavigator.ui.glass.GlassDivider
 import ir.bushehrnavigator.ui.glass.GlassDock
@@ -90,15 +96,6 @@ import kotlinx.coroutines.withContext
 private enum class AppTab(val label: String) {
     MAP("نقشه"), SEARCH("جست‌وجو"), EXPLORE("اکتشاف"), SAVED("ذخیره‌ها"), SETTINGS("تنظیمات")
 }
-
-private data class PlaceCategory(val title: String, val items: List<String>)
-
-private val placeCategories = listOf(
-    PlaceCategory("Shopping", listOf("Groceries", "Shopping Centers", "Electronics", "Beauty Supplies", "Sporting Goods", "Convenience Stores", "Home & Garden", "Apparel")),
-    PlaceCategory("Things to do", listOf("Parks", "Gyms", "Arts & Attractions", "Nightlife", "Libraries", "Museums", "Movies", "Live Music")),
-    PlaceCategory("Food & Drink", listOf("Restaurants", "Cafés", "Takeout", "Delivery")),
-    PlaceCategory("Services", listOf("Hotels", "Gas Stations", "Beauty Salons", "Hospitals & Clinics", "Car Rental", "Car Wash", "Dry Cleaning", "EV Charging Stations", "Pharmacies", "Parking", "Mail & Shipping"))
-)
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -132,18 +129,55 @@ private fun BushehrNavigatorApp(darkMode: Boolean, onDarkModeChange: (Boolean) -
     var showGuidancePreview by rememberSaveable { mutableStateOf(false) }
     var results by remember { mutableStateOf<List<OfflinePlace>>(emptyList()) }
     var searchError by remember { mutableStateOf<String?>(null) }
-    var savedNames by remember { mutableStateOf(preferences.getStringSet("saved_places", emptySet()).orEmpty().toSet()) }
+    var saved by remember { mutableStateOf(SavedPlacesCodec.decode(preferences.getString(SAVED_KEY, null))) }
+    var selectedPlace by remember { mutableStateOf<OfflinePlace?>(null) }
+    var categoryTitle by rememberSaveable { mutableStateOf<String?>(null) }
+    // null while the package's places are being read into the index
+    var placeCount by remember { mutableStateOf<Int?>(null) }
+    var categoryCounts by remember { mutableStateOf<Map<String, Int>>(emptyMap()) }
 
     val mapPackages = remember { MapPackageManager(context) }
     LaunchedEffect(mapPackages) { mapPackages.refresh() }
 
+    // Debug builds only: `am start --es dbg_query <text>` opens the search tab with that query
+    // (adb cannot type Persian). Release builds ignore it.
+    LaunchedEffect(Unit) {
+        val debuggable = (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        val intent = (context as? android.app.Activity)?.intent
+        if (debuggable && intent?.hasExtra("dbg_query") == true) {
+            query = intent.getStringExtra("dbg_query").orEmpty()
+            selectedTab = AppTab.SEARCH
+        }
+    }
+
+    val readyPackage = mapPackages.readyPackage
+    LaunchedEffect(readyPackage?.manifest?.version, readyPackage?.manifest?.layers?.places?.sha256) {
+        placeCount = null
+        try {
+            withContext(Dispatchers.IO) {
+                placeCount = PlaceImport.ensureImported(context, index, readyPackage)
+                categoryCounts = index.countsByCategory()
+            }
+        } catch (cancelled: kotlin.coroutines.cancellation.CancellationException) {
+            throw cancelled
+        } catch (error: Exception) {
+            placeCount = 0
+            searchError = error.localizedMessage ?: "خطا در خواندن مکان‌های بسته"
+        }
+    }
+
     DisposableEffect(index) { onDispose { index.close() } }
 
-    LaunchedEffect(query, selectedTab) {
-        if (selectedTab == AppTab.SEARCH && query.isNotBlank()) {
+    LaunchedEffect(query, selectedTab, categoryTitle, placeCount) {
+        val item = categoryTitle?.let { title -> PlaceCategories.groups.flatMap { it.items }.firstOrNull { it.titleFa == title } }
+        if (selectedTab == AppTab.SEARCH && (query.isNotBlank() || item != null) && (placeCount ?: 0) > 0) {
             try {
-                results = withContext(Dispatchers.IO) { index.search(query) }
+                results = withContext(Dispatchers.IO) {
+                    if (item != null && query.isBlank()) index.searchCategory(item.keys) else index.search(query)
+                }
                 searchError = null
+            } catch (cancelled: kotlin.coroutines.cancellation.CancellationException) {
+                throw cancelled // a newer query replaced this one: not an error to show
             } catch (error: Exception) {
                 results = emptyList()
                 searchError = error.localizedMessage ?: "خطا در جست‌وجوی آفلاین"
@@ -155,10 +189,14 @@ private fun BushehrNavigatorApp(darkMode: Boolean, onDarkModeChange: (Boolean) -
     }
 
     fun toggleSaved(place: OfflinePlace) {
-        val updated = savedNames.toMutableSet()
-        if (place.name in updated) updated.remove(place.name) else updated.add(place.name)
-        savedNames = updated
-        preferences.edit().putStringSet("saved_places", updated).apply()
+        val item = SavedPlace.from(place) ?: return
+        saved = SavedPlacesCodec.toggle(saved, item)
+        preferences.edit().putString(SAVED_KEY, SavedPlacesCodec.encode(saved)).apply()
+    }
+
+    fun openOnMap(place: OfflinePlace) {
+        selectedPlace = place
+        selectedTab = AppTab.MAP
     }
 
     Scaffold(
@@ -210,18 +248,37 @@ private fun BushehrNavigatorApp(darkMode: Boolean, onDarkModeChange: (Boolean) -
                             onOpenExplore = { selectedTab = AppTab.EXPLORE },
                             onOpenMapSettings = { selectedTab = AppTab.SETTINGS },
                             showGuidancePreview = showGuidancePreview,
-                            onToggleGuidancePreview = { showGuidancePreview = !showGuidancePreview }
+                            onToggleGuidancePreview = { showGuidancePreview = !showGuidancePreview },
+                            selectedPlace = selectedPlace,
+                            isSelectedSaved = selectedPlace?.let { sel -> SavedPlace.from(sel)?.let { s -> saved.any { it.id == s.id } } } == true,
+                            onToggleSelectedSaved = { selectedPlace?.let(::toggleSaved) },
+                            onClearSelected = { selectedPlace = null }
                         )
-                        AppTab.SEARCH -> SearchScreen(query, { query = it }, results, savedNames, searchError, ::toggleSaved)
-                        AppTab.EXPLORE -> ExploreScreen { selected ->
-                            query = selected
+                        AppTab.SEARCH -> SearchScreen(
+                            query = query,
+                            onQueryChange = { query = it; categoryTitle = null },
+                            categoryTitle = categoryTitle,
+                            onClearCategory = { categoryTitle = null },
+                            results = results,
+                            savedIds = saved.map { it.id }.toSet(),
+                            placeCount = placeCount,
+                            error = searchError,
+                            onOpen = ::openOnMap,
+                            onToggleSaved = ::toggleSaved
+                        )
+                        AppTab.EXPLORE -> ExploreScreen(placeCount, categoryCounts) { item ->
+                            query = ""
+                            categoryTitle = item.titleFa
                             selectedTab = AppTab.SEARCH
                         }
-                        AppTab.SAVED -> SavedScreen(savedNames) { name ->
-                            val updated = savedNames - name
-                            savedNames = updated
-                            preferences.edit().putStringSet("saved_places", updated).apply()
-                        }
+                        AppTab.SAVED -> SavedScreen(
+                            saved = saved,
+                            onOpen = { openOnMap(it.toPlace()) },
+                            onRemove = { item ->
+                                saved = saved.filterNot { it.id == item.id }
+                                preferences.edit().putString(SAVED_KEY, SavedPlacesCodec.encode(saved)).apply()
+                            }
+                        )
                         AppTab.SETTINGS -> SettingsScreen(darkMode, onDarkModeChange, mapPackages)
                     }
                 }
@@ -255,9 +312,13 @@ private fun AppHeader(tab: AppTab) {
 private fun SearchScreen(
     query: String,
     onQueryChange: (String) -> Unit,
+    categoryTitle: String?,
+    onClearCategory: () -> Unit,
     results: List<OfflinePlace>,
-    savedNames: Set<String>,
+    savedIds: Set<String>,
+    placeCount: Int?,
     error: String?,
+    onOpen: (OfflinePlace) -> Unit,
     onToggleSaved: (OfflinePlace) -> Unit
 ) {
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
@@ -267,20 +328,33 @@ private fun SearchScreen(
             placeholder = "نام شهر، روستا، خیابان یا مکان…",
             modifier = Modifier.fillMaxWidth()
         )
+        if (categoryTitle != null) {
+            Spacer(Modifier.height(8.dp))
+            GlassChip("اکتشاف: $categoryTitle  ✕", onClearCategory)
+        }
         Spacer(Modifier.height(14.dp))
         when {
             error != null -> GlassPanel(Modifier.fillMaxWidth()) { Text(error, color = MaterialTheme.colorScheme.error) }
-            query.isBlank() -> GlassPanel(Modifier.fillMaxWidth()) {
+            placeCount == null -> GlassPanel(Modifier.fillMaxWidth()) {
+                Text("در حال آماده‌سازی مکان‌ها…", fontWeight = FontWeight.Bold)
+                Text("برای نخستین اجرا چند ثانیه طول می‌کشد.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            placeCount == 0 -> GlassPanel(Modifier.fillMaxWidth()) {
+                Text("مکان‌ها در بستهٔ نقشه نیست", fontWeight = FontWeight.Bold)
+                Text("بستهٔ نصب‌شده لایهٔ مکان‌ها ندارد؛ جست‌وجو بدون آن ممکن نیست.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
+            query.isBlank() && categoryTitle == null -> GlassPanel(Modifier.fillMaxWidth()) {
                 Text("جست‌وجوی آفلاین", fontWeight = FontWeight.Bold)
-                Text("جست‌وجو روی داده‌های ذخیره‌شده در گوشی انجام می‌شود.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("$placeCount مکان نام‌دار از OpenStreetMap روی گوشی ذخیره شده است؛ جست‌وجو اینترنت نمی‌خواهد.", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             results.isEmpty() -> GlassPanel(Modifier.fillMaxWidth()) {
                 Text("نتیجه‌ای پیدا نشد", fontWeight = FontWeight.Bold)
-                Text("داده‌های واقعی مکان‌های استان هنوز به این نسخه وارد نشده‌اند.", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Text("در داده‌های OpenStreetMap این استان مکانی با این نام ثبت نشده است.", color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
             else -> LazyColumn(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                items(results, key = { "${it.name}|${it.category}|${it.latitude}" }) { place ->
-                    PlaceResultCard(place, place.name in savedNames) { onToggleSaved(place) }
+                items(results, key = { "${it.osmId}|${it.name}|${it.categoryKey}|${it.latitude}" }) { place ->
+                    val savedHere = SavedPlace.from(place)?.id in savedIds
+                    PlaceResultCard(place, savedHere, { onOpen(place) }) { onToggleSaved(place) }
                 }
             }
         }
@@ -288,16 +362,22 @@ private fun SearchScreen(
 }
 
 @Composable
-private fun PlaceResultCard(place: OfflinePlace, isSaved: Boolean, onToggleSaved: () -> Unit) {
+private fun PlaceResultCard(place: OfflinePlace, isSaved: Boolean, onOpen: () -> Unit, onToggleSaved: () -> Unit) {
     GlassPanel(Modifier.fillMaxWidth()) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            GlassSurface(shape = CircleShape, style = GlassStyle.Clear) {
-                Icon(Icons.Default.Navigation, null, modifier = Modifier.padding(12.dp), tint = MaterialTheme.colorScheme.primary)
-            }
-            Spacer(Modifier.width(12.dp))
-            Column(Modifier.weight(1f)) {
-                Text(place.name, fontWeight = FontWeight.SemiBold)
-                Text(listOf(place.category, place.city).filter { it.isNotBlank() }.joinToString(" · "), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Row(Modifier.weight(1f).clickable(onClick = onOpen), verticalAlignment = Alignment.CenterVertically) {
+                GlassSurface(shape = CircleShape, style = GlassStyle.Clear) {
+                    Icon(Icons.Default.Navigation, null, modifier = Modifier.padding(12.dp), tint = MaterialTheme.colorScheme.primary)
+                }
+                Spacer(Modifier.width(12.dp))
+                Column(Modifier.weight(1f)) {
+                    Text(place.name, fontWeight = FontWeight.SemiBold)
+                    Text(
+                        listOf(PlaceCategories.labelFa(place.categoryKey), place.city).filter { it.isNotBlank() }.joinToString(" · "),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
             }
             IconButton(onClick = onToggleSaved) {
                 Icon(if (isSaved) Icons.Default.Bookmark else Icons.Default.BookmarkBorder, contentDescription = if (isSaved) "حذف از ذخیره‌ها" else "ذخیره مکان")
@@ -307,28 +387,33 @@ private fun PlaceResultCard(place: OfflinePlace, isSaved: Boolean, onToggleSaved
 }
 
 @Composable
-private fun ExploreScreen(onCategorySelected: (String) -> Unit) {
+private fun ExploreScreen(placeCount: Int?, counts: Map<String, Int>, onItemSelected: (ExploreItem) -> Unit) {
     LazyColumn(
         modifier = Modifier.padding(horizontal = 16.dp),
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         item {
-            Text("مکان‌ها را کشف کن", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(
+                if (placeCount == null) "در حال آماده‌سازی مکان‌ها…" else "مکان‌ها را کشف کن؛ عدد کنار هر مورد تعداد مکان‌های ثبت‌شده در داده‌های آفلاین است.",
+                style = MaterialTheme.typography.titleMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant
+            )
         }
-        items(placeCategories) { category ->
+        items(PlaceCategories.groups) { group ->
             GlassPanel(Modifier.fillMaxWidth()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     GlassSurface(shape = CircleShape, style = GlassStyle.Clear) {
                         Icon(Icons.Default.Category, null, modifier = Modifier.padding(10.dp), tint = MaterialTheme.colorScheme.primary)
                     }
                     Spacer(Modifier.width(10.dp))
-                    Text(category.title, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
+                    Text(group.titleFa, style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                 }
                 Spacer(Modifier.height(10.dp))
-                category.items.forEach { item ->
+                group.items.forEach { item ->
+                    val count = item.keys.sumOf { counts[it] ?: 0 }
                     GlassInset(
                         Modifier.fillMaxWidth().padding(bottom = 6.dp),
-                        onClick = { onCategorySelected(item) }
+                        onClick = { if (count > 0) onItemSelected(item) }
                     ) {
                         Row(
                             Modifier.fillMaxWidth().padding(vertical = 11.dp, horizontal = 12.dp),
@@ -336,8 +421,12 @@ private fun ExploreScreen(onCategorySelected: (String) -> Unit) {
                         ) {
                             Icon(Icons.Default.Explore, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(18.dp))
                             Spacer(Modifier.width(10.dp))
-                            Text(item, modifier = Modifier.weight(1f), fontWeight = FontWeight.Medium)
-                            Text("‹", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(item.titleFa, modifier = Modifier.weight(1f), fontWeight = FontWeight.Medium)
+                            Text(
+                                if (count > 0) "$count" else "بدون داده",
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                style = MaterialTheme.typography.bodySmall
+                            )
                         }
                     }
                 }
@@ -347,8 +436,8 @@ private fun ExploreScreen(onCategorySelected: (String) -> Unit) {
 }
 
 @Composable
-private fun SavedScreen(names: Set<String>, onRemove: (String) -> Unit) {
-    if (names.isEmpty()) {
+private fun SavedScreen(saved: List<SavedPlace>, onOpen: (SavedPlace) -> Unit, onRemove: (SavedPlace) -> Unit) {
+    if (saved.isEmpty()) {
         Box(Modifier.fillMaxSize().padding(horizontal = 16.dp), contentAlignment = Alignment.Center) {
             GlassPanel(Modifier.fillMaxWidth()) {
                 Icon(Icons.Default.BookmarkBorder, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(34.dp))
@@ -362,19 +451,30 @@ private fun SavedScreen(names: Set<String>, onRemove: (String) -> Unit) {
             modifier = Modifier.padding(horizontal = 16.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-            items(names.toList(), key = { it }) { name ->
+            items(saved, key = { it.id }) { item ->
                 GlassPanel(Modifier.fillMaxWidth()) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Default.Bookmark, null, tint = MaterialTheme.colorScheme.primary)
-                        Spacer(Modifier.width(12.dp))
-                        Text(name, Modifier.weight(1f), fontWeight = FontWeight.Medium)
-                        TextButton(onClick = { onRemove(name) }) { Text("حذف") }
+                        Row(Modifier.weight(1f).clickable { onOpen(item) }, verticalAlignment = Alignment.CenterVertically) {
+                            Icon(Icons.Default.Bookmark, null, tint = MaterialTheme.colorScheme.primary)
+                            Spacer(Modifier.width(12.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(item.name, fontWeight = FontWeight.Medium)
+                                Text(
+                                    listOf(PlaceCategories.labelFa(item.categoryKey), item.city).filter { it.isNotBlank() }.joinToString(" · "),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                        TextButton(onClick = { onRemove(item) }) { Text("حذف") }
                     }
                 }
             }
         }
     }
 }
+
+private const val SAVED_KEY = "saved_places_v2"
 
 @Composable
 private fun SettingsScreen(darkMode: Boolean, onDarkModeChange: (Boolean) -> Unit, mapPackages: MapPackageManager) {

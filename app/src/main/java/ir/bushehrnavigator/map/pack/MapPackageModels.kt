@@ -27,6 +27,12 @@ enum class BoundaryStatus(val wire: String) {
     /** OSM-derived candidate that has not passed the independent GIS review. */
     UNAPPROVED_CANDIDATE("unapproved-candidate"),
 
+    /**
+     * The project client decided to use the OpenStreetMap province relation as the operational
+     * boundary. It is NOT an official or legal boundary and is not an approval.
+     */
+    OPERATIONAL_OSM("operational-osm"),
+
     /** A human reviewed the boundary audit and approved it. Declared by the package builder. */
     APPROVED("approved");
 
@@ -60,6 +66,12 @@ data class TileArchiveSpec(
 )
 
 data class StyleSpec(val file: String, val sha256: String)
+
+/**
+ * One Mapbox/MapLibre glyph range (`glyph-<fontstack>-<start>-<end>.pbf`). Text labels need local
+ * glyphs: without them the renderer would ask a server for fonts, which an offline map must never do.
+ */
+data class GlyphFile(val file: String, val sha256: String)
 
 data class BoundaryInfo(
     val status: BoundaryStatus,
@@ -107,18 +119,19 @@ data class MapPackageManifest(
     val darkStyle: StyleSpec,
     val boundary: BoundaryInfo,
     val license: LicenseInfo,
-    val layers: DataLayers
+    val layers: DataLayers,
+    val glyphs: List<GlyphFile> = emptyList()
 ) {
     fun style(theme: MapTheme): StyleSpec = if (theme == MapTheme.DARK) darkStyle else lightStyle
 
     /** Every file the package must contain, besides manifest.json. */
     fun payloadFiles(): List<String> =
-        listOf(tiles.file, lightStyle.file, darkStyle.file) + layers.files()
+        listOf(tiles.file, lightStyle.file, darkStyle.file) + layers.files() + glyphs.map { it.file }
 
     val readiness: ProductionReadiness
         get() = when {
             coverageKind == CoverageKind.SAMPLE -> ProductionReadiness.SAMPLE_ONLY
-            boundary.status != BoundaryStatus.APPROVED -> ProductionReadiness.BOUNDARY_UNAPPROVED
+            boundary.status == BoundaryStatus.UNAPPROVED_CANDIDATE -> ProductionReadiness.BOUNDARY_UNAPPROVED
             !license.redistributionReviewed -> ProductionReadiness.LICENSE_UNREVIEWED
             else -> ProductionReadiness.READY
         }
@@ -133,6 +146,9 @@ enum class ProductionReadiness { READY, SAMPLE_ONLY, BOUNDARY_UNAPPROVED, LICENS
 data class InstalledPackage(val manifest: MapPackageManifest, val directory: File) {
     val tilesFile: File get() = File(directory, manifest.tiles.file)
     fun styleFile(theme: MapTheme): File = File(directory, manifest.style(theme).file)
+
+    /** The places.jsonl of the package, or null when the package carries no places layer. */
+    val placesFile: File? get() = manifest.layers.places.takeIf { it.included }?.file?.let { File(directory, it) }
 }
 
 enum class IssueCode {
@@ -152,7 +168,8 @@ enum class IssueCode {
     PMTILES_MISMATCH,
     STYLE_INVALID,
     STYLE_REMOTE_REFERENCE,
-    STYLE_TILE_SOURCE_MISSING
+    STYLE_TILE_SOURCE_MISSING,
+    STYLE_GLYPHS_MISSING
 }
 
 data class PackageIssue(val code: IssueCode, val detail: String)

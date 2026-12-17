@@ -50,9 +50,20 @@ jobs:
           APK=$(ls app/build/outputs/apk/debug/*.apk | head -1)
           "$BT/aapt" dump permissions "$APK"
           unzip -l "$APK" | grep -E "map-sample|libmaplibre" || true
+      # Tests and the build above are what decide pass/fail. Uploading the APK needs GitHub artifact
+      # storage; when the account quota is full that step fails for a reason unrelated to the code, so
+      # it must not turn a green build red. The street-package workflow delivers APKs via Releases.
       - name: Upload debug APK
+        id: upload-apk
+        continue-on-error: true
         uses: actions/upload-artifact@v4
         with:
           name: bushehr-navigator-debug
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+      - name: Report artifact-upload problems separately from build/test results
+        if: steps.upload-apk.outcome == 'failure'
+        run: |
+          echo "::warning title=Artifact upload failed::Build and unit tests PASSED. The APK upload failed (usually the GitHub artifact storage quota). Use the street-package workflow release for the APK."
+          echo "### Artifact upload failed (not a test failure)" >> "$GITHUB_STEP_SUMMARY"
+          echo "Build and unit tests passed above. Only the APK upload failed, most likely the artifact storage quota." >> "$GITHUB_STEP_SUMMARY"

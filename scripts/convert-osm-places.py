@@ -22,16 +22,19 @@ NAME_KEYS = (
     "name:fa", "name", "name:en", "official_name", "short_name",
     "alt_name", "loc_name", "old_name", "int_name", "brand", "operator",
 )
-CITY_KEYS = ("addr:city", "addr:town", "addr:village", "is_in:city", "is_in")
+# A settlement name must come from a real name tag, never from brand/operator fallbacks.
+PLACE_NAME_KEYS = ("name:fa", "name", "name:en", "official_name")
+# is_in is free text such as "bushehr province iran": not a city, so it is not used
+CITY_KEYS = ("addr:city", "addr:town", "addr:village", "is_in:city")
 
 CATEGORY_RULES = (
-    ("place", "settlement"),
+    ("place", None),
     ("amenity", None),
-    ("shop", "shop"),
+    ("shop", None),
     ("tourism", None),
     ("leisure", None),
-    ("healthcare", "healthcare"),
-    ("emergency", "emergency"),
+    ("healthcare", None),
+    ("emergency", None),
     ("public_transport", "public_transport"),
     ("railway", "railway"),
     ("aeroway", "aeroway"),
@@ -49,12 +52,30 @@ def first_nonempty(tags: dict[str, Any], keys: tuple[str, ...]) -> str:
     return ""
 
 
+def name_source(tags: dict[str, Any], keys: tuple[str, ...]) -> str:
+    for key in keys:
+        value = tags.get(key)
+        if isinstance(value, str) and value.strip():
+            return key
+    return ""
+
+
 def classify(tags: dict[str, Any]) -> str:
     for key, fixed in CATEGORY_RULES:
         value = tags.get(key)
         if isinstance(value, str) and value.strip():
             return fixed or f"{key}:{value.strip()}"
-    return "place"
+    # named object kept only because it is part of a filtered way (a named junction, gate, ...): no real category
+    return "other"
+
+
+def osm_object_id(raw: Any) -> str:
+    """osmium's type_id is n<id>, w<id>, r<id> or a<area id>; areas come from ways (even) or relations (odd)."""
+    text = str(raw or "")
+    if text[:1] == "a" and text[1:].isdigit():
+        number = int(text[1:])
+        return f"w{number // 2}" if number % 2 == 0 else f"r{number // 2}"
+    return text
 
 
 def iter_features(path: Path) -> Iterator[dict[str, Any]]:
@@ -102,7 +123,8 @@ def main() -> int:
     with args.output.open("w", encoding="utf-8", newline="\n") as out:
         for feature in iter_features(args.input):
             tags = feature.get("properties") or {}
-            name = first_nonempty(tags, NAME_KEYS)
+            keys = PLACE_NAME_KEYS if tags.get("place") else NAME_KEYS
+            name = first_nonempty(tags, keys)
             if not name:
                 counts["skipped_unnamed"] += 1
                 continue
@@ -127,7 +149,11 @@ def main() -> int:
                 continue
 
             category = classify(tags)
-            key = (name.casefold(), category, round(point.x * 100000), round(point.y * 100000))
+            if category == "road":
+                # one record per road name and ~2 km cell: a road is hundreds of OSM segments
+                key = (name.casefold(), category, round(point.x * 50), round(point.y * 50))
+            else:
+                key = (name.casefold(), category, round(point.x * 100000), round(point.y * 100000))
             if key in seen:
                 counts["skipped_duplicate"] += 1
                 continue
@@ -149,6 +175,8 @@ def main() -> int:
                 "longitude": round(point.x, 7),
                 "source": source,
                 "updatedAt": updated_at,
+                "osmId": osm_object_id(feature.get("id", "")),
+                "nameKey": name_source(tags, keys),
             }
             out.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
             counts[category] += 1

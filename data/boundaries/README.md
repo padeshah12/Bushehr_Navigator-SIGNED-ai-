@@ -29,3 +29,10 @@ This is an **OSM-derived working boundary**, not a certified or legally authorit
 The OSM-derived candidate was compared in GitHub Actions with the OCHA COD-AB Admin-1 Bushehr feature (`IRN.003`). Both geometries are valid MultiPolygons, but the measured symmetric difference is 1,951.953 km² (8.0842% of union), IoU is 0.919158, and Hausdorff distance is 10,948.91 m. The OSM candidate is about 5.2611% larger in area.
 
 See `audits/2026-12-11-ocha-osm-comparison.json` and `../../docs/BOUNDARY_QA.md`. **The candidate is not approved for production clipping.** A valid geometry and successful automated workflow do not establish legal correctness. Human GIS review of islands, coastline and disputed edges remains required.
+
+
+## Update 14 Dec 2026
+
+The operational boundary of the street package is now taken directly from OSM relation 269575 in the Geofabrik snapshot used for the tiles
+(`scripts/street/osm_boundary.py`), not from the third-party file above. The file above is used only as an informational comparison.
+It is an operational, OSM-based boundary, not an official or legal one. See `docs/OFFLINE_STREET_PACKAGE.md`.

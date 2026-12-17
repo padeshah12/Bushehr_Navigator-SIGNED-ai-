@@ -1,0 +1,93 @@
+name: Bushehr package audit against OSM source
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Release holding the package to audit
+        default: street-49403189788
+      pbf_cache_key:
+        description: Cache key of the Geofabrik snapshot the package was built from
+        default: iran-pbf-49403189948
+  push:
+    branches: [feat/bushehr-street-map]
+    paths:
+      - 'scripts/street/source_tile_audit.py'
+      - 'scripts/street/missing_ways_impact.py'
+      - '.github/workflows/package-audit.yml'
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  TAG: ${{ inputs.release_tag || 'street-49403189788' }}
+  KEY: ${{ inputs.pbf_cache_key || 'iran-pbf-49403189948' }}
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          pip install "shapely>=2,<3" "pyproj>=3.6" osmium
+      - name: Restore the exact Geofabrik snapshot the package was built from
+        id: pbf
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .map-data/iran-latest.osm.pbf
+            .map-data/iran-latest.osm.pbf.md5
+          key: ${{ env.KEY }}
+      - name: Download the audited release (package + boundary meta)
+        run: |
+          mkdir -p audit/pkg audit/rel
+          gh release download "$TAG" -p bushehr-street-package.zip -p boundary-meta.json -p package-report.json -D audit/rel --clobber
+          unzip -q audit/rel/bushehr-street-package.zip -d audit/pkg
+          find audit/pkg -maxdepth 2 | head
+      - name: Snapshot identity (the audit is void if it differs from the package's)
+        run: |
+          set -e
+          want=$(python3 -c "import json;print(json.load(open('audit/rel/boundary-meta.json'))['osm_source_snapshot']['pbf_sha256'])")
+          have=$(sha256sum .map-data/iran-latest.osm.pbf | cut -d' ' -f1)
+          echo "package built from  $want" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "snapshot restored   $have (cache hit: ${{ steps.pbf.outputs.cache-hit }}, key matched: ${{ steps.pbf.outputs.cache-matched-key }})" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$want" = "$have" ] || { echo "SNAPSHOT MISMATCH: audit cannot attest the package" | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
+      - name: OCHA provinces (to name the province each removed place lies in)
+        continue-on-error: true
+        run: SKIP_OVERPASS=1 python scripts/fetch-boundary-sources.py
+      - name: Rebuild boundary layers and compare with the release
+        run: |
+          echo "start $(date -u +%FT%TZ)" | tee -a "$GITHUB_STEP_SUMMARY"
+          python scripts/street/osm_boundary.py --pbf .map-data/iran-latest.osm.pbf --out audit/layers > audit/layers.log
+          python3 - <<'PY' | tee -a "$GITHUB_STEP_SUMMARY"
+          import json
+          a = json.load(open("audit/rel/boundary-meta.json"))["files"]
+          b = json.load(open("audit/layers/boundary-meta.json"))["files"]
+          for k in a:
+              print(f"layer {k}: {'IDENTICAL to the release' if a[k] == b.get(k) else 'DIFFERENT'}")
+          assert all(a[k] == b.get(k) for k in a), "boundary layers differ from the release"
+          PY
+      - name: Source vs package audit (tiles, data, places)
+        run: |
+          mkdir -p audit/out
+          PKG=$(dirname "$(find audit/pkg -name tiles.pmtiles | head -1)")
+          python scripts/street/source_tile_audit.py --pbf .map-data/iran-latest.osm.pbf --package "$PKG" \
+            --layers audit/layers --out audit/out/source-audit
+          cat audit/out/source-audit.md >> "$GITHUB_STEP_SUMMARY"
+      - name: The three member ways missing from the extract
+        run: |
+          python scripts/street/missing_ways_impact.py --pbf .map-data/iran-latest.osm.pbf --layers audit/layers --out audit/out/missing-ways.json
+      - name: Publish to a pre-release and a branch
+        if: always()
+        run: |
+          set -e
+          cp -f audit/layers/boundary-report.md audit/out/ 2>/dev/null || true
+          gh release create "audit-${{ github.run_id }}" --prerelease --title "Package audit run ${{ github.run_id }}" \
+            --notes "Audit of release $TAG against the Geofabrik snapshot it was built from. Informational; approves nothing." \
+            audit/out/* 2>/dev/null || true
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git fetch origin ci-boundary-reports 2>/dev/null && git checkout -B ci-boundary-reports FETCH_HEAD || { git checkout --orphan ci-boundary-reports; git rm -rf . >/dev/null 2>&1 || true; }
+          mkdir -p audit-${{ github.run_id }} && cp -r audit/out/* audit-${{ github.run_id }}/ 2>/dev/null || true
+          git add audit-${{ github.run_id }} && git commit -m "audit run ${{ github.run_id }}" && git push origin ci-boundary-reports

@@ -20,6 +20,12 @@ android {
         compose = true
     }
 
+    // Map archives and glyph ranges are already compressed/binary; storing them uncompressed makes
+    // the first-run copy faster and keeps the APK from re-deflating ~100 MB of tiles.
+    androidResources {
+        noCompress += listOf("pmtiles", "pbf")
+    }
+
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_17
         targetCompatibility = JavaVersion.VERSION_17

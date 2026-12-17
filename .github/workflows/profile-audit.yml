@@ -1,0 +1,142 @@
+name: Bushehr profile and data-quality audit
+on:
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Release holding the package to audit
+        default: street-49403189788
+      pbf_cache_key:
+        description: Cache key of the Geofabrik snapshot the package was built from
+        default: iran-pbf-49403189948
+  push:
+    branches: [feat/bushehr-street-map]
+    paths:
+      - 'scripts/street/profile_audit.py'
+      - 'scripts/street/data_quality_audit.py'
+      - 'scripts/street/pmtiles_reader.py'
+      - 'scripts/street/stage3_summary.py'
+      - '.github/workflows/profile-audit.yml'
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  TAG: ${{ inputs.release_tag || 'street-49403189788' }}
+  KEY: ${{ inputs.pbf_cache_key || 'iran-pbf-49403189948' }}
+  PT_TAG: v0.11.2
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '25' }
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          pip install "shapely>=2,<3" "pyproj>=3.6" osmium
+      - name: Restore the exact Geofabrik snapshot the package was built from
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .map-data/iran-latest.osm.pbf
+            .map-data/iran-latest.osm.pbf.md5
+          key: ${{ env.KEY }}
+      - name: Download the audited release and verify snapshot identity
+        run: |
+          set -e
+          mkdir -p audit/pkg audit/rel audit/out
+          gh release download "$TAG" -p bushehr-street-package.zip -p boundary-meta.json -D audit/rel --clobber
+          unzip -q audit/rel/bushehr-street-package.zip -d audit/pkg
+          want=$(python3 -c "import json;print(json.load(open('audit/rel/boundary-meta.json'))['osm_source_snapshot']['pbf_sha256'])")
+          have=$(sha256sum .map-data/iran-latest.osm.pbf | cut -d' ' -f1)
+          echo "package built from $want / restored $have" | tee -a "$GITHUB_STEP_SUMMARY"
+          [ "$want" = "$have" ] || { echo "SNAPSHOT MISMATCH" | tee -a "$GITHUB_STEP_SUMMARY"; exit 1; }
+      - name: OCHA provinces
+        continue-on-error: true
+        run: SKIP_OVERPASS=1 python scripts/fetch-boundary-sources.py
+      - name: Boundary layers (same script and hash check as the package audit)
+        run: |
+          python scripts/street/osm_boundary.py --pbf .map-data/iran-latest.osm.pbf --out audit/layers > audit/layers.log
+          python3 - <<'PY'
+          import json
+          a = json.load(open("audit/rel/boundary-meta.json"))["files"]
+          b = json.load(open("audit/layers/boundary-meta.json"))["files"]
+          assert all(a[k] == b.get(k) for k in a), "boundary layers differ from the release"
+          print("boundary layers identical to the release")
+          PY
+          osmium extract --overwrite --strategy=smart -p audit/layers/boundary-clip.poly .map-data/iran-latest.osm.pbf -o audit/clip.osm.pbf
+      - name: Profile source of the exact Planetiler release (submodule planetiler-openmaptiles; for reading and citation)
+        run: |
+          set -e
+          git clone -q --depth 1 --branch "$PT_TAG" --recurse-submodules --shallow-submodules https://github.com/onthegomap/planetiler.git pt-src
+          mkdir -p audit/out/profile-src
+          (cd pt-src && git rev-parse HEAD && git submodule status) | tee audit/out/profile-src/COMMITS.txt
+          find pt-src/planetiler-openmaptiles -name Poi.java -o -name Place.java -o -name Transportation.java -o -name Building.java | tee -a audit/out/profile-src/COMMITS.txt
+          mod=$(dirname "$(find pt-src/planetiler-openmaptiles -name Poi.java | head -1)")
+          cp -r "$mod" audit/out/profile-src/layers
+          find pt-src/planetiler-openmaptiles \( -name '*.yml' -o -name '*.yaml' -o -name 'OpenMapTilesProfile.java' \) -not -path '*/test/*' -not -path '*/.git/*' -size -400k | while read f; do cp "$f" audit/out/profile-src/ ; done
+          du -sh audit/out/profile-src
+      - name: Data-quality tests (settlements, neighbours, roads, buildings)
+        run: |
+          PKG=$(dirname "$(find audit/pkg -name tiles.pmtiles | head -1)"); echo "PKG=$PKG" >> "$GITHUB_ENV"
+          echo "start $(date -u +%FT%TZ)"
+          python scripts/street/data_quality_audit.py --clip-pbf audit/clip.osm.pbf --full-pbf .map-data/iran-latest.osm.pbf --package "$PKG" \
+            --layers audit/layers --out audit/out/quality
+          cat audit/out/quality/quality-tests.md >> "$GITHUB_STEP_SUMMARY"
+          echo "end $(date -u +%FT%TZ)"
+      - name: Old rectangle package vs new package, z12 feature diff around the 12 areas
+        run: |
+          set -e
+          R=${{ github.repository }}
+          id=$(gh api repos/$R/releases/tags/street-49210897041 --jq '.assets[]|select(.name=="bushehr-street-package.zip")|.id')
+          gh api -H "Accept: application/octet-stream" repos/$R/releases/assets/$id > audit/old-package.zip
+          mkdir -p audit/oldpkg && unzip -q audit/old-package.zip -d audit/oldpkg
+          OLD=$(dirname "$(find audit/oldpkg -name tiles.pmtiles | head -1)")
+          python scripts/street/old_new_tile_diff.py "$OLD" "$PKG" audit/layers/boundary-clip.geojson audit/out/quality
+      - name: Object-level collect (POI, place, tracks vs package)
+        run: |
+          python scripts/street/profile_audit.py collect --pbf audit/clip.osm.pbf --package "$PKG" --layers audit/layers --out audit/out/profile --buildings-json audit/out/quality/buildings-uncovered.json
+      - name: Run the SAME Planetiler release on only the objects missing from the package
+        run: |
+          set -e
+          mkdir -p tools
+          gh release download "$PT_TAG" --repo onthegomap/planetiler --pattern planetiler.jar --dir tools --clobber
+          osmium getid -r -i audit/out/profile/missing-ids.txt audit/clip.osm.pbf -o audit/mini.osm.pbf --overwrite
+          ls -l audit/mini.osm.pbf
+          BBOX=$(python3 -c "import json;print(','.join(map(str,json.load(open('audit/layers/bbox.json'))['bbox'])))")
+          java -Xmx4g -jar tools/planetiler.jar --osm-path=audit/mini.osm.pbf --output=audit/mini.pmtiles --bounds="$BBOX" --maxzoom=14 \
+            --download --force --tmpdir=audit/pt-tmp 2>&1 | tail -25
+          cp audit/mini.osm.pbf audit/out/profile/
+      - name: Same Planetiler run for the missing park/protected-area relations (osmium getid on relations is attempted, failure is reported not hidden)
+        run: |
+          if [ -s audit/out/profile/missing-relation-ids.txt ] && [ "$(grep -c . audit/out/profile/missing-relation-ids.txt)" -gt 0 ]; then
+            BBOX=$(python3 -c "import json;print(','.join(map(str,json.load(open('audit/layers/bbox.json'))['bbox'])))")
+            if osmium getid -r -i audit/out/profile/missing-relation-ids.txt audit/clip.osm.pbf -o audit/mini-rel.osm.pbf --overwrite; then
+              java -Xmx4g -jar tools/planetiler.jar --osm-path=audit/mini-rel.osm.pbf --output=audit/mini-rel.pmtiles --bounds="$BBOX" --maxzoom=14 --download --force --tmpdir=audit/pt-tmp2 2>&1 | tail -5
+            else
+              echo "osmium getid failed for relations (exit $?): relation parks stay NOT-TESTED" | tee -a "$GITHUB_STEP_SUMMARY"
+            fi
+          fi
+      - name: Compare profile output with the package
+        run: python scripts/street/profile_audit.py compare --mini audit/mini.pmtiles --mini-rel audit/mini-rel.pmtiles --package "$PKG" --out audit/out/profile
+      - name: The 3 relation ways missing from the extract (fetched from the OSM API)
+        run: python scripts/street/missing_ways_impact.py --pbf .map-data/iran-latest.osm.pbf --layers audit/layers --out audit/out/profile/missing-ways.json
+      - name: Stage 3 test summary (PASS / FAIL / NEEDS REVIEW)
+        run: |
+          python scripts/street/stage3_summary.py audit/out | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Publish (additive; nothing is deleted) to a pre-release and the evidence branch
+        if: always()
+        run: |
+          set -e
+          rm -f audit/out/profile/mini.osm.pbf
+          tar -C audit/out -czf profile-audit-src.tgz profile-src && rm -rf audit/out/profile-src
+          gh release create "profile-audit-${{ github.run_id }}" --prerelease --title "Profile and data-quality audit ${{ github.run_id }}" \
+            --notes "Informational audit of release $TAG; approves nothing." profile-audit-src.tgz 2>/dev/null || true
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          git fetch origin ci-boundary-reports 2>/dev/null && git checkout -B ci-boundary-reports FETCH_HEAD || { git checkout --orphan ci-boundary-reports; git rm -rf . >/dev/null 2>&1 || true; }
+          mkdir -p profile-audit-${{ github.run_id }} && cp -r audit/out/. profile-audit-${{ github.run_id }}/
+          cp profile-audit-src.tgz profile-audit-${{ github.run_id }}/
+          git add profile-audit-${{ github.run_id }} && git commit -qm "profile audit run ${{ github.run_id }}" && git push origin ci-boundary-reports

@@ -25,7 +25,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Category
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.MyLocation
@@ -37,6 +40,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -49,6 +53,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import ir.bushehrnavigator.data.OfflinePlace
+import ir.bushehrnavigator.data.PlaceCategories
 import ir.bushehrnavigator.map.pack.CoverageKind
 import ir.bushehrnavigator.map.pack.InstalledPackage
 import ir.bushehrnavigator.map.pack.MapPackageStatus
@@ -79,7 +85,11 @@ fun OfflineMapScreen(
     onOpenExplore: () -> Unit,
     onOpenMapSettings: () -> Unit,
     showGuidancePreview: Boolean,
-    onToggleGuidancePreview: () -> Unit
+    onToggleGuidancePreview: () -> Unit,
+    selectedPlace: OfflinePlace? = null,
+    isSelectedSaved: Boolean = false,
+    onToggleSelectedSaved: () -> Unit = {},
+    onClearSelected: () -> Unit = {}
 ) {
     val quality = LocalGlassQuality.current
     val context = LocalContext.current
@@ -95,6 +105,45 @@ fun OfflineMapScreen(
         status is MapPackageStatus.Damaged -> MapProblem.Damaged(status.issues.size)
         loadState is MapLoadState.Failed -> MapProblem.RenderFailed((loadState as MapLoadState.Failed).message)
         else -> null
+    }
+
+    // Debug builds only: `am start --ed dbg_lat .. --ed dbg_lon .. --ed dbg_zoom ..` frames a place for
+    // the emulator screenshots. Release builds ignore it.
+    val debuggable = remember { (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0 }
+    LaunchedEffect(loadState, mapPackage) {
+        val intent = (context as? android.app.Activity)?.intent
+        if (debuggable && mapPackage != null && loadState is MapLoadState.Ready && intent != null && intent.hasExtra("dbg_zoom")) {
+            val lat = intent.getDoubleExtra("dbg_lat", 0.0)
+            val lon = intent.getDoubleExtra("dbg_lon", 0.0)
+            val zoom = intent.getDoubleExtra("dbg_zoom", 0.0)
+            // A slow device can still be running the initial fit-to-package animation; keep jumping
+            // until the camera really stays where it was asked to be (the log below reports the truth).
+            for (attempt in 1..10) {
+                kotlinx.coroutines.delay(1500)
+                controller.jumpTo(lat, lon, zoom)
+                kotlinx.coroutines.delay(1500)
+                // debug builds only: shows in logcat why a jump did not stick (clamped by bounds / zoom limits?)
+                android.util.Log.i("BushehrDbg", "attempt $attempt " + controller.cameraDescription() + " wanted $lat,$lon,$zoom")
+                // The map surface re-applies the package's initial camera and style once the package appears
+                // after the first (no-package) style; require the camera to still be right 3 s later.
+                if (controller.cameraAt(lat, lon, zoom)) {
+                    kotlinx.coroutines.delay(3000)
+                    android.util.Log.i("BushehrDbg", "recheck $attempt " + controller.cameraDescription())
+                    if (controller.cameraAt(lat, lon, zoom)) break
+                }
+            }
+            kotlinx.coroutines.delay(1500) // let tiles for the final view draw before the "final" line
+            android.util.Log.i("BushehrDbg", "final " + controller.cameraDescription())
+        }
+    }
+
+    LaunchedEffect(selectedPlace, loadState) {
+        val place = selectedPlace
+        if (place?.latitude != null && place.longitude != null && loadState is MapLoadState.Ready) {
+            controller.showPlace(place.latitude, place.longitude)
+        } else if (place == null) {
+            controller.clearPlace()
+        }
     }
 
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
@@ -152,6 +201,15 @@ fun OfflineMapScreen(
                         )
                     }
                 }
+            }
+            if (selectedPlace != null) {
+                SelectedPlaceCard(
+                    place = selectedPlace,
+                    saved = isSelectedSaved,
+                    onToggleSaved = onToggleSelectedSaved,
+                    onClose = onClearSelected,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 8.dp)
+                )
             }
             Spacer(Modifier.height(10.dp))
             GlassSheet(
@@ -213,12 +271,47 @@ fun OfflineMapScreen(
 }
 
 @Composable
+private fun SelectedPlaceCard(
+    place: OfflinePlace,
+    saved: Boolean,
+    onToggleSaved: () -> Unit,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    GlassPanel(modifier) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(place.name, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    listOf(PlaceCategories.labelFa(place.categoryKey), place.city).filter { it.isNotBlank() }.joinToString(" · "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            GlassIconButton(
+                if (saved) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+                if (saved) "حذف از ذخیره‌ها" else "ذخیرهٔ مکان",
+                onToggleSaved
+            )
+            Spacer(Modifier.width(8.dp))
+            GlassIconButton(Icons.Default.Close, "بستن", onClose)
+        }
+    }
+}
+
+@Composable
 private fun SheetPeek(mapPackage: InstalledPackage?, status: MapPackageStatus?, onOpenSearch: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     val (title, subtitle) = when {
         mapPackage != null -> {
             val manifest = mapPackage.manifest
-            val coverage = if (manifest.coverageKind == CoverageKind.SAMPLE) "نمونهٔ آزمایشی، بدون جاده و مکان" else "پوشش استان"
+            val coverage = when {
+                manifest.coverageKind == CoverageKind.SAMPLE -> "نمونهٔ آزمایشی، بدون جاده و مکان"
+                manifest.readiness == ir.bushehrnavigator.map.pack.ProductionReadiness.READY -> "پوشش استان"
+                manifest.boundary.status == ir.bushehrnavigator.map.pack.BoundaryStatus.OPERATIONAL_OSM ->
+                    "پوشش استان · مرز عملیاتی OSM"
+                else -> "پوشش استان · مرز در انتظار تأیید GIS"
+            }
             (manifest.nameFa ?: manifest.name) to "نسخهٔ ${manifest.version} · داده ${manifest.dataDate} · $coverage"
         }
         status is MapPackageStatus.Damaged -> "بستهٔ نقشه آسیب دیده است" to "از تنظیمات بررسی یا دوباره نصب کنید"

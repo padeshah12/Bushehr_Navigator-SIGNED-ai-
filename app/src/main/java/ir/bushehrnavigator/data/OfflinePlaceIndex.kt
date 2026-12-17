@@ -15,7 +15,11 @@ data class OfflinePlace(
     val latitude: Double? = null,
     val longitude: Double? = null,
     val source: String = "",
-    val updatedAt: String = ""
+    val updatedAt: String = "",
+    /** OpenStreetMap object id ("n123", "w456", "r789"); the evidence trail of a record. Empty for hand-made test data. */
+    val osmId: String = "",
+    /** Raw category as imported, e.g. "amenity:pharmacy" or "place:village". */
+    val categoryKey: String = category
 )
 
 class OfflinePlaceIndex(context: Context) :
@@ -26,7 +30,7 @@ class OfflinePlaceIndex(context: Context) :
             """
             CREATE VIRTUAL TABLE $FTS_TABLE USING fts4(
                 name, normalized_name, aliases, category, city,
-                latitude, longitude, source, updated_at,
+                latitude, longitude, source, updated_at, osm_id, category_key,
                 tokenize=unicode61
             )
             """.trimIndent()
@@ -47,8 +51,8 @@ class OfflinePlaceIndex(context: Context) :
             val statement = db.compileStatement(
                 """
                 INSERT INTO $FTS_TABLE
-                (name, normalized_name, aliases, category, city, latitude, longitude, source, updated_at)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                (name, normalized_name, aliases, category, city, latitude, longitude, source, updated_at, osm_id, category_key)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """.trimIndent()
             )
             try {
@@ -73,6 +77,8 @@ class OfflinePlaceIndex(context: Context) :
                     else statement.bindDouble(7, place.longitude)
                     statement.bindString(8, place.source)
                     statement.bindString(9, place.updatedAt)
+                    statement.bindString(10, place.osmId)
+                    statement.bindString(11, place.categoryKey)
                     statement.executeInsert()
                 }
             } finally {
@@ -96,28 +102,63 @@ class OfflinePlaceIndex(context: Context) :
             "\"${token.replace("\"", "\"\"")}\"*"
         }
         val safeLimit = limit.coerceIn(1, MAX_LIMIT)
-        val results = mutableListOf<OfflinePlace>()
-        readableDatabase.rawQuery(
+        val wanted = normalizeForSearch(rawQuery)
+        val candidates = query(
             """
-            SELECT name, category, city, aliases, latitude, longitude, source, updated_at
-            FROM $FTS_TABLE
-            WHERE $FTS_TABLE MATCH ?
-            LIMIT ?
+            SELECT $COLUMNS FROM $FTS_TABLE WHERE $FTS_TABLE MATCH ? LIMIT ?
             """.trimIndent(),
-            arrayOf(matchExpression, safeLimit.toString())
-        ).use { cursor ->
+            arrayOf(matchExpression, CANDIDATES.toString())
+        )
+        // An FTS match has no useful order: settlements first, exact names before prefixes, shorter names first.
+        return candidates
+            .sortedWith(
+                compareBy<OfflinePlace>(
+                    { if (normalizeForSearch(it.name) == wanted) 0 else 1 },
+                    { categoryRank(it.categoryKey) },
+                    { it.name.length },
+                    { it.name }
+                )
+            )
+            .take(safeLimit)
+    }
+
+    /** All places whose raw category is one of [categoryKeys] (e.g. "amenity:pharmacy"), nearest-name order. */
+    fun searchCategory(categoryKeys: Collection<String>, limit: Int = MAX_LIMIT): List<OfflinePlace> {
+        if (categoryKeys.isEmpty()) return emptyList()
+        val marks = categoryKeys.joinToString(",") { "?" }
+        return query(
+            "SELECT $COLUMNS FROM $FTS_TABLE WHERE category_key IN ($marks) LIMIT ?",
+            (categoryKeys.toList() + limit.coerceIn(1, MAX_LIMIT).toString()).toTypedArray()
+        ).sortedBy { it.name }
+    }
+
+    /** Number of places per raw category key, used by Explore so that an empty category says so. */
+    fun countsByCategory(): Map<String, Int> {
+        val out = HashMap<String, Int>()
+        readableDatabase.rawQuery("SELECT category_key, COUNT(*) FROM $FTS_TABLE GROUP BY category_key", null).use { c ->
+            while (c.moveToNext()) out[c.getString(0)] = c.getInt(1)
+        }
+        return out
+    }
+
+    private fun query(sql: String, args: Array<String>): List<OfflinePlace> {
+        val results = mutableListOf<OfflinePlace>()
+        readableDatabase.rawQuery(sql, args).use { cursor ->
+            val lat = cursor.getColumnIndexOrThrow("latitude")
+            val lon = cursor.getColumnIndexOrThrow("longitude")
             while (cursor.moveToNext()) {
-                val latIndex = cursor.getColumnIndexOrThrow("latitude")
-                val lonIndex = cursor.getColumnIndexOrThrow("longitude")
+                val key = cursor.getString(cursor.getColumnIndexOrThrow("category_key")).orEmpty()
                 results += OfflinePlace(
                     name = cursor.getString(cursor.getColumnIndexOrThrow("name")),
                     category = cursor.getString(cursor.getColumnIndexOrThrow("category")),
                     city = cursor.getString(cursor.getColumnIndexOrThrow("city")).orEmpty(),
                     aliases = cursor.getString(cursor.getColumnIndexOrThrow("aliases")).orEmpty(),
-                    latitude = if (cursor.isNull(latIndex)) null else cursor.getDouble(latIndex),
-                    longitude = if (cursor.isNull(lonIndex)) null else cursor.getDouble(lonIndex),
+                    latitude = if (cursor.isNull(lat)) null else cursor.getDouble(lat),
+                    longitude = if (cursor.isNull(lon)) null else cursor.getDouble(lon),
                     source = cursor.getString(cursor.getColumnIndexOrThrow("source")).orEmpty(),
-                    updatedAt = cursor.getString(cursor.getColumnIndexOrThrow("updated_at")).orEmpty()
+                    updatedAt = cursor.getString(cursor.getColumnIndexOrThrow("updated_at")).orEmpty(),
+                    osmId = cursor.getString(cursor.getColumnIndexOrThrow("osm_id")).orEmpty(),
+                    categoryKey = key
                 )
             }
         }
@@ -131,10 +172,24 @@ class OfflinePlaceIndex(context: Context) :
 
     companion object {
         private const val DATABASE_NAME = "bushehr_places.db"
-        private const val DATABASE_VERSION = 1
+        private const val DATABASE_VERSION = 2
         private const val FTS_TABLE = "places_fts"
         private const val DEFAULT_LIMIT = 30
         private const val MAX_LIMIT = 100
+        private const val CANDIDATES = 600
+        private const val COLUMNS =
+            "name, category, city, aliases, latitude, longitude, source, updated_at, osm_id, category_key"
+
+        /** Lower is shown first: cities and towns, then villages, then everything else, roads last. */
+        internal fun categoryRank(key: String): Int = when {
+            key == "place:city" -> 0
+            key == "place:town" -> 1
+            key == "place:village" -> 2
+            key == "place:hamlet" -> 3
+            key.startsWith("place:") -> 4
+            key == "road" -> 9
+            else -> 5
+        }
 
         /** Normalize common Persian/Arabic spelling variants before indexing or querying. */
         internal fun normalizeForSearch(value: String): String {

@@ -66,6 +66,11 @@ fun OfflineMapsPanel(mapPackages: MapPackageManager, modifier: Modifier = Modifi
 
         Spacer(Modifier.height(6.dp))
         Column(verticalArrangement = Arrangement.spacedBy(0.dp)) {
+            if (mapPackages.streetAvailable) {
+                TextButton(onClick = { scope.launch { mapPackages.installBundledStreet() } }, enabled = !busy) {
+                    Text(if (status is MapPackageStatus.Ready) "نصب مجدد بستهٔ نقشهٔ بوشهر" else "نصب بستهٔ نقشهٔ بوشهر")
+                }
+            }
             if (mapPackages.sampleAvailable) {
                 TextButton(onClick = { scope.launch { mapPackages.installSample() } }, enabled = !busy) {
                     Text(if (status is MapPackageStatus.Ready) "نصب مجدد بستهٔ نمونه (آزمایشی)" else "نصب بستهٔ نمونه (آزمایشی)")
@@ -100,6 +105,7 @@ private fun PackageDetails(pkg: InstalledPackage) {
         "مرز استان",
         when (manifest.boundary.status) {
             BoundaryStatus.UNAPPROVED_CANDIDATE -> "تأییدنشده؛ در انتظار بررسی GIS"
+            BoundaryStatus.OPERATIONAL_OSM -> "مرز عملیاتی بر پایهٔ OpenStreetMap؛ رسمی یا حقوقی نیست"
             BoundaryStatus.APPROVED -> "تأییدشده"
         }
     )
@@ -112,7 +118,7 @@ private fun PackageDetails(pkg: InstalledPackage) {
             ProductionReadiness.LICENSE_UNREVIEWED -> "نه؛ مجوز بازبینی نشده"
         }
     )
-    InfoLine("مجوز و انتساب", "${manifest.license.dataLicense} · ${manifest.license.attribution}")
+    InfoLine("مجوز و انتساب", "${manifest.license.dataLicense} · ${manifest.license.attribution} · openstreetmap.org/copyright")
     InfoLine("حجم نقشه", formatSize(manifest.tiles.sizeBytes))
     InfoLine(
         "لایه‌های جست‌وجو و مسیریابی",
