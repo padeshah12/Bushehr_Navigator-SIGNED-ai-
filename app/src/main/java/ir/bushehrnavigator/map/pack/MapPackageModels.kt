@@ -146,6 +146,9 @@ enum class ProductionReadiness { READY, SAMPLE_ONLY, BOUNDARY_UNAPPROVED, LICENS
 data class InstalledPackage(val manifest: MapPackageManifest, val directory: File) {
     val tilesFile: File get() = File(directory, manifest.tiles.file)
     fun styleFile(theme: MapTheme): File = File(directory, manifest.style(theme).file)
+
+    /** The places.jsonl of the package, or null when the package carries no places layer. */
+    val placesFile: File? get() = manifest.layers.places.takeIf { it.included }?.file?.let { File(directory, it) }
 }
 
 enum class IssueCode {

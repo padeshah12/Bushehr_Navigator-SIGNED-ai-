@@ -25,7 +25,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Bookmark
+import androidx.compose.material.icons.filled.BookmarkBorder
 import androidx.compose.material.icons.filled.Category
+import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Explore
 import androidx.compose.material.icons.filled.Map
 import androidx.compose.material.icons.filled.MyLocation
@@ -50,6 +53,8 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import ir.bushehrnavigator.data.OfflinePlace
+import ir.bushehrnavigator.data.PlaceCategories
 import ir.bushehrnavigator.map.pack.CoverageKind
 import ir.bushehrnavigator.map.pack.InstalledPackage
 import ir.bushehrnavigator.map.pack.MapPackageStatus
@@ -80,7 +85,11 @@ fun OfflineMapScreen(
     onOpenExplore: () -> Unit,
     onOpenMapSettings: () -> Unit,
     showGuidancePreview: Boolean,
-    onToggleGuidancePreview: () -> Unit
+    onToggleGuidancePreview: () -> Unit,
+    selectedPlace: OfflinePlace? = null,
+    isSelectedSaved: Boolean = false,
+    onToggleSelectedSaved: () -> Unit = {},
+    onClearSelected: () -> Unit = {}
 ) {
     val quality = LocalGlassQuality.current
     val context = LocalContext.current
@@ -125,6 +134,15 @@ fun OfflineMapScreen(
             }
             kotlinx.coroutines.delay(1500) // let tiles for the final view draw before the "final" line
             android.util.Log.i("BushehrDbg", "final " + controller.cameraDescription())
+        }
+    }
+
+    LaunchedEffect(selectedPlace, loadState) {
+        val place = selectedPlace
+        if (place?.latitude != null && place.longitude != null && loadState is MapLoadState.Ready) {
+            controller.showPlace(place.latitude, place.longitude)
+        } else if (place == null) {
+            controller.clearPlace()
         }
     }
 
@@ -184,6 +202,15 @@ fun OfflineMapScreen(
                     }
                 }
             }
+            if (selectedPlace != null) {
+                SelectedPlaceCard(
+                    place = selectedPlace,
+                    saved = isSelectedSaved,
+                    onToggleSaved = onToggleSelectedSaved,
+                    onClose = onClearSelected,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 8.dp)
+                )
+            }
             Spacer(Modifier.height(10.dp))
             GlassSheet(
                 expanded = sheetExpanded,
@@ -239,6 +266,35 @@ fun OfflineMapScreen(
                 distanceValue = "—",
                 modifier = Modifier.fillMaxWidth()
             )
+        }
+    }
+}
+
+@Composable
+private fun SelectedPlaceCard(
+    place: OfflinePlace,
+    saved: Boolean,
+    onToggleSaved: () -> Unit,
+    onClose: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    GlassPanel(modifier) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f)) {
+                Text(place.name, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
+                Text(
+                    listOf(PlaceCategories.labelFa(place.categoryKey), place.city).filter { it.isNotBlank() }.joinToString(" · "),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+            }
+            GlassIconButton(
+                if (saved) Icons.Default.Bookmark else Icons.Default.BookmarkBorder,
+                if (saved) "حذف از ذخیره‌ها" else "ذخیرهٔ مکان",
+                onToggleSaved
+            )
+            Spacer(Modifier.width(8.dp))
+            GlassIconButton(Icons.Default.Close, "بستن", onClose)
         }
     }
 }

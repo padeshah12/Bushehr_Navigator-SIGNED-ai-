@@ -19,6 +19,12 @@ import org.maplibre.android.location.modes.CameraMode
 import org.maplibre.android.location.modes.RenderMode
 import org.maplibre.android.maps.MapLibreMap
 import org.maplibre.android.maps.Style
+import org.maplibre.android.style.layers.CircleLayer
+import org.maplibre.android.style.layers.PropertyFactory
+import org.maplibre.android.style.sources.GeoJsonSource
+import org.maplibre.geojson.Feature
+import org.maplibre.geojson.FeatureCollection
+import org.maplibre.geojson.Point
 
 enum class LocationStatus { OFF, TRACKING, PERMISSION_DENIED, UNAVAILABLE }
 
@@ -38,6 +44,7 @@ class MapController {
     private var attachedMap: MapLibreMap? = null
     private var fitBounds: LatLngBounds? = null
     private var locationWanted = false
+    private var selectedPoint: LatLng? = null
 
     var bearing by mutableDoubleStateOf(0.0)
         private set
@@ -97,6 +104,44 @@ class MapController {
         return Math.abs(t.latitude - latitude) < 1e-3 && Math.abs(t.longitude - longitude) < 1e-3 && Math.abs(c.zoom - zoom) < 0.05
     }
 
+    /** Marks a place on the map and moves the camera to it (the marker survives a style reload). */
+    fun showPlace(latitude: Double, longitude: Double, zoom: Double = PLACE_ZOOM) {
+        val point = LatLng(latitude, longitude)
+        selectedPoint = point
+        val current = map ?: return
+        applySelected(current.style)
+        current.animateCamera(CameraUpdateFactory.newLatLngZoom(point, zoom))
+    }
+
+    fun clearPlace() {
+        selectedPoint = null
+        applySelected(map?.style)
+    }
+
+    private fun applySelected(style: Style?) {
+        style ?: return
+        val point = selectedPoint
+        val data = if (point == null) {
+            FeatureCollection.fromFeatures(emptyList<Feature>())
+        } else {
+            FeatureCollection.fromFeature(Feature.fromGeometry(Point.fromLngLat(point.longitude, point.latitude)))
+        }
+        val source = style.getSourceAs<GeoJsonSource>(SELECTED_SOURCE)
+        if (source == null) {
+            style.addSource(GeoJsonSource(SELECTED_SOURCE, data))
+            style.addLayer(
+                CircleLayer(SELECTED_LAYER, SELECTED_SOURCE).withProperties(
+                    PropertyFactory.circleRadius(9f),
+                    PropertyFactory.circleColor("#E53935"),
+                    PropertyFactory.circleStrokeColor("#FFFFFF"),
+                    PropertyFactory.circleStrokeWidth(3f)
+                )
+            )
+        } else {
+            source.setGeoJson(data)
+        }
+    }
+
     /** Frames the whole package area. */
     fun fitPackage() {
         val bounds = fitBounds ?: return
@@ -122,6 +167,7 @@ class MapController {
 
     /** The style was replaced (theme change or new package); restore the location layer. */
     internal fun onStyleLoaded(context: Context, style: Style) {
+        applySelected(style)
         val current = map ?: return
         if (locationWanted && hasLocationPermission(context)) {
             locationStatus = if (activateLocation(context, current, style)) LocationStatus.TRACKING else LocationStatus.UNAVAILABLE
@@ -150,5 +196,8 @@ class MapController {
 
     private companion object {
         const val FIT_PADDING_PX = 64
+        const val PLACE_ZOOM = 15.0
+        const val SELECTED_SOURCE = "selected-place"
+        const val SELECTED_LAYER = "selected-place-marker"
     }
 }
