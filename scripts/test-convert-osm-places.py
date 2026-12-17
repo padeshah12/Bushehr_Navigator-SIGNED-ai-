@@ -42,6 +42,12 @@ def main():
         feature({"type": "Point", "coordinates": [50.6, 28.6]}, {
             "place": "village", "name": "روستای آزمایش",
         }) | {"id": "n42"},
+        feature({"type": "Polygon", "coordinates": [[[50.9, 28.9], [51.0, 28.9], [51.0, 29.0], [50.9, 29.0], [50.9, 28.9]]]}, {
+            "place": "village", "name": "روستای مساحتی",
+        }) | {"id": "a1000"},
+        feature({"type": "Point", "coordinates": [50.7, 28.7]}, {
+            "name": "سه راه آزمایش", "barrier": "gate",
+        }) | {"id": "n7"},
         feature({"type": "LineString", "coordinates": [[50.2, 27.2], [50.8, 27.8]]}, {
             "name": "خیابان آزمایش", "highway": "residential",
         }),
@@ -62,7 +68,10 @@ def main():
         ], check=True, capture_output=True, text=True)
         records = [json.loads(line) for line in output_path.read_text(encoding="utf-8").splitlines()]
 
-    assert len(records) == 3, records
+    assert len(records) == 5, records
+    areas = next(row for row in records if row["name"] == "روستای مساحتی")
+    assert areas["osmId"] == "w500", areas
+    assert next(row for row in records if row["name"] == "سه راه آزمایش")["category"] == "other"
     village = next(row for row in records if row["category"] == "place:village")
     assert village["name"] == "روستای آزمایش" and village["osmId"] == "n42" and village["nameKey"] == "name", village
     school = next(row for row in records if row["category"] == "amenity:school")

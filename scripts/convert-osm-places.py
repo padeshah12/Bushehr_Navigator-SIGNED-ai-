@@ -64,7 +64,17 @@ def classify(tags: dict[str, Any]) -> str:
         value = tags.get(key)
         if isinstance(value, str) and value.strip():
             return fixed or f"{key}:{value.strip()}"
-    return "place"
+    # named object kept only because it is part of a filtered way (a named junction, gate, ...): no real category
+    return "other"
+
+
+def osm_object_id(raw: Any) -> str:
+    """osmium's type_id is n<id>, w<id>, r<id> or a<area id>; areas come from ways (even) or relations (odd)."""
+    text = str(raw or "")
+    if text[:1] == "a" and text[1:].isdigit():
+        number = int(text[1:])
+        return f"w{number // 2}" if number % 2 == 0 else f"r{number // 2}"
+    return text
 
 
 def iter_features(path: Path) -> Iterator[dict[str, Any]]:
@@ -164,7 +174,7 @@ def main() -> int:
                 "longitude": round(point.x, 7),
                 "source": source,
                 "updatedAt": updated_at,
-                "osmId": str(feature.get("id", "")),
+                "osmId": osm_object_id(feature.get("id", "")),
                 "nameKey": name_source(tags, keys),
             }
             out.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")

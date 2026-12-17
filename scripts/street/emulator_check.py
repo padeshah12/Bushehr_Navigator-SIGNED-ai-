@@ -127,8 +127,10 @@ def alive():
     return bool(sh("pidof", PKG).strip())
 
 
-def start(lat=None, lon=None, zoom=None):
+def start(lat=None, lon=None, zoom=None, query=None):
     cmd = ["am", "start", "-W", "-n", f"{PKG}/.MainActivity"]
+    if query is not None:
+        cmd += ["--es", "dbg_query", query]
     if zoom is not None:
         cmd += ["--ed", "dbg_lat", str(lat), "--ed", "dbg_lon", str(lon), "--ed", "dbg_zoom", str(zoom)]
     return sh(*cmd)
@@ -415,48 +417,97 @@ n_small = sum(len(v) for v in small.values())
 results["stage4"]["touch_targets_below_48dp_total"] = n_small
 print("touch targets below 48dp (INFO, not failed):", small, flush=True)
 
-# search tab: type a query (ASCII only: adb cannot type Persian), record what the app really does
-tap_label("جست‌وجو")
-time.sleep(3)
-field = [x for x in nodes() if x["clickable"] and x["t"] > h_px * 0.1 and x["b"] < h_px * 0.4]
-if field:
-    adb("shell", "input", "tap", str((field[0]["l"] + field[0]["r"]) // 2), str((field[0]["t"] + field[0]["b"]) // 2))
-    time.sleep(1)
-adb("shell", "input", "text", "Bushehr")
-time.sleep(3)
-shot("41-search-typed-offline")
-st = texts()
-no_result = any("نتیجه‌ای پیدا نشد" in t for t in st)
-has_query = any("Bushehr" in t for t in st)
-results["stage4"]["search_offline"] = {"query": "Bushehr", "typed_in_field": has_query, "no_results_message": no_result,
-                                       "texts": sorted(t for t in st if t)[:20],
-                                       "status": "NOT IMPLEMENTED: the place index is never filled with real data; the app itself says so"}
-check("stage4 search: typing works and the app stays alive", has_query and alive(), "emulator, offline")
-print("SEARCH finds real places:", not no_result, flush=True)
-# state across tabs: the query must survive a tab round trip. The on-screen keyboard covers the tab bar,
-# so it is hidden first (BACK only when the IME is really shown, otherwise BACK would leave the app).
-def hide_ime():
-    if "mInputShown=true" in sh("dumpsys", "input_method"):
-        adb("shell", "input", "keyevent", "4")
-        time.sleep(2)
-    return "mInputShown=true" not in sh("dumpsys", "input_method")
+# ---- real place search (debug hook passes the Persian query because adb cannot type Persian)
+def has_text(sub, among=None):
+    return any(sub in t for t in (among if among is not None else texts()))
 
 
-check("stage4 keyboard can be dismissed", hide_ime(), "emulator")
-tapped_map = tap_label("نقشه"); time.sleep(3)
-on_map = any(PACKAGE_NAME_FA in t for t in texts())
-check("stage4 tab bar works after the keyboard: map tab reached", tapped_map and on_map, "emulator")
-tapped_search = tap_label("جست‌وجو"); time.sleep(3)
-st2 = texts()
-check("stage4 search query survives switching tabs", tapped_search and any("Bushehr" in t for t in st2) and alive(), "emulator")
-hide_ime()
-tapped_saved = tap_label("ذخیره‌ها"); time.sleep(3)
-st3 = texts()
-check("stage4 saved tab reached and differs from the search screen",
-      tapped_saved and not any("نتیجه‌ای پیدا نشد" in t for t in st3), "emulator")
-shot("42-saved-empty")
-results["stage4"]["saved_tab"] = {"texts": sorted(t for t in st3 if t)[:15],
-                                  "status": "cannot be exercised end to end: saving needs a search result and search has no data"}
+def tap_text_containing(sub):
+    for n in tree().iter("node"):
+        t = n.attrib.get("text", "") + n.attrib.get("content-desc", "")
+        if sub in t:
+            m = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.attrib.get("bounds", ""))
+            if m:
+                l, t_, r, b = map(int, m.groups())
+                adb("shell", "input", "tap", str((l + r) // 2), str((t_ + b) // 2))
+                return True
+    return False
+
+
+def result_texts():
+    """Texts on screen except the search field itself (its text is the typed query, not a result)."""
+    out = set()
+    for n in tree().iter("node"):
+        if n.attrib.get("class", "").endswith("EditText"):
+            continue
+        out.update(x for x in (n.attrib.get("text", ""), n.attrib.get("content-desc", "")) if x)
+    return sorted(out)
+
+
+search = {}
+results["places"] = search
+QUERIES = [
+    ("بوشهر", ["شهر"], "city"),
+    ("برازجان", ["شهر"], "city"),
+    ("عسلویه", ["شهر"], "town"),
+    ("کنگان", [], "settlement"),
+    ("گناوه", [], "settlement"),
+    ("خارک", [], "island/town"),
+    ("خورموج", ["شهر"], "town"),
+    ("داروخانه", ["داروخانه"], "category word"),
+    ("بیمارستان", ["بیمارستان"], "category word"),
+    ("Bushehr", [], "English alias"),
+]
+for query, must, kind in QUERIES:
+    sh("am", "force-stop", PKG)
+    start(query=query)
+    time.sleep(14)
+    shot("43-search-" + str(QUERIES.index((query, must, kind))))
+    got = result_texts()
+    typed = any(n.attrib.get("text", "") == query for n in tree().iter("node"))
+    none = any("نتیجه‌ای پیدا نشد" in t for t in got)
+    n_cards = sum(1 for t in got if re.search(r"(شهر|روستا|آبادی|داروخانه|بیمارستان|مکان|جاده|محله|جزیره)", t)
+                  and "نام شهر، روستا" not in t and "جست‌وجو" not in t)
+    search[query] = {"kind": kind, "query_visible": typed, "no_results_message": none, "texts": got[:25]}
+    check(f"places: search '{query}' ({kind}) returns results offline", typed and not none and n_cards > 0, f"{n_cards} result lines")
+
+# open a result on the map, save it from the card, restart, and find it again in Saved
+sh("am", "force-stop", PKG)
+start(query="برازجان")
+time.sleep(14)
+tap_text_containing("شهر")  # the category line of the first result row (the typed query sits in the field)
+time.sleep(5)
+shot("44-place-on-map")
+on_map_card = has_text("ذخیرهٔ مکان") or has_text("حذف از ذخیره‌ها")
+check("places: tapping a result opens it on the map with a place card", on_map_card, "card has the save button")
+tap_label("ذخیرهٔ مکان")
+time.sleep(2)
+check("places: the card shows the place as saved afterwards", has_text("حذف از ذخیره‌ها"), "")
+sh("am", "force-stop", PKG)
+start()
+time.sleep(14)
+tap_label("ذخیره‌ها")
+time.sleep(3)
+shot("45-saved-after-restart")
+sv = sorted(t for t in texts() if t)
+search["saved_after_restart"] = sv[:20]
+check("places: the saved place is still there after a restart", has_text("برازجان", sv) and not has_text("هنوز مکانی ذخیره نکرده‌ای", sv), "")
+tap_text_containing("برازجان")
+time.sleep(5)
+shot("46-saved-opens-on-map")
+check("places: a saved place opens on the map again", has_text("حذف از ذخیره‌ها") or has_text("ذخیرهٔ مکان"), "")
+
+# Explore: counts must be real, and a category must list real places
+tap_label("اکتشاف")
+time.sleep(3)
+shot("47-explore")
+ex = sorted(t for t in texts() if t)
+search["explore_texts"] = ex[:40]
+check("places: Explore shows Persian categories with real counts", has_text("داروخانه", ex) and not has_text("در حال آماده‌سازی", ex), "")
+tap_text_containing("داروخانه")
+time.sleep(4)
+shot("48-explore-pharmacy")
+check("places: an Explore category lists real places", has_text("اکتشاف: داروخانه") and not has_text("نتیجه‌ای پیدا نشد"), "")
 
 # repeated cold starts (emulator, software rendering)
 starts = []

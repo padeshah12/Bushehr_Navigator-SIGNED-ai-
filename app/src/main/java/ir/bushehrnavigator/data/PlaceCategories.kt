@@ -46,7 +46,7 @@ object PlaceCategories {
 
     private val labels = mapOf(
         "place:city" to "شهر", "place:town" to "شهر کوچک", "place:village" to "روستا", "place:hamlet" to "آبادی",
-        "place:suburb" to "محله", "place:island" to "جزیره", "place:neighbourhood" to "محله", "road" to "جاده یا خیابان"
+        "place:suburb" to "محله", "place:island" to "جزیره", "place:neighbourhood" to "محله", "road" to "جاده یا خیابان", "other" to "مکان"
     )
 
     /** Persian label for a raw category key; falls back to the Explore title that contains it, then the raw key. */

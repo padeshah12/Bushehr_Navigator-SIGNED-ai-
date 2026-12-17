@@ -150,6 +150,7 @@ jobs:
           key: iran-pbf-49403189948
       - name: Place index (search/saved/explore records from the same snapshot and operational boundary)
         run: |
+          set -euo pipefail
           sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
           mkdir -p dist/report
           bash scripts/street/build_places.sh 2>&1 | tee dist/report/places-build.log

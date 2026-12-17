@@ -81,7 +81,9 @@ def main():
         problems.append(f"{len(mismatches)} settlement records failed the provenance check")
     found = {}
     for name in EXPECTED:
-        hits = [r for r in rows if r["name"] == name or name in r["aliases"].split(" | ")]
+        # exact name, an alias, or the word inside a longer real name ("بندر کنگان", "شهر بوشهر"); settlements only
+        hits = [r for r in rows if r["category"] in SETTLEMENT + ("place:island", "place:suburb") and
+                (r["name"] == name or name in r["aliases"].split(" | ") or name in r["name"].split())]
         found[name] = [(h["osmId"], h["category"]) for h in hits[:3]]
     res = {"records": len(rows), "by_category": dict(cats.most_common()), "settlements": len(sett),
            "settlements_verified_against_source": verified, "mismatches": mismatches[:50],
