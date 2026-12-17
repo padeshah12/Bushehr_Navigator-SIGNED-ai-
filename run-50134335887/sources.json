@@ -1,0 +1,25 @@
+{
+  "retrieved_utc": "2026-12-17T19:08:12.113614+00:00",
+  "ocha": {
+    "dataset_id": "247b4026-79ff-4b16-95b9-0f366792d2cc",
+    "dataset_title": "Iran (Islamic Republic of) - Subnational Administrative Boundaries",
+    "metadata_modified": "2026-12-09T18:06:29.109707",
+    "license_id": "cc-by-igo",
+    "license_title": "Creative Commons Attribution for Intergovernmental Organisations (CC BY-IGO)",
+    "license_url": "http://creativecommons.org/licenses/by/3.0/igo/legalcode",
+    "resource_name": "irn_admin_boundaries.geojson.zip",
+    "resource_id": "39187486-8e86-44f7-b209-27a93b42c914",
+    "resource_format": "GeoJSON",
+    "resource_url": "https://data.humdata.org/dataset/247b4026-79ff-4b16-95b9-0f366792d2cc/resource/39187486-8e86-44f7-b209-27a93b42c914/download/irn_admin_boundaries.geojson.zip",
+    "download_sha256": "23f623a6efca250871e89b70107c6c2b9e7841284d53bf3925edbeb13ead16e8",
+    "note": "Review the current source license and attribution terms before redistribution."
+  },
+  "osm": {
+    "relation_id": 269575,
+    "source_url": "https://www.openstreetmap.org/relation/269575",
+    "license": "Open Database License 1.0 (ODbL)",
+    "attribution": "© OpenStreetMap contributors",
+    "candidate_path": "data/boundaries/bushehr-osm-admin4.geojson",
+    "candidate_sha256": "72fd456935cfda410165a5a38945226b445d33d3b2c145e7b8bd0c207b964e05"
+  }
+}
