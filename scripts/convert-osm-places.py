@@ -24,7 +24,8 @@ NAME_KEYS = (
 )
 # A settlement name must come from a real name tag, never from brand/operator fallbacks.
 PLACE_NAME_KEYS = ("name:fa", "name", "name:en", "official_name")
-CITY_KEYS = ("addr:city", "addr:town", "addr:village", "is_in:city", "is_in")
+# is_in is free text such as "bushehr province iran": not a city, so it is not used
+CITY_KEYS = ("addr:city", "addr:town", "addr:village", "is_in:city")
 
 CATEGORY_RULES = (
     ("place", None),

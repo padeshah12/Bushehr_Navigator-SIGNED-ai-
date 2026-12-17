@@ -501,6 +501,8 @@ check("places: a saved place opens on the map again", has_text("حذف از ذخ
 tap_label("اکتشاف")
 time.sleep(3)
 shot("47-explore")
+adb("shell", "input", "swipe", "540", "1700", "540", "500", "400")  # the pharmacy row is below the first screen
+time.sleep(2)
 ex = sorted(t for t in texts() if t)
 search["explore_texts"] = ex[:40]
 check("places: Explore shows Persian categories with real counts", has_text("داروخانه", ex) and not has_text("در حال آماده‌سازی", ex), "")

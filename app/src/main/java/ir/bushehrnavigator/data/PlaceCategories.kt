@@ -51,5 +51,15 @@ object PlaceCategories {
 
     /** Persian label for a raw category key; falls back to the Explore title that contains it, then the raw key. */
     fun labelFa(key: String): String =
-        labels[key] ?: groups.flatMap { it.items }.firstOrNull { key in it.keys }?.titleFa ?: key
+        labels[key]
+            ?: groups.flatMap { it.items }.firstOrNull { key in it.keys }?.titleFa
+            ?: prefixLabels[key.substringBefore(':')]
+            ?: "مکان"
+
+    // Never show a raw English tag to the user: an unlisted category falls back to its family.
+    private val prefixLabels = mapOf(
+        "place" to "محل", "amenity" to "خدمات", "shop" to "فروشگاه", "tourism" to "گردشگری", "leisure" to "تفریح",
+        "office" to "اداره و دفتر", "craft" to "کارگاه", "aeroway" to "فرودگاه", "railway" to "راه‌آهن",
+        "emergency" to "اورژانس", "healthcare" to "درمانی", "public_transport" to "حمل‌ونقل"
+    )
 }

@@ -158,6 +158,8 @@ private fun BushehrNavigatorApp(darkMode: Boolean, onDarkModeChange: (Boolean) -
                 placeCount = PlaceImport.ensureImported(context, index, readyPackage)
                 categoryCounts = index.countsByCategory()
             }
+        } catch (cancelled: kotlin.coroutines.cancellation.CancellationException) {
+            throw cancelled
         } catch (error: Exception) {
             placeCount = 0
             searchError = error.localizedMessage ?: "خطا در خواندن مکان‌های بسته"
@@ -174,6 +176,8 @@ private fun BushehrNavigatorApp(darkMode: Boolean, onDarkModeChange: (Boolean) -
                     if (item != null && query.isBlank()) index.searchCategory(item.keys) else index.search(query)
                 }
                 searchError = null
+            } catch (cancelled: kotlin.coroutines.cancellation.CancellationException) {
+                throw cancelled // a newer query replaced this one: not an error to show
             } catch (error: Exception) {
                 results = emptyList()
                 searchError = error.localizedMessage ?: "خطا در جست‌وجوی آفلاین"
