@@ -15,6 +15,8 @@ on:
       - 'scripts/street/**'
       - 'scripts/download-iran-osm.sh'
       - 'scripts/fetch-boundary-sources.py'
+      - 'scripts/convert-osm-places.py'
+      - 'scripts/test-convert-osm-places.py'
       - 'docs/baselines/**'
       - 'app/**'
       - '.github/workflows/street-package.yml'
@@ -138,6 +140,21 @@ jobs:
           key: ${{ steps.glyph-cache.outputs.cache-primary-key }}
 
       # ------------------------------------------------- styles + package + checks
+      - name: Restore the audited Geofabrik snapshot for the place index (used only if the tile step did not already provide it)
+        if: hashFiles('.map-data/iran-latest.osm.pbf') == ''
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .map-data/iran-latest.osm.pbf
+            .map-data/iran-latest.osm.pbf.md5
+          key: iran-pbf-49403189948
+      - name: Place index (search/saved/explore records from the same snapshot and operational boundary)
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          mkdir -p dist/report
+          bash scripts/street/build_places.sh 2>&1 | tee dist/report/places-build.log
+          cp dist/places/places-report.md dist/places/places-report.json dist/places/convert.log dist/report/
+          cat dist/places/places-report.md >> "$GITHUB_STEP_SUMMARY"
       - name: Styles, package, verification report
         run: |
           python3 scripts/street/build_styles.py --out dist/styles --maxzoom "$MAXZOOM" --clip .map-data/tiles-cache/boundary/boundary-clip.geojson
@@ -151,7 +168,7 @@ jobs:
           Path('dist/provenance.json').write_text(json.dumps(d, indent=2, ensure_ascii=False))
           PY
           python3 scripts/street/assemble_package.py --tiles .map-data/tiles-cache/bushehr.pmtiles \
-            --styles dist/styles --glyphs .map-data/glyphs --provenance dist/provenance.json --out dist/package
+            --styles dist/styles --glyphs .map-data/glyphs --provenance dist/provenance.json --places dist/places/places.jsonl --out dist/package
           set +e
           python3 scripts/street/verify_package.py dist/package/bushehr-street --report dist/report/package-report
           echo "VERIFY_RC=$?" >> "$GITHUB_ENV"
@@ -234,7 +251,7 @@ jobs:
         run: |
           cd dist/package && zip -qr ../bushehr-street-package.zip bushehr-street && cd ../..
           cp app/build/outputs/apk/debug/app-debug.apk dist/bushehr-navigator-street-debug.apk
-          FILES="dist/bushehr-navigator-street-debug.apk dist/bushehr-street-package.zip dist/report/package-report.md dist/report/package-report.json dist/report/coverage-report.md dist/report/coverage-report.json dist/report/osm-boundary-269575.geojson dist/report/boundary-core.geojson dist/report/boundary-meta.json dist/report/boundary-report.md dist/report/boundary-clip-report.md dist/report/boundary-clip-report.json dist/report/old-vs-new.md"
+          FILES="dist/bushehr-navigator-street-debug.apk dist/bushehr-street-package.zip dist/report/package-report.md dist/report/package-report.json dist/report/coverage-report.md dist/report/coverage-report.json dist/report/osm-boundary-269575.geojson dist/report/boundary-core.geojson dist/report/boundary-meta.json dist/report/boundary-report.md dist/report/boundary-clip-report.md dist/report/boundary-clip-report.json dist/report/old-vs-new.md dist/report/places-report.md dist/report/places-report.json"
           [ -f dist/report/osm-land-part.geojson ] && FILES="$FILES dist/report/osm-land-part.geojson"
           ok=0
           # Hypothesis (matches 6 of 6 failed and 3 of 3 successful earlier runs, not yet proven): `--target <sha>` returns HTTP 403 when the

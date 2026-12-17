@@ -36,6 +36,12 @@ def main():
         feature({"type": "Point", "coordinates": [53, 30]}, {
             "name": "Outside POI", "amenity": "cafe",
         }),
+        feature({"type": "Point", "coordinates": [50.5, 28.5]}, {
+            "place": "village", "brand": "Only A Brand",
+        }),
+        feature({"type": "Point", "coordinates": [50.6, 28.6]}, {
+            "place": "village", "name": "روستای آزمایش",
+        }) | {"id": "n42"},
         feature({"type": "LineString", "coordinates": [[50.2, 27.2], [50.8, 27.8]]}, {
             "name": "خیابان آزمایش", "highway": "residential",
         }),
@@ -56,7 +62,9 @@ def main():
         ], check=True, capture_output=True, text=True)
         records = [json.loads(line) for line in output_path.read_text(encoding="utf-8").splitlines()]
 
-    assert len(records) == 2, records
+    assert len(records) == 3, records
+    village = next(row for row in records if row["category"] == "place:village")
+    assert village["name"] == "روستای آزمایش" and village["osmId"] == "n42" and village["nameKey"] == "name", village
     school = next(row for row in records if row["category"] == "amenity:school")
     assert school["name"] == "مدرسه برازجان", school
     assert "Borazjan School" in school["aliases"], school

@@ -22,10 +22,12 @@ NAME_KEYS = (
     "name:fa", "name", "name:en", "official_name", "short_name",
     "alt_name", "loc_name", "old_name", "int_name", "brand", "operator",
 )
+# A settlement name must come from a real name tag, never from brand/operator fallbacks.
+PLACE_NAME_KEYS = ("name:fa", "name", "name:en", "official_name")
 CITY_KEYS = ("addr:city", "addr:town", "addr:village", "is_in:city", "is_in")
 
 CATEGORY_RULES = (
-    ("place", "settlement"),
+    ("place", None),
     ("amenity", None),
     ("shop", "shop"),
     ("tourism", None),
@@ -46,6 +48,14 @@ def first_nonempty(tags: dict[str, Any], keys: tuple[str, ...]) -> str:
         value = tags.get(key)
         if isinstance(value, str) and value.strip():
             return value.strip()
+    return ""
+
+
+def name_source(tags: dict[str, Any], keys: tuple[str, ...]) -> str:
+    for key in keys:
+        value = tags.get(key)
+        if isinstance(value, str) and value.strip():
+            return key
     return ""
 
 
@@ -102,7 +112,8 @@ def main() -> int:
     with args.output.open("w", encoding="utf-8", newline="\n") as out:
         for feature in iter_features(args.input):
             tags = feature.get("properties") or {}
-            name = first_nonempty(tags, NAME_KEYS)
+            keys = PLACE_NAME_KEYS if tags.get("place") else NAME_KEYS
+            name = first_nonempty(tags, keys)
             if not name:
                 counts["skipped_unnamed"] += 1
                 continue
@@ -127,7 +138,11 @@ def main() -> int:
                 continue
 
             category = classify(tags)
-            key = (name.casefold(), category, round(point.x * 100000), round(point.y * 100000))
+            if category == "road":
+                # one record per road name and ~2 km cell: a road is hundreds of OSM segments
+                key = (name.casefold(), category, round(point.x * 50), round(point.y * 50))
+            else:
+                key = (name.casefold(), category, round(point.x * 100000), round(point.y * 100000))
             if key in seen:
                 counts["skipped_duplicate"] += 1
                 continue
@@ -149,6 +164,8 @@ def main() -> int:
                 "longitude": round(point.x, 7),
                 "source": source,
                 "updatedAt": updated_at,
+                "osmId": str(feature.get("id", "")),
+                "nameKey": name_source(tags, keys),
             }
             out.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
             counts[category] += 1

@@ -33,6 +33,7 @@ def main():
     ap.add_argument("--provenance", required=True, help="JSON written by the tile build")
     ap.add_argument("--out", required=True)
     ap.add_argument("--package-id", default="bushehr-street")
+    ap.add_argument("--places", help="places.jsonl built by build_places.sh (OSM-derived search records)")
     a = ap.parse_args()
 
     prov = json.loads(Path(a.provenance).read_text(encoding="utf-8"))
@@ -57,6 +58,13 @@ def main():
     bbox_center = prov.get("center") or [(w + e) / 2, (s + n) / 2]
     now = dt.datetime.now(dt.timezone.utc)
     data_date = prov.get("data_date") or now.date().isoformat()
+    places_layer = {"status": "not-included"}
+    if a.places:
+        shutil.copyfile(a.places, out / "places.jsonl")
+        n_places = sum(1 for _ in open(out / "places.jsonl", encoding="utf-8"))
+        places_layer = {"status": "included", "file": "places.jsonl", "sha256": sha256(out / "places.jsonl"),
+                        "format": "jsonl", "records": n_places,
+                        "note": "OSM named objects inside the operational boundary; each record carries its OSM id"}
     manifest = {
         "schemaVersion": 1,
         "packageId": a.package_id,
@@ -107,7 +115,7 @@ def main():
             "redistributionReviewed": False,
         },
         "layers": {
-            "places": {"status": "not-included"},
+            "places": places_layer,
             "roads": {"status": "not-included"},
             "routingGraph": {"status": "not-included"},
         },
