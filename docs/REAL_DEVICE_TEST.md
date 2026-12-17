@@ -1,4 +1,4 @@
-# Real Android phone test — NOT DONE
+# Real Android phone test — NOT DONE (still not done after stage 4; APK to use: pre-release `street-49998618844`)
 
 **Status: not performed.** No physical phone was available to this work; every device number in this repository
 comes from an API 34 x86 emulator with software rendering, and none of it is a substitute for a phone test.
