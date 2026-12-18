@@ -60,9 +60,16 @@ print("config keys:", sorted(c.keys()))
 PY
 
 # admin database (country / driving side) from the OSM boundaries that are inside the extract; optional
-if VH valhalla_build_admins -c "$OUT/build-config.json" "$OUT/area.osm.pbf" > "$OUT/admins.log" 2>&1; then echo "admins: built ($(stat -c %s "$OUT/admins.sqlite" 2>/dev/null || echo 0) bytes)"; else echo "admins: FAILED (non-fatal, see admins.log)"; tail -5 "$OUT/admins.log"; fi
+if VH valhalla_build_admins -c "$OUT/build-config.json" "$OUT/area.osm.pbf" > "$OUT/admins.log" 2>&1; then echo "admins: built ($(stat -c %s "$OUT/admins.sqlite" 2>/dev/null || echo 0) bytes)"; else echo "admins: FAILED (non-fatal, see admins.log)"; tail -8 "$OUT/admins.log"; fi
+if [[ ! -s "$OUT/admins.sqlite" ]]; then
+  echo "no admin database: building the graph without it (country / driving-side defaults come from the tool)"
+  python3 - "$OUT" <<'PY'
+import json, sys
+p = sys.argv[1] + "/build-config.json"; c = json.load(open(p)); c["mjolnir"].pop("admin", None); json.dump(c, open(p, "w"), indent=1)
+PY
+fi
 
-timed build_tiles bash -c "'$VENV/bin/python' -m valhalla valhalla_build_tiles -c '$OUT/build-config.json' '$OUT/area.osm.pbf' > '$OUT/build_tiles.log' 2>&1"
+timed build_tiles bash -c "'$VENV/bin/python' -m valhalla valhalla_build_tiles -c '$OUT/build-config.json' '$OUT/area.osm.pbf' > '$OUT/build_tiles.log' 2>&1" || { echo "BUILD_TILES FAILED:"; tail -40 "$OUT/build_tiles.log"; exit 1; }
 tail -5 "$OUT/build_tiles.log"
 ( cd "$OUT/tiles" && find . -type f -name '*.gph' | sed 's|^\./||' | sort -n | tar cf "$OUT/tiles.tar" --no-recursion -T - )
 python3 - "$OUT" <<'PY'
