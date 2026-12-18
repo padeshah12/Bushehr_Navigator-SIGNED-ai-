@@ -1,0 +1,59 @@
+--------- beginning of main
+12-18 10:17:40.332  2698  2920 I BENCH   : device: sdk_gphone64_x86_64 abis=x86_64, arm64-v8a
+12-18 10:17:44.173  2698  2997 I BENCH   : device: sdk_gphone64_x86_64 abis=x86_64, arm64-v8a
+12-18 10:17:47.531  2698  2997 I BENCH   : engine opened in 1596 ms
+12-18 10:17:47.579  2698  2920 I BENCH   : engine opened in 6864 ms
+12-18 10:17:48.443  2698  2997 I BENCH   : poi1-en-US: 3.93 km, 9 maneuvers, 498 ms
+12-18 10:17:48.478  2698  2920 I BENCH   : poi1-en-US: 3.93 km, 9 maneuvers, 468 ms
+12-18 10:17:49.069  2698  2920 I BENCH   : poi1-fa-IR: 3.93 km, 9 maneuvers, 46 ms
+12-18 10:17:49.070  2698  2997 I BENCH   : poi1-fa-IR: 3.93 km, 9 maneuvers, 47 ms
+12-18 10:17:49.531  2698  2920 I BENCH   : poi2-en-US: 10.48 km, 16 maneuvers, 146 ms
+12-18 10:17:49.696  2698  2997 I BENCH   : poi2-en-US: 10.48 km, 16 maneuvers, 154 ms
+12-18 10:17:50.342  2698  2920 I BENCH   : poi2-fa-IR: 10.48 km, 16 maneuvers, 84 ms
+12-18 10:17:50.414  2698  2997 I BENCH   : poi2-fa-IR: 10.48 km, 16 maneuvers, 15 ms
+12-18 10:17:51.243  2698  2997 I BENCH   : poi3-en-US: 7.15 km, 10 maneuvers, 246 ms
+12-18 10:17:51.348  2698  2920 I BENCH   : poi3-en-US: 7.15 km, 10 maneuvers, 58 ms
+12-18 10:17:52.550  2698  2920 I BENCH   : poi3-fa-IR: 7.15 km, 10 maneuvers, 8 ms
+12-18 10:17:53.047  2698  2997 I BENCH   : poi3-fa-IR: 7.15 km, 10 maneuvers, 36 ms
+12-18 10:17:53.194  2698  2920 I BENCH   : poi4-en-US: 9.86 km, 10 maneuvers, 331 ms
+12-18 10:17:53.517  2698  2997 I BENCH   : poi4-en-US: 9.86 km, 10 maneuvers, 77 ms
+12-18 10:17:53.710  2698  2920 I BENCH   : poi4-fa-IR: 9.86 km, 10 maneuvers, 58 ms
+12-18 10:17:53.813  2698  2997 I BENCH   : poi4-fa-IR: 9.86 km, 10 maneuvers, 18 ms
+12-18 10:17:53.886  2698  2920 I BENCH   : poi5-en-US: 4.45 km, 14 maneuvers, 34 ms
+12-18 10:17:53.982  2698  2997 I BENCH   : poi5-en-US: 4.45 km, 14 maneuvers, 53 ms
+12-18 10:17:54.150  2698  2920 I BENCH   : poi5-fa-IR: 4.45 km, 14 maneuvers, 62 ms
+12-18 10:17:54.282  2698  2920 I BENCH   : poi6-en-US: 9.28 km, 14 maneuvers, 41 ms
+12-18 10:17:54.316  2698  2997 I BENCH   : poi5-fa-IR: 4.45 km, 14 maneuvers, 53 ms
+12-18 10:17:54.712  2698  2920 I BENCH   : poi6-fa-IR: 9.28 km, 14 maneuvers, 169 ms
+12-18 10:17:54.729  2698  2997 I BENCH   : poi6-en-US: 9.28 km, 14 maneuvers, 126 ms
+12-18 10:17:54.974  2698  2920 I BENCH   : poi7-en-US: 7.28 km, 9 maneuvers, 29 ms
+12-18 10:17:55.081  2698  2920 I BENCH   : poi7-fa-IR: 7.28 km, 9 maneuvers, 9 ms
+12-18 10:17:55.149  2698  2920 I BENCH   : poi8-en-US: 6.65 km, 11 maneuvers, 4 ms
+12-18 10:17:55.153  2698  2997 I BENCH   : poi6-fa-IR: 9.28 km, 14 maneuvers, 70 ms
+12-18 10:17:55.362  2698  2997 I BENCH   : poi7-en-US: 7.28 km, 9 maneuvers, 106 ms
+12-18 10:17:55.406  2698  2920 I BENCH   : poi8-fa-IR: 6.65 km, 11 maneuvers, 34 ms
+12-18 10:17:55.552  2698  2997 I BENCH   : poi7-fa-IR: 7.28 km, 9 maneuvers, 29 ms
+12-18 10:17:55.698  2698  2920 I BENCH   : poi-long-en-US: 7.97 km, 9 maneuvers, 58 ms
+12-18 10:17:55.770  2698  2997 I BENCH   : poi8-en-US: 6.65 km, 11 maneuvers, 92 ms
+12-18 10:17:56.003  2698  2920 I BENCH   : poi-long-fa-IR: 7.97 km, 9 maneuvers, 36 ms
+12-18 10:17:56.019  2698  2997 I BENCH   : poi8-fa-IR: 6.65 km, 11 maneuvers, 14 ms
+12-18 10:17:56.639  2698  2997 I BENCH   : poi-long-en-US: 7.97 km, 9 maneuvers, 393 ms
+12-18 10:17:56.656  2698  2920 I BENCH   : rb1-en-US: 6.32 km, 14 maneuvers, 383 ms
+12-18 10:17:57.128  2698  2997 I BENCH   : poi-long-fa-IR: 7.97 km, 9 maneuvers, 30 ms
+12-18 10:17:57.182  2698  2920 I BENCH   : rb1-fa-IR: 6.32 km, 14 maneuvers, 40 ms
+12-18 10:17:57.302  2698  2997 I BENCH   : rb1-en-US: 6.32 km, 14 maneuvers, 18 ms
+12-18 10:17:57.411  2698  2920 I BENCH   : rb2-en-US: 7.39 km, 17 maneuvers, 50 ms
+12-18 10:17:57.628  2698  2997 I BENCH   : rb1-fa-IR: 6.32 km, 14 maneuvers, 12 ms
+12-18 10:17:57.983  2698  2920 I BENCH   : rb2-fa-IR: 7.39 km, 17 maneuvers, 28 ms
+12-18 10:17:58.234  2698  2920 I BENCH   : rb3-en-US: 5.65 km, 6 maneuvers, 66 ms
+12-18 10:17:58.238  2698  2997 I BENCH   : rb2-en-US: 7.39 km, 17 maneuvers, 78 ms
+12-18 10:17:58.927  2698  2920 I BENCH   : rb3-fa-IR: 5.65 km, 6 maneuvers, 42 ms
+12-18 10:17:59.081  2698  2997 I BENCH   : rb2-fa-IR: 7.39 km, 17 maneuvers, 57 ms
+12-18 10:17:59.089  2698  2920 I BENCH   : uturn-probe-en-US: 6.11 km, 7 maneuvers, 84 ms
+12-18 10:17:59.293  2698  2920 I BENCH   : uturn-probe-fa-IR: 6.11 km, 7 maneuvers, 65 ms
+12-18 10:17:59.550  2698  2997 I BENCH   : rb3-en-US: 5.65 km, 6 maneuvers, 138 ms
+12-18 10:18:00.137  2698  2997 I BENCH   : rb3-fa-IR: 5.65 km, 6 maneuvers, 31 ms
+12-18 10:18:00.527  2698  2997 I BENCH   : uturn-probe-en-US: 6.11 km, 7 maneuvers, 139 ms
+12-18 10:18:01.177  2698  2920 I BENCH   : BENCH_DONE bytes=111380
+12-18 10:18:01.192  2698  2997 I BENCH   : uturn-probe-fa-IR: 6.11 km, 7 maneuvers, 323 ms
+12-18 10:18:01.811  2698  2997 I BENCH   : BENCH_DONE bytes=111384

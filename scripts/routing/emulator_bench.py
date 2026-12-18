@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """R1c: run each benchmark flavor on the (x86_64, software) emulator with Airplane Mode on and pull its results.json.
-Usage: emulator_bench.py OUTDIR APKDIR flavor [flavor...]   (APKDIR holds <flavor>-all.apk)"""
+Usage: emulator_bench.py OUTDIR APKDIR spec [spec...]   spec = flavor or flavor:variant (APKDIR holds <flavor>-<variant>.apk, variant default 'all')"""
 import json, subprocess, sys, time, os
 out, apkdir, flavors = sys.argv[1], sys.argv[2], sys.argv[3:]
 os.makedirs(out, exist_ok=True)
@@ -14,9 +14,11 @@ adb("shell", "cmd", "connectivity", "airplane-mode", "enable", check=False); tim
 env["airplane_mode_on"] = adb("shell", "settings", "get", "global", "airplane_mode_on").strip()
 env["default_route"] = adb("shell", "ip", "route", check=False).strip()
 json.dump(env, open(f"{out}/emulator-env.json", "w"), indent=1); print(env)
-for fl in flavors:
-    pkg = f"ir.bushehrnavigator.routingbench.{fl}"
-    print("==", fl); adb("install", "-r", f"{apkdir}/{fl}-all.apk")
+for spec in flavors:
+    base, _, variant = spec.partition(":"); variant = variant or "all"; fl = f"{base}-{variant}"
+    pkg = f"ir.bushehrnavigator.routingbench.{base}"
+    print("==", fl); adb("uninstall", pkg, check=False); adb("install", "-r", f"{apkdir}/{fl}.apk")
+    open(f"{out}/{fl}-package-abi.txt", "w").write(adb("shell", "dumpsys", "package", pkg, check=False))
     adb("logcat", "-c"); adb("shell", "am", "force-stop", pkg)
     adb("shell", "am", "start", "-n", f"{pkg}/ir.bushehrnavigator.routingbench.MainActivity")
     done = None; t0 = time.time()

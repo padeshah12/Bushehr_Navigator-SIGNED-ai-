@@ -81,12 +81,13 @@ jobs:
           disk-size: 4096M
           emulator-boot-timeout: 900
           disable-animations: true
-          script: python3 scripts/routing/emulator_bench.py dist/routing/emulator dist/apk mapmap rallista
+          script: python3 scripts/routing/emulator_bench.py dist/routing/emulator dist/apk mapmap mapmap:arm64 rallista:arm64
       - name: Verify routes against OSM
         if: always()
         run: |
-          for fl in mapmap rallista; do
-            [ -s dist/routing/emulator/$fl-results.json ] && python3 scripts/routing/verify_routes.py dist/routing/emulator/$fl-results.json dist/routing/city/highways.geojsonseq dist/routing/city/routes.json dist/routing/emulator/$fl-verify | tail -3 || echo "no results for $fl"
+          for f in dist/routing/emulator/*-results.json; do
+            fl=$(basename $f -results.json)
+            [ -s $f ] && python3 scripts/routing/verify_routes.py $f dist/routing/city/highways.geojsonseq dist/routing/city/routes.json dist/routing/emulator/$fl-verify | tail -3 || echo "no results for $fl"
           done
       - name: Collect evidence
         if: always()
