@@ -1,0 +1,18 @@
+name: Routing R1 probe (artifacts and tooling facts)
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/routing-r1]
+    paths: ['scripts/routing/probe_artifacts.sh', '.github/workflows/routing-r1-probe.yml']
+permissions:
+  contents: read
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - name: Probe Maven Central, PyPI and GHCR
+        run: scripts/routing/probe_artifacts.sh routing-probe 2>&1 | tee probe.log
