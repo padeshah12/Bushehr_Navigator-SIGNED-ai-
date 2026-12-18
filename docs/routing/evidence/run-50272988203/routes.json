@@ -1,0 +1,1008 @@
+{
+ "pois_chosen": [
+  {
+   "id": "n10120760188",
+   "name": "دانشکده علوم انسانی",
+   "kind": "amenity=university",
+   "c": [
+    50.828791,
+    28.9785474
+   ]
+  },
+  {
+   "id": "n10286139549",
+   "name": "کلینیک پردیس",
+   "kind": "amenity=hospital",
+   "c": [
+    50.8405155,
+    28.9572635
+   ]
+  },
+  {
+   "id": "n11513577830",
+   "name": "هتل درسا",
+   "kind": "tourism=hotel",
+   "c": [
+    50.8147637,
+    28.9146599
+   ]
+  },
+  {
+   "id": "n13355336613",
+   "name": "جایگاه اختصاصی بورنگ",
+   "kind": "amenity=fuel",
+   "c": [
+    50.8793499,
+    28.9301198
+   ]
+  },
+  {
+   "id": "n13516670728",
+   "name": "هتل و خانه مسافر شهبازی",
+   "kind": "tourism=hotel",
+   "c": [
+    50.8460655,
+    28.9759991
+   ]
+  },
+  {
+   "id": "n291581575",
+   "name": "فرودگاه بین المللی بوشهر",
+   "kind": "aeroway=aerodrome",
+   "c": [
+    50.8229405,
+    28.9572989
+   ]
+  },
+  {
+   "id": "n4609007807",
+   "name": "جایگاه سوخت CNG",
+   "kind": "amenity=fuel",
+   "c": [
+    50.8951468,
+    28.9257994
+   ]
+  },
+  {
+   "id": "n4966852073",
+   "name": "فرودگاه بهرگان",
+   "kind": "aeroway=aerodrome",
+   "c": [
+    50.8581673,
+    28.9101258
+   ]
+  },
+  {
+   "id": "n5957301687",
+   "name": "موسسه آموزش عالی خرد بوشهر",
+   "kind": "amenity=college",
+   "c": [
+    50.8668556,
+    28.9464897
+   ]
+  }
+ ],
+ "routes": [
+  {
+   "id": "poi1-en-US",
+   "kind": "poi-pair",
+   "language": "en-US",
+   "from": "دانشکده علوم انسانی",
+   "from_id": "n10120760188",
+   "to": "کلینیک پردیس",
+   "to_id": "n10286139549",
+   "from_ll": [
+    50.828791,
+    28.9785474
+   ],
+   "to_ll": [
+    50.8405155,
+    28.9572635
+   ],
+   "straight_m": 2627,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9785474,
+      "lon": 50.828791
+     },
+     {
+      "lat": 28.9572635,
+      "lon": 50.8405155
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "en-US"
+    }
+   }
+  },
+  {
+   "id": "poi1-fa-IR",
+   "kind": "poi-pair",
+   "language": "fa-IR",
+   "from": "دانشکده علوم انسانی",
+   "from_id": "n10120760188",
+   "to": "کلینیک پردیس",
+   "to_id": "n10286139549",
+   "from_ll": [
+    50.828791,
+    28.9785474
+   ],
+   "to_ll": [
+    50.8405155,
+    28.9572635
+   ],
+   "straight_m": 2627,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9785474,
+      "lon": 50.828791
+     },
+     {
+      "lat": 28.9572635,
+      "lon": 50.8405155
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "fa-IR"
+    }
+   }
+  },
+  {
+   "id": "poi2-en-US",
+   "kind": "poi-pair",
+   "language": "en-US",
+   "from": "کلینیک پردیس",
+   "from_id": "n10286139549",
+   "to": "هتل درسا",
+   "to_id": "n11513577830",
+   "from_ll": [
+    50.8405155,
+    28.9572635
+   ],
+   "to_ll": [
+    50.8147637,
+    28.9146599
+   ],
+   "straight_m": 5359,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9572635,
+      "lon": 50.8405155
+     },
+     {
+      "lat": 28.9146599,
+      "lon": 50.8147637
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "en-US"
+    }
+   }
+  },
+  {
+   "id": "poi2-fa-IR",
+   "kind": "poi-pair",
+   "language": "fa-IR",
+   "from": "کلینیک پردیس",
+   "from_id": "n10286139549",
+   "to": "هتل درسا",
+   "to_id": "n11513577830",
+   "from_ll": [
+    50.8405155,
+    28.9572635
+   ],
+   "to_ll": [
+    50.8147637,
+    28.9146599
+   ],
+   "straight_m": 5359,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9572635,
+      "lon": 50.8405155
+     },
+     {
+      "lat": 28.9146599,
+      "lon": 50.8147637
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "fa-IR"
+    }
+   }
+  },
+  {
+   "id": "poi3-en-US",
+   "kind": "poi-pair",
+   "language": "en-US",
+   "from": "هتل درسا",
+   "from_id": "n11513577830",
+   "to": "جایگاه اختصاصی بورنگ",
+   "to_id": "n13355336613",
+   "from_ll": [
+    50.8147637,
+    28.9146599
+   ],
+   "to_ll": [
+    50.8793499,
+    28.9301198
+   ],
+   "straight_m": 6517,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9146599,
+      "lon": 50.8147637
+     },
+     {
+      "lat": 28.9301198,
+      "lon": 50.8793499
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "en-US"
+    }
+   }
+  },
+  {
+   "id": "poi3-fa-IR",
+   "kind": "poi-pair",
+   "language": "fa-IR",
+   "from": "هتل درسا",
+   "from_id": "n11513577830",
+   "to": "جایگاه اختصاصی بورنگ",
+   "to_id": "n13355336613",
+   "from_ll": [
+    50.8147637,
+    28.9146599
+   ],
+   "to_ll": [
+    50.8793499,
+    28.9301198
+   ],
+   "straight_m": 6517,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9146599,
+      "lon": 50.8147637
+     },
+     {
+      "lat": 28.9301198,
+      "lon": 50.8793499
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "fa-IR"
+    }
+   }
+  },
+  {
+   "id": "poi4-en-US",
+   "kind": "poi-pair",
+   "language": "en-US",
+   "from": "جایگاه اختصاصی بورنگ",
+   "from_id": "n13355336613",
+   "to": "هتل و خانه مسافر شهبازی",
+   "to_id": "n13516670728",
+   "from_ll": [
+    50.8793499,
+    28.9301198
+   ],
+   "to_ll": [
+    50.8460655,
+    28.9759991
+   ],
+   "straight_m": 6043,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9301198,
+      "lon": 50.8793499
+     },
+     {
+      "lat": 28.9759991,
+      "lon": 50.8460655
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "en-US"
+    }
+   }
+  },
+  {
+   "id": "poi4-fa-IR",
+   "kind": "poi-pair",
+   "language": "fa-IR",
+   "from": "جایگاه اختصاصی بورنگ",
+   "from_id": "n13355336613",
+   "to": "هتل و خانه مسافر شهبازی",
+   "to_id": "n13516670728",
+   "from_ll": [
+    50.8793499,
+    28.9301198
+   ],
+   "to_ll": [
+    50.8460655,
+    28.9759991
+   ],
+   "straight_m": 6043,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9301198,
+      "lon": 50.8793499
+     },
+     {
+      "lat": 28.9759991,
+      "lon": 50.8460655
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "fa-IR"
+    }
+   }
+  },
+  {
+   "id": "poi5-en-US",
+   "kind": "poi-pair",
+   "language": "en-US",
+   "from": "هتل و خانه مسافر شهبازی",
+   "from_id": "n13516670728",
+   "to": "فرودگاه بین المللی بوشهر",
+   "to_id": "n291581575",
+   "from_ll": [
+    50.8460655,
+    28.9759991
+   ],
+   "to_ll": [
+    50.8229405,
+    28.9572989
+   ],
+   "straight_m": 3063,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9759991,
+      "lon": 50.8460655
+     },
+     {
+      "lat": 28.9572989,
+      "lon": 50.8229405
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "en-US"
+    }
+   }
+  },
+  {
+   "id": "poi5-fa-IR",
+   "kind": "poi-pair",
+   "language": "fa-IR",
+   "from": "هتل و خانه مسافر شهبازی",
+   "from_id": "n13516670728",
+   "to": "فرودگاه بین المللی بوشهر",
+   "to_id": "n291581575",
+   "from_ll": [
+    50.8460655,
+    28.9759991
+   ],
+   "to_ll": [
+    50.8229405,
+    28.9572989
+   ],
+   "straight_m": 3063,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9759991,
+      "lon": 50.8460655
+     },
+     {
+      "lat": 28.9572989,
+      "lon": 50.8229405
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "fa-IR"
+    }
+   }
+  },
+  {
+   "id": "poi6-en-US",
+   "kind": "poi-pair",
+   "language": "en-US",
+   "from": "فرودگاه بین المللی بوشهر",
+   "from_id": "n291581575",
+   "to": "جایگاه سوخت CNG",
+   "to_id": "n4609007807",
+   "from_ll": [
+    50.8229405,
+    28.9572989
+   ],
+   "to_ll": [
+    50.8951468,
+    28.9257994
+   ],
+   "straight_m": 7851,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9572989,
+      "lon": 50.8229405
+     },
+     {
+      "lat": 28.9257994,
+      "lon": 50.8951468
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "en-US"
+    }
+   }
+  },
+  {
+   "id": "poi6-fa-IR",
+   "kind": "poi-pair",
+   "language": "fa-IR",
+   "from": "فرودگاه بین المللی بوشهر",
+   "from_id": "n291581575",
+   "to": "جایگاه سوخت CNG",
+   "to_id": "n4609007807",
+   "from_ll": [
+    50.8229405,
+    28.9572989
+   ],
+   "to_ll": [
+    50.8951468,
+    28.9257994
+   ],
+   "straight_m": 7851,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9572989,
+      "lon": 50.8229405
+     },
+     {
+      "lat": 28.9257994,
+      "lon": 50.8951468
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "fa-IR"
+    }
+   }
+  },
+  {
+   "id": "poi7-en-US",
+   "kind": "poi-pair",
+   "language": "en-US",
+   "from": "جایگاه سوخت CNG",
+   "from_id": "n4609007807",
+   "to": "فرودگاه بهرگان",
+   "to_id": "n4966852073",
+   "from_ll": [
+    50.8951468,
+    28.9257994
+   ],
+   "to_ll": [
+    50.8581673,
+    28.9101258
+   ],
+   "straight_m": 3999,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9257994,
+      "lon": 50.8951468
+     },
+     {
+      "lat": 28.9101258,
+      "lon": 50.8581673
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "en-US"
+    }
+   }
+  },
+  {
+   "id": "poi7-fa-IR",
+   "kind": "poi-pair",
+   "language": "fa-IR",
+   "from": "جایگاه سوخت CNG",
+   "from_id": "n4609007807",
+   "to": "فرودگاه بهرگان",
+   "to_id": "n4966852073",
+   "from_ll": [
+    50.8951468,
+    28.9257994
+   ],
+   "to_ll": [
+    50.8581673,
+    28.9101258
+   ],
+   "straight_m": 3999,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9257994,
+      "lon": 50.8951468
+     },
+     {
+      "lat": 28.9101258,
+      "lon": 50.8581673
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "fa-IR"
+    }
+   }
+  },
+  {
+   "id": "poi8-en-US",
+   "kind": "poi-pair",
+   "language": "en-US",
+   "from": "فرودگاه بهرگان",
+   "from_id": "n4966852073",
+   "to": "موسسه آموزش عالی خرد بوشهر",
+   "to_id": "n5957301687",
+   "from_ll": [
+    50.8581673,
+    28.9101258
+   ],
+   "to_ll": [
+    50.8668556,
+    28.9464897
+   ],
+   "straight_m": 4131,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9101258,
+      "lon": 50.8581673
+     },
+     {
+      "lat": 28.9464897,
+      "lon": 50.8668556
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "en-US"
+    }
+   }
+  },
+  {
+   "id": "poi8-fa-IR",
+   "kind": "poi-pair",
+   "language": "fa-IR",
+   "from": "فرودگاه بهرگان",
+   "from_id": "n4966852073",
+   "to": "موسسه آموزش عالی خرد بوشهر",
+   "to_id": "n5957301687",
+   "from_ll": [
+    50.8581673,
+    28.9101258
+   ],
+   "to_ll": [
+    50.8668556,
+    28.9464897
+   ],
+   "straight_m": 4131,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9101258,
+      "lon": 50.8581673
+     },
+     {
+      "lat": 28.9464897,
+      "lon": 50.8668556
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "fa-IR"
+    }
+   }
+  },
+  {
+   "id": "poi-long-en-US",
+   "kind": "poi-pair",
+   "language": "en-US",
+   "from": "دانشکده علوم انسانی",
+   "from_id": "n10120760188",
+   "to": "موسسه آموزش عالی خرد بوشهر",
+   "to_id": "n5957301687",
+   "from_ll": [
+    50.828791,
+    28.9785474
+   ],
+   "to_ll": [
+    50.8668556,
+    28.9464897
+   ],
+   "straight_m": 5140,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9785474,
+      "lon": 50.828791
+     },
+     {
+      "lat": 28.9464897,
+      "lon": 50.8668556
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "en-US"
+    }
+   }
+  },
+  {
+   "id": "poi-long-fa-IR",
+   "kind": "poi-pair",
+   "language": "fa-IR",
+   "from": "دانشکده علوم انسانی",
+   "from_id": "n10120760188",
+   "to": "موسسه آموزش عالی خرد بوشهر",
+   "to_id": "n5957301687",
+   "from_ll": [
+    50.828791,
+    28.9785474
+   ],
+   "to_ll": [
+    50.8668556,
+    28.9464897
+   ],
+   "straight_m": 5140,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9785474,
+      "lon": 50.828791
+     },
+     {
+      "lat": 28.9464897,
+      "lon": 50.8668556
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "fa-IR"
+    }
+   }
+  },
+  {
+   "id": "rb1-en-US",
+   "kind": "roundabout-pair",
+   "language": "en-US",
+   "from": "ایستگاه اتوبوس",
+   "from_id": "n12101590617",
+   "to": "هتل پرواز",
+   "to_id": "n4415924489",
+   "from_ll": [
+    50.8360584,
+    28.9872634
+   ],
+   "to_ll": [
+    50.8141124,
+    28.9527283
+   ],
+   "straight_m": 4394,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9872634,
+      "lon": 50.8360584
+     },
+     {
+      "lat": 28.9527283,
+      "lon": 50.8141124
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "en-US"
+    }
+   },
+   "roundabout_osm_id": "w56080250"
+  },
+  {
+   "id": "rb1-fa-IR",
+   "kind": "roundabout-pair",
+   "language": "fa-IR",
+   "from": "ایستگاه اتوبوس",
+   "from_id": "n12101590617",
+   "to": "هتل پرواز",
+   "to_id": "n4415924489",
+   "from_ll": [
+    50.8360584,
+    28.9872634
+   ],
+   "to_ll": [
+    50.8141124,
+    28.9527283
+   ],
+   "straight_m": 4394,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9872634,
+      "lon": 50.8360584
+     },
+     {
+      "lat": 28.9527283,
+      "lon": 50.8141124
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "fa-IR"
+    }
+   },
+   "roundabout_osm_id": "w56080250"
+  },
+  {
+   "id": "rb2-en-US",
+   "kind": "roundabout-pair",
+   "language": "en-US",
+   "from": "فرودگاه بوشهر",
+   "from_id": "w1236899565",
+   "to": "موزه مردم شناسی بوشهر",
+   "to_id": "w662017211",
+   "from_ll": [
+    50.831037669354835,
+    28.94921478548387
+   ],
+   "to_ll": [
+    50.829873445454545,
+    28.99372420909091
+   ],
+   "straight_m": 4951,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.94921478548387,
+      "lon": 50.831037669354835
+     },
+     {
+      "lat": 28.99372420909091,
+      "lon": 50.829873445454545
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "en-US"
+    }
+   },
+   "roundabout_osm_id": "w128960001"
+  },
+  {
+   "id": "rb2-fa-IR",
+   "kind": "roundabout-pair",
+   "language": "fa-IR",
+   "from": "فرودگاه بوشهر",
+   "from_id": "w1236899565",
+   "to": "موزه مردم شناسی بوشهر",
+   "to_id": "w662017211",
+   "from_ll": [
+    50.831037669354835,
+    28.94921478548387
+   ],
+   "to_ll": [
+    50.829873445454545,
+    28.99372420909091
+   ],
+   "straight_m": 4951,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.94921478548387,
+      "lon": 50.831037669354835
+     },
+     {
+      "lat": 28.99372420909091,
+      "lon": 50.829873445454545
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "fa-IR"
+    }
+   },
+   "roundabout_osm_id": "w128960001"
+  },
+  {
+   "id": "rb3-en-US",
+   "kind": "roundabout-pair",
+   "language": "en-US",
+   "from": "موزه مردم شناسی بوشهر",
+   "from_id": "w662017211",
+   "to": "سازمان آتش نشانی و خدمات ایمنی بندر بوشهر",
+   "to_id": "w776328495",
+   "from_ll": [
+    50.829873445454545,
+    28.99372420909091
+   ],
+   "to_ll": [
+    50.84777233333333,
+    28.95729285
+   ],
+   "straight_m": 4409,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.99372420909091,
+      "lon": 50.829873445454545
+     },
+     {
+      "lat": 28.95729285,
+      "lon": 50.84777233333333
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "en-US"
+    }
+   },
+   "roundabout_osm_id": "w147316565"
+  },
+  {
+   "id": "rb3-fa-IR",
+   "kind": "roundabout-pair",
+   "language": "fa-IR",
+   "from": "موزه مردم شناسی بوشهر",
+   "from_id": "w662017211",
+   "to": "سازمان آتش نشانی و خدمات ایمنی بندر بوشهر",
+   "to_id": "w776328495",
+   "from_ll": [
+    50.829873445454545,
+    28.99372420909091
+   ],
+   "to_ll": [
+    50.84777233333333,
+    28.95729285
+   ],
+   "straight_m": 4409,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.99372420909091,
+      "lon": 50.829873445454545
+     },
+     {
+      "lat": 28.95729285,
+      "lon": 50.84777233333333
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "fa-IR"
+    }
+   },
+   "roundabout_osm_id": "w147316565"
+  },
+  {
+   "id": "uturn-probe-en-US",
+   "kind": "uturn-probe",
+   "language": "en-US",
+   "from": "کلینیک پردیس",
+   "from_id": "n10286139549",
+   "to": "جایگاه اختصاصی بورنگ",
+   "to_id": "n13355336613",
+   "from_ll": [
+    50.8405155,
+    28.9572635
+   ],
+   "to_ll": [
+    50.8793499,
+    28.9301198
+   ],
+   "straight_m": 4836,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9572635,
+      "lon": 50.8405155,
+      "heading": 308.60581254111304,
+      "heading_tolerance": 20
+     },
+     {
+      "lat": 28.9301198,
+      "lon": 50.8793499
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "en-US"
+    }
+   }
+  },
+  {
+   "id": "uturn-probe-fa-IR",
+   "kind": "uturn-probe",
+   "language": "fa-IR",
+   "from": "کلینیک پردیس",
+   "from_id": "n10286139549",
+   "to": "جایگاه اختصاصی بورنگ",
+   "to_id": "n13355336613",
+   "from_ll": [
+    50.8405155,
+    28.9572635
+   ],
+   "to_ll": [
+    50.8793499,
+    28.9301198
+   ],
+   "straight_m": 4836,
+   "request": {
+    "locations": [
+     {
+      "lat": 28.9572635,
+      "lon": 50.8405155,
+      "heading": 308.60581254111304,
+      "heading_tolerance": 20
+     },
+     {
+      "lat": 28.9301198,
+      "lon": 50.8793499
+     }
+    ],
+    "costing": "auto",
+    "directions_options": {
+     "units": "kilometers",
+     "language": "fa-IR"
+    }
+   }
+  }
+ ],
+ "roundabouts_in_extract": 82
+}

@@ -1,0 +1,43 @@
+## APK sizes (bytes)
+4126454 baseline-all.apk
+4126454 baseline-arm64.apk
+36730980 mapmap-all.apk
+14471277 mapmap-arm64.apk
+493501986 rallista-all.apk
+140133891 rallista-arm64.apk
+## dist/apk/baseline-all.apk permissions
+package: ir.bushehrnavigator.routingbench.baseline
+## dist/apk/baseline-all.apk native libs (compressed/uncompressed)
+## dist/apk/baseline-arm64.apk permissions
+package: ir.bushehrnavigator.routingbench.baseline
+## dist/apk/baseline-arm64.apk native libs (compressed/uncompressed)
+## dist/apk/mapmap-all.apk permissions
+package: ir.bushehrnavigator.routingbench.mapmap
+permission: ir.bushehrnavigator.routingbench.mapmap.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='ir.bushehrnavigator.routingbench.mapmap.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+## dist/apk/mapmap-all.apk native libs (compressed/uncompressed)
+ 7529016  Stored  7529016   0% 1981-01-01 01:01 7059fe27  lib/arm64-v8a/libvalhalla-wrapper.so
+ 6022728  Stored  6022728   0% 1981-01-01 01:01 e669f8a5  lib/armeabi-v7a/libvalhalla-wrapper.so
+ 8300960  Stored  8300960   0% 1981-01-01 01:01 36ab6c64  lib/x86/libvalhalla-wrapper.so
+ 7915840  Stored  7915840   0% 1981-01-01 01:01 a3472e5f  lib/x86_64/libvalhalla-wrapper.so
+## dist/apk/mapmap-arm64.apk permissions
+package: ir.bushehrnavigator.routingbench.mapmap
+permission: ir.bushehrnavigator.routingbench.mapmap.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='ir.bushehrnavigator.routingbench.mapmap.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+## dist/apk/mapmap-arm64.apk native libs (compressed/uncompressed)
+ 7529016  Stored  7529016   0% 1981-01-01 01:01 7059fe27  lib/arm64-v8a/libvalhalla-wrapper.so
+## dist/apk/rallista-all.apk permissions
+package: ir.bushehrnavigator.routingbench.rallista
+permission: ir.bushehrnavigator.routingbench.rallista.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='ir.bushehrnavigator.routingbench.rallista.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+## dist/apk/rallista-all.apk native libs (compressed/uncompressed)
+133191576  Stored 133191576   0% 1981-01-01 01:01 7023d4aa  lib/arm64-v8a/libvalhalla-wrapper.so
+110553104  Stored 110553104   0% 1981-01-01 01:01 4bcbc6da  lib/armeabi-v7a/libvalhalla-wrapper.so
+111015876  Stored 111015876   0% 1981-01-01 01:01 66abb471  lib/x86/libvalhalla-wrapper.so
+131780296  Stored 131780296   0% 1981-01-01 01:01 6c1a68b8  lib/x86_64/libvalhalla-wrapper.so
+## dist/apk/rallista-arm64.apk permissions
+package: ir.bushehrnavigator.routingbench.rallista
+permission: ir.bushehrnavigator.routingbench.rallista.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='ir.bushehrnavigator.routingbench.rallista.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+## dist/apk/rallista-arm64.apk native libs (compressed/uncompressed)
+133191576  Stored 133191576   0% 1981-01-01 01:01 7023d4aa  lib/arm64-v8a/libvalhalla-wrapper.so
