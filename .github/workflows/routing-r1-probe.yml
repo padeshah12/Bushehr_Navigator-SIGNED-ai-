@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feat/routing-r1]
-    paths: ['scripts/routing/probe_artifacts.sh', '.github/workflows/routing-r1-probe.yml']
+    paths: ['scripts/routing/probe_*.sh', '.github/workflows/routing-r1-probe.yml']
 permissions:
   contents: read
 jobs:
@@ -16,3 +16,5 @@ jobs:
         with: { python-version: '3.12' }
       - name: Probe Maven Central, PyPI and GHCR
         run: scripts/routing/probe_artifacts.sh routing-probe 2>&1 | tee probe.log
+      - name: Probe sources, embedded versions and locales
+        run: scripts/routing/probe_sources.sh 2>&1 | tee probe-sources.log
