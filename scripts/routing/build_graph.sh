@@ -33,12 +33,12 @@ timed extract osmium extract --overwrite -b "$BBOX" --strategy=complete_ways "$P
   echo "restriction relations in extract: $(osmium tags-filter "$OUT/area.osm.pbf" r/type=restriction -f opl 2>/dev/null | grep -c '^r' || true)"
   echo "roundabout ways in extract:       $(osmium tags-filter "$OUT/area.osm.pbf" w/junction=roundabout -f opl 2>/dev/null | grep -c '^w' || true)"
   echo "oneway=yes ways:                  $(osmium tags-filter "$OUT/area.osm.pbf" w/oneway=yes -f opl 2>/dev/null | grep -c '^w' || true)"
-  echo "named highways (name or name:fa): $(osmium tags-filter "$OUT/area.osm.pbf" w/highway,name,name:fa -f opl 2>/dev/null | grep -c '^w' || true)"
   echo "all highways:                     $(osmium tags-filter "$OUT/area.osm.pbf" w/highway -f opl 2>/dev/null | grep -c '^w' || true)"
 } | tee "$OUT/extract-facts.txt"
 
 # Base config from the tool itself; only paths are patched.
-VH valhalla_build_config > "$OUT/base.json" 2> "$OUT/build_config.err" || { echo "valhalla_build_config failed:"; cat "$OUT/build_config.err"; ls "$("$VENV/bin/python" -c 'import valhalla,os;print(os.path.dirname(valhalla.__file__))')"; exit 1; }
+if [[ -x "$VENV/bin/valhalla_build_config" ]]; then BC=("$VENV/bin/valhalla_build_config"); else BC=("$VENV/bin/python" -m valhalla.valhalla_build_config); fi
+"${BC[@]}" > "$OUT/base.json" 2> "$OUT/build_config.err" || { echo "valhalla_build_config failed:"; cat "$OUT/build_config.err"; ls "$("$VENV/bin/python" -c 'import valhalla,os;print(os.path.dirname(valhalla.__file__))')"; exit 1; }
 python3 - "$OUT" <<'PY'
 import json, sys
 out = sys.argv[1]
