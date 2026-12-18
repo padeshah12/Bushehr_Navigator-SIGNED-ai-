@@ -8,7 +8,7 @@ plugins {
 
 android {
     namespace = "ir.bushehrnavigator.routingbench"
-    compileSdk = 35
+    compileSdk = 36   // ai.mapmap:valhalla-engine:3.9.1-1 declares minCompileSdk 36 (AAR metadata check failed at 35)
     defaultConfig {
         applicationId = "ir.bushehrnavigator.routingbench"
         minSdk = 26
