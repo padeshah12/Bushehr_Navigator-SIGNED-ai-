@@ -49,7 +49,7 @@ jobs:
           python3 scripts/routing/pick_routes.py $C/poi.geojsonseq $C/routes.json | tee $C/pick.log
       - name: Put graph, config and routes into the benchmark assets
         run: |
-          A=routingbench/src/main/assets/graph; C=dist/routing/city
+          A=routingbench/src/main/assets/graph; C=dist/routing/city; mkdir -p $A
           cp $C/tiles.tar $A/tiles.tar; cp $C/valhalla-device-template.json $A/; cp $C/routes.json $A/
           ls -l $A
       - name: Build the benchmark APKs (all ABIs, then arm64-only) and measure sizes

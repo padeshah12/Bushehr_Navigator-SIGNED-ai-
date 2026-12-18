@@ -17,13 +17,17 @@ sha=$(sha256sum "$PBF" | cut -d' ' -f1)
 echo "snapshot sha256 $sha" | tee "$OUT/snapshot.txt"
 
 if [[ ! -x "$VENV/bin/python" ]]; then python3 -m venv "$VENV"; "$VENV/bin/pip" -q install "pyvalhalla==$VER"; fi
-VH() { "$VENV/bin/python" -m valhalla "$@"; }
+VBIN="$("$VENV/bin/python" -c 'import valhalla,os;print(os.path.join(os.path.dirname(valhalla.__file__),"bin"))')"
+ls -l "$VBIN" | tee "$OUT/valhalla-bin.txt"
+VH() { local exe=$1; shift; if [[ -x "$VBIN/$exe" ]]; then "$VBIN/$exe" "$@"; else "$VENV/bin/python" -m valhalla "$exe" "$@"; fi; }
 echo "pyvalhalla: $("$VENV/bin/pip" show pyvalhalla | grep -E '^Version')" | tee "$OUT/tooling.txt"
 
 timed() {  # timed LABEL cmd... -> records wall seconds and peak RSS (kB) of the command
   local label=$1; shift
-  /usr/bin/time -f "%e\t%M" -o "$OUT/.t" "$@"
-  printf '%s\t%s\n' "$label" "$(cat "$OUT/.t")" >> "$METRICS"
+  local rc=0
+  /usr/bin/time -f "%e\t%M" -o "$OUT/.t" "$@" || rc=$?
+  printf '%s\t%s\texit=%s\n' "$label" "$(tail -1 "$OUT/.t")" "$rc" >> "$METRICS"
+  return $rc
 }
 
 timed extract osmium extract --overwrite -b "$BBOX" --strategy=complete_ways "$PBF" -o "$OUT/area.osm.pbf"
@@ -69,7 +73,7 @@ p = sys.argv[1] + "/build-config.json"; c = json.load(open(p)); c["mjolnir"].pop
 PY
 fi
 
-timed build_tiles bash -c "'$VENV/bin/python' -m valhalla valhalla_build_tiles -c '$OUT/build-config.json' '$OUT/area.osm.pbf' > '$OUT/build_tiles.log' 2>&1" || { echo "BUILD_TILES FAILED:"; tail -40 "$OUT/build_tiles.log"; exit 1; }
+timed build_tiles bash -c "'$VBIN/valhalla_build_tiles' -c '$OUT/build-config.json' '$OUT/area.osm.pbf' > '$OUT/build_tiles.log' 2>&1" || { echo "BUILD_TILES FAILED:"; tail -40 "$OUT/build_tiles.log"; exit 1; }
 tail -5 "$OUT/build_tiles.log"
 ( cd "$OUT/tiles" && find . -type f -name '*.gph' | sed 's|^\./||' | sort -n | tar cf "$OUT/tiles.tar" --no-recursion -T - )
 python3 - "$OUT" <<'PY'
