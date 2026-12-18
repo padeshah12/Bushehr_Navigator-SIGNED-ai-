@@ -1,0 +1,50 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 981858 Realtime: 981858
+
+** MEMINFO in pid 2934 [ir.bushehrnavigator.routingbench.mapmap] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    20056    20044        0       22    21356    33992    23545     6510
+  Dalvik Heap     9213     9196        0       91    10436    13790     6911     6879
+ Dalvik Other     2176     1968        0        2     2664                           
+        Stack      596      596        0        0      600                           
+       Ashmem       10        0        0        0      544                           
+    Other dev        6        0        4        0      316                           
+     .so mmap     2312      296      304        2    34232                           
+    .jar mmap     2013        0      104        0    35192                           
+    .apk mmap     5619      112     5396        0     7324                           
+    .ttf mmap       54        0        0        0      380                           
+    .dex mmap        8        0        0        0      792                           
+    .oat mmap       49        0        0        0     1704                           
+    .art mmap     6030     5772        0       50    23308                           
+   Other mmap       22        8        0        0     1072                           
+      Unknown     9547     9544        0        0     9916                           
+        TOTAL    57878    47536     5808      167   149836    47782    30456    13389
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    14968                          33744
+         Native Heap:    20044                          21356
+                Code:     6212                          80056
+               Stack:      596                            600
+            Graphics:        0                              0
+       Private Other:    11524
+              System:     4534
+             Unknown:                                   14080
+ 
+           TOTAL PSS:    57878            TOTAL RSS:   149836       TOTAL SWAP PSS:      167
+ 
+ Objects
+               Views:       14         ViewRootImpl:        1
+         AppContexts:        5           Activities:        1
+              Assets:       18        AssetManagers:        0
+       Local Binders:       13        Proxy Binders:       35
+       Parcel memory:        3         Parcel count:       14
+    Death Recipients:        0             WebViews:        0
+ 
+ SQL
+         MEMORY_USED:        0
+  PAGECACHE_OVERFLOW:        0          MALLOC_SIZE:        0
+ 
