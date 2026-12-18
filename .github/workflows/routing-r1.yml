@@ -1,8 +1,10 @@
 name: Routing R1 (graph + Valhalla benchmark on Android)
 on:
   workflow_dispatch:
-  push:
-    branches: [feat/routing-r1]
+  # Actions caches are branch-scoped: the audited Geofabrik snapshot lives in the cache of feat/bushehr-street-map.
+  # A (draft, never merged) pull request whose base is that branch is the way to read it from this branch.
+  pull_request:
+    branches: [feat/bushehr-street-map]
     paths: ['scripts/routing/**', 'routingbench/**', 'settings.gradle.kts', '.github/workflows/routing-r1.yml']
 permissions:
   contents: write
