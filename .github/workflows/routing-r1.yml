@@ -1,0 +1,107 @@
+name: Routing R1 (graph + Valhalla benchmark on Android)
+on:
+  workflow_dispatch:
+  # Actions caches are branch-scoped: the audited Geofabrik snapshot lives in the cache of feat/bushehr-street-map.
+  # A (draft, never merged) pull request whose base is that branch is the way to read it from this branch.
+  pull_request:
+    branches: [feat/bushehr-street-map]
+    paths: ['scripts/routing/**', 'routingbench/**', 'settings.gradle.kts', '.github/workflows/routing-r1.yml']
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+jobs:
+  r1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /opt/hostedtoolcache/CodeQL; df -h / | tail -1
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - name: Restore the audited Geofabrik snapshot (sha256 is checked by the build script)
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .map-data/iran-latest.osm.pbf
+            .map-data/iran-latest.osm.pbf.md5
+          key: iran-pbf-49403189948
+          fail-on-cache-miss: true
+      - name: Graph (city) and graph (Bushehr-Borazjan corridor, for scaling only)
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          bash scripts/routing/build_graph.sh city 50.70 28.80 51.00 29.05 2>&1 | tee city-build.log
+          bash scripts/routing/build_graph.sh corridor 50.60 28.70 51.50 29.40 2>&1 | tee corridor-build.log
+      - name: Test routes and OSM reference data (from the city extract, real features only)
+        run: |
+          set -euo pipefail
+          C=dist/routing/city
+          osmium tags-filter --overwrite $C/area.osm.pbf nwr/amenity nwr/aeroway nwr/railway nwr/tourism w/junction=roundabout -o $C/poi.osm.pbf
+          osmium export --overwrite --geometry-types=point,linestring,polygon --add-unique-id=type_id -f geojsonseq $C/poi.osm.pbf -o $C/poi.geojsonseq
+          osmium tags-filter --overwrite $C/area.osm.pbf w/highway -o $C/hw.osm.pbf
+          osmium export --overwrite --geometry-types=linestring --add-unique-id=type_id -f geojsonseq $C/hw.osm.pbf -o $C/highways.geojsonseq
+          python3 scripts/routing/pick_routes.py $C/poi.geojsonseq $C/routes.json | tee $C/pick.log
+      - name: Put graph, config and routes into the benchmark assets
+        run: |
+          A=routingbench/src/main/assets/graph; C=dist/routing/city
+          cp $C/tiles.tar $A/tiles.tar; cp $C/valhalla-device-template.json $A/; cp $C/routes.json $A/
+          ls -l $A
+      - name: Build the benchmark APKs (all ABIs, then arm64-only) and measure sizes
+        run: |
+          set -euo pipefail
+          mkdir -p dist/apk; 
+          for fl in Baseline Mapmap Rallista; do
+            gradle --no-daemon -q :routingbench:assemble${fl}Debug
+            l=$(echo $fl | tr A-Z a-z); cp routingbench/build/outputs/apk/$l/debug/routingbench-$l-debug.apk dist/apk/$l-all.apk
+          done
+          for fl in Baseline Mapmap Rallista; do
+            gradle --no-daemon -q -PabiOnly=arm64-v8a :routingbench:assemble${fl}Debug
+            l=$(echo $fl | tr A-Z a-z); cp routingbench/build/outputs/apk/$l/debug/routingbench-$l-debug.apk dist/apk/$l-arm64.apk
+          done
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          { echo "## APK sizes (bytes)"; ls -l dist/apk | awk 'NR>1{print $5, $9}'
+            for f in dist/apk/*.apk; do echo "## $f permissions"; "$BT/aapt" dump permissions $f; echo "## $f native libs (compressed/uncompressed)"; unzip -v $f | grep -E '\.so$' || true; done; } | tee dist/routing/apk-report.txt
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Emulator benchmark (Airplane Mode)
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 4096M
+          emulator-boot-timeout: 900
+          disable-animations: true
+          script: python3 scripts/routing/emulator_bench.py dist/routing/emulator dist/apk mapmap rallista
+      - name: Verify routes against OSM
+        if: always()
+        run: |
+          for fl in mapmap rallista; do
+            [ -s dist/routing/emulator/$fl-results.json ] && python3 scripts/routing/verify_routes.py dist/routing/emulator/$fl-results.json dist/routing/city/highways.geojsonseq dist/routing/city/routes.json dist/routing/emulator/$fl-verify | tail -3 || echo "no results for $fl"
+          done
+      - name: Collect evidence
+        if: always()
+        run: |
+          E=dist/routing/evidence; mkdir -p $E
+          for n in city corridor; do d=dist/routing/$n; for f in metrics.tsv extract-facts.txt graph-facts.json tooling.txt snapshot.txt admins.log build_tiles.log build-config.json pick.log; do [ -f $d/$f ] && cp $d/$f $E/$n-$f; done; done
+          cp dist/routing/city/routes.json dist/routing/city/pick.log $E/ 2>/dev/null || true
+          cp dist/routing/apk-report.txt $E/ 2>/dev/null || true
+          cp -r dist/routing/emulator $E/ 2>/dev/null || true
+          cp dist/routing/city/tiles.tar.gz $E/city-tiles.tar.gz 2>/dev/null || true
+          ls -lR $E | head -80
+      - name: Publish pre-release (private repo evidence and bench APKs, never a final release)
+        if: always()
+        run: |
+          TAG=routing-r1-${{ github.run_id }}
+          git tag "$TAG" && git push origin "$TAG"
+          gh release create "$TAG" --prerelease --verify-tag --title "Routing R1 bench $TAG" --notes "Benchmark APKs and evidence for R1. Not a product release. Emulator numbers are x86_64 software emulation." \
+            dist/apk/*.apk $(find dist/routing/evidence -type f -size -90M | head -150)
