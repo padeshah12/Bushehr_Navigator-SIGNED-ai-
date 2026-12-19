@@ -1,0 +1,32 @@
+snapshot sha256 2b5fb4670626be66ef0729ab6afb2565000f89da15c4eac7f00b7bd939ad4389
+
+[notice] A new release of pip is available: 25.0.1 -> 26.3.1
+[notice] To update, run: python3 -m pip install --upgrade pip
+total 40992
+-rwxr-xr-x 1 runner runner 7275912 Dec 19 11:30 valhalla_add_landmarks
+-rwxr-xr-x 1 runner runner 6416168 Dec 19 11:30 valhalla_add_predicted_traffic
+-rwxr-xr-x 1 runner runner 1481768 Dec 19 11:30 valhalla_build_admins
+-rwxr-xr-x 1 runner runner 6354632 Dec 19 11:30 valhalla_build_tiles
+-rwxr-xr-x 1 runner runner 6972936 Dec 19 11:30 valhalla_convert_transit
+-rwxr-xr-x 1 runner runner 3640904 Dec 19 11:30 valhalla_ingest_transit
+-rwxr-xr-x 1 runner runner 9820408 Dec 19 11:30 valhalla_service
+pyvalhalla: Version: 3.9.1
+bbox(minlon,minlat,maxlon,maxlat) 50.70,28.80,51.00,29.05
+File:
+  Number of nodes: 57632
+  Number of ways: 12043
+  Number of relations: 521
+restriction relations in extract: 5
+roundabout ways in extract:       82
+oneway=yes ways:                  691
+all highways:                     7342
+config keys: ['additional_data', 'httpd', 'logging', 'loki', 'meili', 'mjolnir', 'odin', 'service_limits', 'statsd', 'thor']
+admins: built (7024640 bytes)
+2026-12-19 11:30:37.896857948 [33;1m[WARN][0m Possible duplicates at level: 2 = 0
+2026-12-19 11:30:37.896901933 [TIMING] src/mjolnir/graphvalidator.cc::Validate took 0s
+2026-12-19 11:30:37.897126140 [32;1m[INFO][0m Cleaning up temporary *.bin files within /home/runner/work/Bushehr_Navigator-SIGNED-ai-/Bushehr_Navigator-SIGNED-ai-/dist/routing/city/tiles/
+2026-12-19 11:30:37.897610612 [TIMING] src/mjolnir/osmdata.cc::cleanup_temp_files took 0s
+2026-12-19 11:30:37.897946759 [TIMING] src/mjolnir/util.cc::build_tile_set took 0s
+{"tile_files": 6, "tiles_tar_bytes": 3246080, "tiles_tar_gz_bytes": 1103775, "area_pbf_bytes": 640074}
+extract	9.79	2499080	exit=0
+build_tiles	0.83	122920	exit=0

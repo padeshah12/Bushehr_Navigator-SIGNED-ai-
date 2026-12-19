@@ -1,0 +1,1 @@
+cases 52 {'intercity': 13, 'city': 19, 'local-borazjan': 4, 'village-borazjan': 3, 'local-dalaki': 4, 'village-dalaki': 3, 'no-road': 3, 'same-point': 1, 'invalid': 2} MISSING: []

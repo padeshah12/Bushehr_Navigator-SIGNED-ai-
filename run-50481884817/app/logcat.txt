@@ -1,0 +1,937 @@
+--------- beginning of system
+12-19 11:46:37.865 I/ActivityManager(  538): Force stopping ir.bushehrnavigator appid=10192 user=0: from pid 7050
+12-19 11:46:37.877 D/DisplayManagerService(  538): Drop pending events for gone uid 10192
+12-19 11:46:37.892 I/ActivityManager(  538): Killing 6906:ir.bushehrnavigator/u0a192 (adj 0): stop ir.bushehrnavigator due to from pid 7050
+12-19 11:46:37.899 W/ActivityTaskManager(  538): Force removing ActivityRecord{b2e516d u0 ir.bushehrnavigator/.MainActivity t15 f}}: app died, no saved state
+12-19 11:46:37.903 V/WindowManagerShell( 3577): Transition requested: android.os.BinderProxy@89f5893 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=15 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=ir.bushehrnavigator/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{ir.bushehrnavigator/ir.bushehrnavigator.MainActivity} numActivities=0 lastActiveTime=378786 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@d87b0d0} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 11:46:37.938 W/Looper  ( 3577): Slow dispatch took 35ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@b1546c7 m=0
+--------- beginning of main
+12-19 11:46:37.942 I/BpBinder(  409): onLastStrongRef automatically unlinking death recipients: 
+12-19 11:46:38.048 D/CarrierSvcBindHelper( 1088): onHandleForceStop: [ir.bushehrnavigator]
+12-19 11:46:38.076 D/CarrierSvcBindHelper( 1088): No carrier app for: 0
+12-19 11:46:38.660 V/WindowManager(  538): Sent Transition #18 createdAt=12-19 11:46:37.899 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=15 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=ir.bushehrnavigator/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{ir.bushehrnavigator/ir.bushehrnavigator.MainActivity} numActivities=0 lastActiveTime=378786 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{bbe65e4 Task{7d10e33 #15 type=standard A=10192:ir.bushehrnavigator}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 11:46:38.665 V/WindowManager(  538):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-19 11:46:38.665 V/WindowManager(  538):     info={id=18 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{bbe65e4 Task{7d10e33 #15 type=standard A=10192:ir.bushehrnavigator}}} m=CLOSE f=NONE leash=Surface(name=Task=15)/@0xe13ab76 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{6c133aa Task{2a583d8 #1 type=home}}} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x88e0dfb sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{67d42f9 token=android.os.Binder@c4ea5c0})/@0xdc84744 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 11:46:38.679 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:46:38.688 W/AppSearchIcing(  538): icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-19 11:46:38.704 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:46:38.704 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:46:38.720 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:46:38.736 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 11:46:38.745 V/WindowManagerShell( 3577): onTransitionReady android.os.BinderProxy@89f5893: {id=18 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@5405086} m=CLOSE f=NONE leash=Surface(name=Task=15)/@0x458c2ba sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@28f4d47} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xafbc56b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{67d42f9 token=android.os.Binder@c4ea5c0})/@0xf1bd8c8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 11:46:38.755 V/WindowManagerShell( 3577): Playing animation for (#18)android.os.BinderProxy@89f5893@0
+12-19 11:46:38.760 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.transition.DefaultMixedHandler@46700f
+12-19 11:46:38.760 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@ebc789c
+12-19 11:46:38.760 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@7a712a5
+12-19 11:46:38.760 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.recents.RecentsTransitionHandler@a6f667a
+12-19 11:46:38.760 V/ShellRecents( 3577): RecentsTransitionHandler.startAnimation: no controller found
+12-19 11:46:38.760 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.pip.PipTransition@f03fe2b
+12-19 11:46:38.760 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.splitscreen.StageCoordinator@c668288
+12-19 11:46:38.760 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.transition.RemoteTransitionHandler@9b3421
+12-19 11:46:38.761 V/WindowManagerShell( 3577): Transition doesn't have explicit remote, search filters for match for {id=18 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@5405086} m=CLOSE f=NONE leash=Surface(name=Task=15)/@0x458c2ba sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@28f4d47} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xafbc56b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{67d42f9 token=android.os.Binder@c4ea5c0})/@0xf1bd8c8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 11:46:38.761 V/WindowManagerShell( 3577):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@7f1db23, appThread = android.app.IApplicationThread$Stub$Proxy@2d12820, debugName = LauncherToDream }}
+12-19 11:46:38.761 V/WindowManagerShell( 3577):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@60805d9, appThread = android.app.IApplicationThread$Stub$Proxy@208cb9e, debugName = QuickstepLaunchHome }}
+12-19 11:46:38.763 V/WindowManagerShell( 3577):  Delegate animation for #18 to null
+12-19 11:46:38.763 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@e7d7046
+12-19 11:46:38.763 V/WindowManagerShell( 3577): start default transition animation, info = {id=18 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@5405086} m=CLOSE f=NONE leash=Surface(name=Task=15)/@0x458c2ba sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@28f4d47} m=TO_FRONT f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xafbc56b sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{null m=TO_FRONT f=IS_WALLPAPER leash=Surface(name=WallpaperWindowToken{67d42f9 token=android.os.Binder@c4ea5c0})/@0xf1bd8c8 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 11:46:38.781 I/Choreographer( 1137): Skipped 32 frames!  The application may be doing too much work on its main thread.
+12-19 11:46:38.812 D/OneSearchSuggestProvider( 1137): Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=z1{delegate=s1{logId=21, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=X1.T@72b6364
+12-19 11:46:38.827 V/WindowManagerShell( 3577): loadAnimation: anim=android.view.animation.AnimationSet@225273b animAttr=0x10 type=CLOSE isEntrance=true
+12-19 11:46:38.828 V/WindowManagerShell( 3577): loadAnimation: anim=android.view.animation.AnimationSet@be73896 animAttr=0x11 type=CLOSE isEntrance=false
+12-19 11:46:38.829 V/WindowManagerShell( 3577):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@e7d7046
+12-19 11:46:38.833 W/Looper  ( 3577): Slow dispatch took 88ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@8a88804 m=0
+--------- beginning of kernel
+12-19 11:46:39.361 I/binder  (    0): undelivered transaction 617407, process died.
+12-19 11:46:39.015 V/ActivityManager(  538): Got obituary of 6906:ir.bushehrnavigator
+12-19 11:46:39.023 I/Zygote  (  344): Process 6906 exited due to signal 9 (Killed)
+12-19 11:46:39.091 W/Looper  ( 3577): Slow delivery took 225ms wmshell.anim h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda1@4b51ed m=0
+12-19 11:46:39.095 I/WindowManager(  538): WIN DEATH: Window{ed89898 u0 ir.bushehrnavigator/ir.bushehrnavigator.MainActivity}
+12-19 11:46:39.103 W/Looper  ( 3577): Slow dispatch took 38ms wmshell.anim h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda1@4b51ed m=0
+12-19 11:46:39.112 I/ImeTracker(  538): ir.bushehrnavigator:5dc98dd2: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-19 11:46:39.135 I/ImeTracker(  538): ir.bushehrnavigator:5dc98dd2: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 11:46:39.139 V/WindowManagerShell( 3577): Transition animation finished (aborted=false), notifying core (#18)android.os.BinderProxy@89f5893@0
+12-19 11:46:39.141 W/InputManager-JNI(  538): Input channel object 'ed89898 ir.bushehrnavigator/ir.bushehrnavigator.MainActivity (client)' was disposed without first being removed with the input manager!
+12-19 11:46:39.148 E/SurfaceSyncGroup( 2657): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[NexusLauncherActivity]#14) as ready
+12-19 11:46:39.178 E/SurfaceSyncGroup( 2657): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[NexusLauncherActivity]#15) as ready
+12-19 11:46:39.191 W/system_server(  538): Long monitor contention with owner binder:538_3 (622) at void com.android.server.wm.WindowState$DeathRecipient.binderDied()(WindowState.java:2934) waiters=0 in void com.android.server.wm.Session.binderDied() for 154ms
+12-19 11:46:39.195 W/system_server(  538): Long monitor contention with owner binder:538_3 (622) at void com.android.server.wm.WindowState$DeathRecipient.binderDied()(WindowState.java:2934) waiters=1 in void com.android.server.wm.BLASTSyncEngine$SyncGroup$1CommitCallback.onCommitted(android.view.SurfaceControl$Transaction) for 111ms
+12-19 11:46:39.215 V/WindowManager(  538): Finish Transition #18: created at 12-19 11:46:37.899 collect-started=0.314ms request-sent=2.019ms started=36.972ms ready=36.946ms sent=729.281ms finished=1315.667ms
+12-19 11:46:39.220 W/WindowManager(  538): Exception thrown during dispatchAppVisibility Window{ed89898 u0 ir.bushehrnavigator/ir.bushehrnavigator.MainActivity EXITING}
+12-19 11:46:39.220 W/WindowManager(  538): android.os.DeadObjectException
+12-19 11:46:39.220 W/WindowManager(  538): 	at android.os.BinderProxy.transactNative(Native Method)
+12-19 11:46:39.220 W/WindowManager(  538): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-19 11:46:39.220 W/WindowManager(  538): 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:546)
+12-19 11:46:39.220 W/WindowManager(  538): 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3271)
+12-19 11:46:39.220 W/WindowManager(  538): 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1221)
+12-19 11:46:39.220 W/WindowManager(  538): 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:409)
+12-19 11:46:39.220 W/WindowManager(  538): 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6946)
+12-19 11:46:39.220 W/WindowManager(  538): 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5637)
+12-19 11:46:39.220 W/WindowManager(  538): 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5580)
+12-19 11:46:39.220 W/WindowManager(  538): 	at com.android.server.wm.Transition.finishTransition(Transition.java:1151)
+12-19 11:46:39.220 W/WindowManager(  538): 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:868)
+12-19 11:46:39.220 W/WindowManager(  538): 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:396)
+12-19 11:46:39.220 W/WindowManager(  538): 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:286)
+12-19 11:46:39.220 W/WindowManager(  538): 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:181)
+12-19 11:46:39.220 W/WindowManager(  538): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-19 11:46:39.220 W/WindowManager(  538): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-19 11:46:39.222 I/Process (  538): Sending signal. PID: 6906 SIG: 9
+12-19 11:46:39.296 W/ActivityManager(  538): setHasOverlayUi called on unknown pid: 6906
+12-19 11:46:39.357 V/WindowManagerShell( 3577): Track 0 became idle
+12-19 11:46:39.357 V/WindowManagerShell( 3577): All active transition animations finished
+12-19 11:46:39.357 W/Looper  ( 3577): Slow dispatch took 221ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@d282070 m=0
+12-19 11:46:39.358 W/Looper  ( 3577): Slow delivery took 110ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda3@a981fe9 m=0
+12-19 11:46:39.580 W/Looper  ( 3577): Drained
+12-19 11:46:39.584 E/BpTransactionCompletedListener(  409): Failed to transact (-32)
+12-19 11:46:39.584 E/BpTransactionCompletedListener(  409): Failed to transact (-32)
+12-19 11:46:39.718 I/OpenGLRenderer( 2657): Davey! duration=1238ms; Flags=1, FrameTimelineVsyncId=96120, IntendedVsync=441573178481, Vsync=441639845145, InputEventId=0, HandleInputStart=441651600887, AnimationStart=441651601601, PerformTraversalsStart=441651601846, DrawStart=441898876446, FrameDeadline=441589845147, FrameInterval=441651561672, FrameStartTime=16666666, SyncQueued=442397671693, SyncStart=442766108617, IssueDrawCommandsStart=442767514772, SwapBuffers=442770021118, FrameCompleted=443180061480, DequeueBufferDuration=5170, QueueBufferDuration=205842246, GpuCompleted=443179994012, SwapBuffersCompleted=443180061480, DisplayPresentTime=5613561830523588369, CommandSubmissionCompleted=442770021118, 
+12-19 11:46:39.932 I/Choreographer( 2657): Skipped 104 frames!  The application may be doing too much work on its main thread.
+12-19 11:46:39.959 D/OomAdjuster(  538): Not killing cached processes
+12-19 11:46:39.974 D/CompatibilityChangeReporter(  538): Compat change id reported: 161252188; UID 10192; state: DISABLED
+12-19 11:46:39.977 W/ActivityTaskManager(  538): callingPackage for (uid=2000, pid=7058) has no WPC
+12-19 11:46:39.984 D/CompatibilityChangeReporter(  538): Compat change id reported: 265464455; UID 10192; state: DISABLED
+12-19 11:46:39.985 D/CompatibilityChangeReporter(  538): Compat change id reported: 265452344; UID 10192; state: DISABLED
+12-19 11:46:39.985 D/CompatibilityChangeReporter(  538): Compat change id reported: 266124927; UID 10192; state: DISABLED
+12-19 11:46:39.985 D/CompatibilityChangeReporter(  538): Compat change id reported: 265451093; UID 10192; state: DISABLED
+12-19 11:46:39.985 D/CompatibilityChangeReporter(  538): Compat change id reported: 265456536; UID 10192; state: DISABLED
+12-19 11:46:39.985 D/CompatibilityChangeReporter(  538): Compat change id reported: 255940284; UID 10192; state: DISABLED
+12-19 11:46:39.985 D/CompatibilityChangeReporter(  538): Compat change id reported: 236283604; UID 10192; state: DISABLED
+12-19 11:46:39.985 D/CompatibilityChangeReporter(  538): Compat change id reported: 263959004; UID 10192; state: DISABLED
+12-19 11:46:39.985 D/CompatibilityChangeReporter(  538): Compat change id reported: 264304459; UID 10192; state: DISABLED
+12-19 11:46:39.985 D/CompatibilityChangeReporter(  538): Compat change id reported: 264301586; UID 10192; state: DISABLED
+12-19 11:46:39.987 D/CompatibilityChangeReporter(  538): Compat change id reported: 254631730; UID 10192; state: DISABLED
+12-19 11:46:39.987 D/CompatibilityChangeReporter(  538): Compat change id reported: 273509367; UID 10192; state: DISABLED
+12-19 11:46:39.988 D/CompatibilityChangeReporter(  538): Compat change id reported: 263259275; UID 10192; state: DISABLED
+12-19 11:46:39.988 D/CompatibilityChangeReporter(  538): Compat change id reported: 174042980; UID 10192; state: DISABLED
+12-19 11:46:39.988 D/CompatibilityChangeReporter(  538): Compat change id reported: 174042936; UID 10192; state: DISABLED
+12-19 11:46:39.988 D/CompatibilityChangeReporter(  538): Compat change id reported: 181136395; UID 10192; state: DISABLED
+12-19 11:46:39.991 D/CompatibilityChangeReporter(  538): Compat change id reported: 194480991; UID 10192; state: ENABLED
+12-19 11:46:39.997 I/A       ( 2657): Created gRPC endpoint to "search" for service class com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService
+12-19 11:46:40.001 W/system_server(  538): Long monitor contention with owner android.bg (571) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:600) waiters=0 in android.os.Message android.os.MessageQueue.next() for 732ms
+12-19 11:46:40.006 D/CompatibilityChangeReporter(  538): Compat change id reported: 184838306; UID 10192; state: DISABLED
+12-19 11:46:40.006 D/CompatibilityChangeReporter(  538): Compat change id reported: 185004937; UID 10192; state: DISABLED
+12-19 11:46:40.011 D/CompatibilityChangeReporter(  538): Compat change id reported: 197654537; UID 10192; state: ENABLED
+12-19 11:46:40.012 V/SplashScreenExceptionList(  538): SplashScreen checking exception for package ir.bushehrnavigator (target sdk:35) -> false
+12-19 11:46:40.012 D/CompatibilityChangeReporter(  538): Compat change id reported: 205907456; UID 10192; state: ENABLED
+12-19 11:46:40.038 V/WindowManagerShell( 3577): Transition requested: android.os.BinderProxy@fcca294 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=ir.bushehrnavigator/.MainActivity } baseActivity=ComponentInfo{ir.bushehrnavigator/ir.bushehrnavigator.MainActivity} topActivity=ComponentInfo{ir.bushehrnavigator/ir.bushehrnavigator.MainActivity} origActivity=null realActivity=ComponentInfo{ir.bushehrnavigator/ir.bushehrnavigator.MainActivity} numActivities=1 lastActiveTime=443631 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@622813d} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{23fcd32 ir.bushehrnavigator.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 11:46:40.044 I/ActivityTaskManager(  538): START u0 {flg=0x10000000 cmp=ir.bushehrnavigator/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-19 11:46:40.142 D/CompatibilityChangeReporter(  538): Compat change id reported: 135634846; UID 10192; state: DISABLED
+12-19 11:46:40.143 I/ImeTracker(  538): com.google.android.apps.nexuslauncher:7f3d43fc: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-19 11:46:40.156 W/Looper  ( 3577): Slow dispatch took 118ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@e998a7e m=0
+12-19 11:46:40.156 W/Looper  ( 3577): Slow delivery took 112ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda3@b068bdf m=0
+12-19 11:46:40.157 I/ImeTracker(  538): com.google.android.apps.nexuslauncher:7f3d43fc: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 11:46:40.161 W/Looper  ( 3577): Drained
+12-19 11:46:40.171 I/GoogleInputMethodService( 1524): GoogleInputMethodService.onFinishInput():3227 
+12-19 11:46:40.175 W/ActivityManager(  538): Slow operation: 97ms so far, now at startProcess: done starting proc!
+12-19 11:46:40.180 I/BpBinder(  409): onLastStrongRef automatically unlinking death recipients: 
+12-19 11:46:40.180 W/ActivityManager(  538): Slow operation: 97ms so far, now at startProcess: asking zygote to start proc
+12-19 11:46:40.181 D/CompatibilityChangeReporter(  538): Compat change id reported: 143937733; UID 10192; state: ENABLED
+12-19 11:46:40.262 D/SplashScreenView( 3577): Build android.window.SplashScreenView{a7206fb V.E...... ......ID 0,0-0,0}
+12-19 11:46:40.262 D/SplashScreenView( 3577): Icon: view: android.widget.ImageView{1cfa318 V.ED..... ......I. 0,0-0,0 #10204f0 android:id/splashscreen_icon_view} drawable: com.android.wm.shell.startingsurface.SplashscreenIconDrawableFactory$ImmobileIconDrawable@5a9f171 size: 420
+12-19 11:46:40.262 D/SplashScreenView( 3577): Branding: view: android.view.View{f526b56 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-19 11:46:40.304 D/Zygote  (  344): Forked child process 7061
+12-19 11:46:40.305 W/system_server(  538): Long monitor contention with owner android.display (564) at void com.android.server.am.ActivityManagerService$LocalService.startProcess(java.lang.String, android.content.pm.ApplicationInfo, boolean, boolean, java.lang.String, android.content.ComponentName)(ActivityManagerService.java:18368) waiters=1 in void com.android.server.am.ActivityManagerService.publishService(android.os.IBinder, android.content.Intent, android.os.IBinder) for 181ms
+12-19 11:46:40.305 W/Looper  ( 3577): Slow delivery took 47ms wmshell.main h=android.os.Handler c=null m=17
+12-19 11:46:40.309 W/ActivityManager(  538): Slow operation: 258ms so far, now at startProcess: returned from zygote!
+12-19 11:46:40.313 D/CompatibilityChangeReporter(  538): Compat change id reported: 168419799; UID 10192; state: DISABLED
+12-19 11:46:40.313 D/CompatibilityChangeReporter(  538): Compat change id reported: 273564678; UID 10192; state: DISABLED
+12-19 11:46:40.317 W/ActivityManager(  538): Slow operation: 267ms so far, now at startProcess: done updating battery stats
+12-19 11:46:40.317 W/ActivityManager(  538): Slow operation: 267ms so far, now at startProcess: building log message
+12-19 11:46:40.317 I/ActivityManager(  538): Start proc 7061:ir.bushehrnavigator/u0a192 for next-top-activity {ir.bushehrnavigator/ir.bushehrnavigator.MainActivity}
+12-19 11:46:40.317 W/ActivityManager(  538): Slow operation: 267ms so far, now at startProcess: starting to update pids map
+12-19 11:46:40.325 W/ActivityManager(  538): Slow operation: 275ms so far, now at startProcess: done updating pids map
+12-19 11:46:40.328 D/CoreBackPreview(  538): Window{69610a9 u0 Splash Screen ir.bushehrnavigator}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@5df0b5c, mPriority=0, mIsAnimationCallback=false}
+12-19 11:46:40.434 I/GoogleInputMethodService( 1524): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-19 11:46:40.440 I/GoogleInputMethodService( 1524): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=com.google.android.apps.nexuslauncher fieldId=0 fieldName=null extras=null}, false)
+12-19 11:46:40.441 I/GoogleInputMethodService( 1524): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-19 11:46:40.444 I/GoogleInputMethodService( 1524): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-19 11:46:40.476 I/Choreographer( 1137): Skipped 43 frames!  The application may be doing too much work on its main thread.
+12-19 11:46:40.498 I/ushehrnavigator( 7061): Late-enabling -Xcheck:jni
+12-19 11:46:40.514 W/ActivityTaskManager(  538): Activity top resumed state loss timeout for ActivityRecord{9da520a u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+12-19 11:46:40.542 W/ActivityTaskManager(  538): Activity pause timeout for ActivityRecord{9da520a u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+12-19 11:46:40.621 W/A       ( 2657): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-19 11:46:40.697 I/ushehrnavigator( 7061): Using CollectorTypeCC GC.
+12-19 11:46:40.707 W/ushehrnavigator( 7061): Unexpected CPU variant for x86: x86_64.
+12-19 11:46:40.707 W/ushehrnavigator( 7061): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-19 11:46:40.757 I/OpenGLRenderer( 1137): Davey! duration=957ms; Flags=0, FrameTimelineVsyncId=96331, IntendedVsync=443356517279, Vsync=444073183874, InputEventId=0, HandleInputStart=444080596183, AnimationStart=444080597121, PerformTraversalsStart=444080597370, DrawStart=444080813312, FrameDeadline=443373183945, FrameInterval=444074428959, FrameStartTime=16666665, SyncQueued=444214809727, SyncStart=444226149121, IssueDrawCommandsStart=444234965306, SwapBuffers=444244074748, FrameCompleted=444325024229, DequeueBufferDuration=4968, QueueBufferDuration=477605, GpuCompleted=444325024229, SwapBuffersCompleted=444313535834, DisplayPresentTime=-11708475988613325, CommandSubmissionCompleted=444244074748, 
+12-19 11:46:40.815 D/CompatibilityChangeReporter(  538): Compat change id reported: 265195908; UID 10192; state: ENABLED
+12-19 11:46:40.854 V/WindowManager(  538): Sent Transition #19 createdAt=12-19 11:46:39.992 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=ir.bushehrnavigator/.MainActivity } baseActivity=ComponentInfo{ir.bushehrnavigator/ir.bushehrnavigator.MainActivity} topActivity=ComponentInfo{ir.bushehrnavigator/ir.bushehrnavigator.MainActivity} origActivity=null realActivity=ComponentInfo{ir.bushehrnavigator/ir.bushehrnavigator.MainActivity} numActivities=1 lastActiveTime=443631 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{cff8148 Task{4c44471 #16 type=standard A=10192:ir.bushehrnavigator}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=ActivityInfo{7de2be1 ir.bushehrnavigator.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 11:46:40.860 V/WindowManagerShell( 3577): onTransitionReady android.os.BinderProxy@fcca294: {id=19 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@f3124f} m=OPEN f=NONE leash=Surface(name=Task=16)/@0x35336b0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@f2d0ddc} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x1381929 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 11:46:40.861 V/WindowManagerShell( 3577): Playing animation for (#19)android.os.BinderProxy@fcca294@0
+12-19 11:46:40.864 V/WindowManager(  538):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-19 11:46:40.864 V/WindowManager(  538):     info={id=19 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{cff8148 Task{4c44471 #16 type=standard A=10192:ir.bushehrnavigator}}} m=OPEN f=NONE leash=Surface(name=Task=16)/@0x165173a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{6c133aa Task{2a583d8 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x88e0dfb sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 11:46:40.901 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.transition.DefaultMixedHandler@46700f
+12-19 11:46:40.901 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@ebc789c
+12-19 11:46:40.904 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@7a712a5
+12-19 11:46:40.904 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.recents.RecentsTransitionHandler@a6f667a
+12-19 11:46:40.904 V/ShellRecents( 3577): RecentsTransitionHandler.startAnimation: no controller found
+12-19 11:46:40.904 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.pip.PipTransition@f03fe2b
+12-19 11:46:40.904 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.splitscreen.StageCoordinator@c668288
+12-19 11:46:40.904 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.transition.RemoteTransitionHandler@9b3421
+12-19 11:46:40.904 V/WindowManagerShell( 3577): Transition doesn't have explicit remote, search filters for match for {id=19 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@f3124f} m=OPEN f=NONE leash=Surface(name=Task=16)/@0x35336b0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@f2d0ddc} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x1381929 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 11:46:40.904 V/WindowManagerShell( 3577):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@7f1db23, appThread = android.app.IApplicationThread$Stub$Proxy@2d12820, debugName = LauncherToDream }}
+12-19 11:46:40.905 V/WindowManagerShell( 3577):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@60805d9, appThread = android.app.IApplicationThread$Stub$Proxy@208cb9e, debugName = QuickstepLaunchHome }}
+12-19 11:46:40.905 V/WindowManagerShell( 3577):  Delegate animation for #19 to null
+12-19 11:46:40.905 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@e7d7046
+12-19 11:46:40.905 V/WindowManagerShell( 3577): start default transition animation, info = {id=19 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@f3124f} m=OPEN f=NONE leash=Surface(name=Task=16)/@0x35336b0 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@f2d0ddc} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x1381929 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 11:46:40.907 V/WindowManagerShell( 3577): loadAnimation: anim=android.view.animation.AnimationSet@4e51dba animAttr=0x13 type=OPEN isEntrance=false
+12-19 11:46:40.907 V/WindowManagerShell( 3577): loadAnimation: anim=android.view.animation.AnimationSet@1b75b86 animAttr=0x12 type=OPEN isEntrance=true
+12-19 11:46:40.911 W/Looper  ( 3577): Drained
+12-19 11:46:40.911 V/WindowManagerShell( 3577):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@e7d7046
+12-19 11:46:40.911 W/Looper  ( 3577): Drained
+12-19 11:46:40.912 W/Looper  ( 3577): Slow dispatch took 52ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@beb3c74 m=0
+12-19 11:46:40.954 W/Looper  ( 3577): Slow delivery took 50ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.ShellExecutor$$ExternalSyntheticLambda1@6b9abe0 m=0
+12-19 11:46:40.987 W/Looper  ( 3577): Slow dispatch took 43ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.ShellExecutor$$ExternalSyntheticLambda1@6b9abe0 m=0
+12-19 11:46:40.987 V/WindowManagerShell( 3577): Transition animation finished (aborted=false), notifying core (#19)android.os.BinderProxy@fcca294@0
+12-19 11:46:40.996 V/WindowManager(  538): Finish Transition #19: created at 12-19 11:46:39.992 collect-started=0.023ms request-sent=41.346ms started=163.207ms ready=845.009ms sent=856.955ms finished=1003.999ms
+12-19 11:46:41.007 I/adbd    (  422): jdwp connection from 7061
+12-19 11:46:41.197 V/WindowManagerShell( 3577): Track 0 became idle
+12-19 11:46:41.197 V/WindowManagerShell( 3577): All active transition animations finished
+12-19 11:46:41.198 W/Looper  ( 3577): Slow dispatch took 210ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@b0757da m=0
+12-19 11:46:41.214 W/Looper  ( 3577): Drained
+12-19 11:46:41.274 I/OpenGLRenderer( 1137): Davey! duration=714ms; Flags=0, FrameTimelineVsyncId=96423, IntendedVsync=444089845047, Vsync=444573178361, InputEventId=0, HandleInputStart=444575885656, AnimationStart=444575886463, PerformTraversalsStart=444575941223, DrawStart=444575989131, FrameDeadline=444356517180, FrameInterval=444575799901, FrameStartTime=16666666, SyncQueued=444576061441, SyncStart=444598424651, IssueDrawCommandsStart=444598500571, SwapBuffers=444810212265, FrameCompleted=444827020299, DequeueBufferDuration=5214, QueueBufferDuration=4836838, GpuCompleted=444826945377, SwapBuffersCompleted=444827020299, DisplayPresentTime=0, CommandSubmissionCompleted=444810212265, 
+12-19 11:46:41.325 W/earchbox:search( 2657): Long monitor contention with owner EventBus0 (2967) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:600) waiters=0 in android.os.Message android.os.MessageQueue.next() for 328ms
+12-19 11:46:41.326 W/earchbox:search( 2657): Long monitor contention with owner EventBus0 (2967) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:600) waiters=1 in void android.os.MessageQueue.removeMessages(android.os.Handler, int, java.lang.Object) for 361ms
+12-19 11:46:41.326 W/earchbox:search( 2657): Long monitor contention with owner EventBus0 (2967) at boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long)(MessageQueue.java:600) waiters=2 in boolean android.os.MessageQueue.enqueueMessage(android.os.Message, long) for 302ms
+12-19 11:46:41.360 D/EGL_emulation( 3577): app_time_stats: avg=41322.80ms min=41322.80ms max=41322.80ms count=1
+12-19 11:46:41.514 D/EGL_emulation( 3577): app_time_stats: avg=60863.71ms min=60863.71ms max=60863.71ms count=1
+12-19 11:46:41.605 I/s.nexuslauncher( 1137): NativeAlloc concurrent copying GC freed 61082(2657KB) AllocSpace objects, 11(1216KB) LOS objects, 49% free, 5760KB/11MB, paused 32us,23us total 254.264ms
+12-19 11:46:41.682 D/CompatibilityChangeReporter( 7061): Compat change id reported: 171979766; UID 10192; state: ENABLED
+12-19 11:46:41.687 D/CompatibilityChangeReporter( 7061): Compat change id reported: 242716250; UID 10192; state: ENABLED
+12-19 11:46:41.698 I/MicroDetectionState( 2657): Should stop hotword detection immediately - false
+12-19 11:46:41.726 D/CompatibilityChangeReporter(  538): Compat change id reported: 170503758; UID 10192; state: ENABLED
+12-19 11:46:41.757 W/ziparchive( 7061): Unable to open '/data/app/~~onfjf933czVxkmIVoIvOhA==/ir.bushehrnavigator-7BW0dcxwaSPa6d_atxKKuw==/base.dm': No such file or directory
+12-19 11:46:41.760 W/ziparchive( 7061): Unable to open '/data/app/~~onfjf933czVxkmIVoIvOhA==/ir.bushehrnavigator-7BW0dcxwaSPa6d_atxKKuw==/base.dm': No such file or directory
+12-19 11:46:41.940 I/A       ( 2657): GMSCore Auth returned 0 accounts.
+12-19 11:46:41.941 I/A       ( 2657): GoogleOwnersProvider returned 0 accounts.
+12-19 11:46:41.979 I/resolv  (  343): GetAddrInfoHandler::run: {0 262144 0 983040 10132 0}
+12-19 11:46:41.985 I/resolv  (  343): res_nmkquery: (QUERY, IN, A)
+12-19 11:46:41.985 I/resolv  (  343): doQuery: rcode=0, ancount=0, return value=-3
+12-19 11:46:41.992 I/resolv  (  343): GetAddrInfoHandler::run: {0 262144 0 983040 10132 0}
+12-19 11:46:42.008 I/resolv  (  343): res_nmkquery: (QUERY, IN, A)
+12-19 11:46:42.008 I/resolv  (  343): doQuery: rcode=0, ancount=0, return value=-3
+12-19 11:46:42.011 W/A       ( 2657): GetSuggestions failed
+12-19 11:46:42.011 W/A       ( 2657): com.google.frameworks.client.data.android.ab: Http networking stack error
+12-19 11:46:42.011 W/A       ( 2657): 	at com.google.frameworks.client.data.android.y.run(PG:7)
+12-19 11:46:42.011 W/A       ( 2657): 	at com.google.android.libraries.i.ae.run(PG:1)
+12-19 11:46:42.011 W/A       ( 2657): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 11:46:42.011 W/A       ( 2657): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 11:46:42.011 W/A       ( 2657): 	at com.google.android.libraries.i.k.run(PG:2)
+12-19 11:46:42.011 W/A       ( 2657): 	at com.google.android.libraries.i.p.run(PG:4)
+12-19 11:46:42.011 W/A       ( 2657): 	at java.lang.Thread.run(Thread.java:1012)
+12-19 11:46:42.011 W/A       ( 2657): Caused by: iq: Exception in CronetUrlRequest: net::ERR_INTERNET_DISCONNECTED, ErrorCode=2, InternalErrorCode=-106, Retryable=false
+12-19 11:46:42.011 W/A       ( 2657): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-19 11:46:42.016 E/OneSearchSuggestProvider( 1137): Unable to get suggestions from AGA
+12-19 11:46:42.016 E/OneSearchSuggestProvider( 1137): io.grpc.StatusRuntimeException: UNKNOWN
+12-19 11:46:42.016 E/OneSearchSuggestProvider( 1137): 	at S2.d.a(Unknown Source:68)
+12-19 11:46:42.016 E/OneSearchSuggestProvider( 1137): 	at io.grpc.internal.p.b(Unknown Source:32)
+12-19 11:46:42.016 E/OneSearchSuggestProvider( 1137): 	at io.grpc.internal.p.a(Unknown Source:14)
+12-19 11:46:42.016 E/OneSearchSuggestProvider( 1137): 	at io.grpc.internal.C.run(Unknown Source:6)
+12-19 11:46:42.016 E/OneSearchSuggestProvider( 1137): 	at io.grpc.internal.y2.run(Unknown Source:18)
+12-19 11:46:42.016 E/OneSearchSuggestProvider( 1137): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 11:46:42.016 E/OneSearchSuggestProvider( 1137): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 11:46:42.016 E/OneSearchSuggestProvider( 1137): 	at java.lang.Thread.run(Thread.java:1012)
+12-19 11:46:42.022 D/SearchTargetUtil( 1137):  query= size=0
+12-19 11:46:42.030 I/system_server(  538): NativeAlloc concurrent copying GC freed 724931(23MB) AllocSpace objects, 39(844KB) LOS objects, 49% free, 24MB/48MB, paused 94us,71us total 1.886s
+12-19 11:46:42.141 I/ndroid.systemui( 3577): Background young concurrent copying GC freed 269239(12MB) AllocSpace objects, 1(20KB) LOS objects, 35% free, 15MB/24MB, paused 58us,51us total 262.755ms
+12-19 11:46:42.520 D/nativeloader( 7061): Configuring clns-6 for other apk /data/app/~~onfjf933czVxkmIVoIvOhA==/ir.bushehrnavigator-7BW0dcxwaSPa6d_atxKKuw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~onfjf933czVxkmIVoIvOhA==/ir.bushehrnavigator-7BW0dcxwaSPa6d_atxKKuw==/lib/x86_64:/data/app/~~onfjf933czVxkmIVoIvOhA==/ir.bushehrnavigator-7BW0dcxwaSPa6d_atxKKuw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/ir.bushehrnavigator
+12-19 11:46:42.531 V/GraphicsEnvironment( 7061): Currently set values for:
+12-19 11:46:42.531 V/GraphicsEnvironment( 7061):   angle_gl_driver_selection_pkgs=[]
+12-19 11:46:42.531 V/GraphicsEnvironment( 7061):   angle_gl_driver_selection_values=[]
+12-19 11:46:42.531 V/GraphicsEnvironment( 7061): ANGLE GameManagerService for ir.bushehrnavigator: false
+12-19 11:46:42.531 V/GraphicsEnvironment( 7061): ir.bushehrnavigator is not listed in per-application setting
+12-19 11:46:42.531 V/GraphicsEnvironment( 7061): Neither updatable production driver nor prerelease driver is supported.
+12-19 11:46:42.549 I/ActivityManager(  538): Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 7061
+12-19 11:46:42.557 D/libEGL  ( 7061): loaded /vendor/lib64/egl/libEGL_emulation.so
+12-19 11:46:42.563 D/libEGL  ( 7061): loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-19 11:46:42.567 D/libEGL  ( 7061): loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-19 11:46:42.678 D/CompatibilityChangeReporter( 7061): Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-19 11:46:42.680 W/OpenGLRenderer( 7061): Unknown dataspace 0
+12-19 11:46:42.982 D/CoreBackPreview(  538): Window{ccaf5fd u0 ir.bushehrnavigator/ir.bushehrnavigator.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@2535c3e, mPriority=0, mIsAnimationCallback=false}
+12-19 11:46:43.144 W/ushehrnavigator( 7061): Accessing hidden field Landroid/graphics/Typeface;->sSystemFontMap:Ljava/util/Map; (unsupported, reflection, allowed)
+12-19 11:46:43.217 D/CompatibilityChangeReporter(  538): Compat change id reported: 161145287; UID 10192; state: ENABLED
+12-19 11:46:43.326 E/TaskPersister(  538): File error accessing recents directory (directory doesn't exist?).
+12-19 11:46:43.327 W/OpenGLRenderer( 7061): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-19 11:46:43.350 I/hwservicemanager(  144): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-19 11:46:43.350 I/Gralloc4( 7061): mapper 4.x is not supported
+12-19 11:46:43.708 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-19 11:46:43.681 E/platform( 7061): Failed to open rendernode: No such file or directory
+12-19 11:46:43.699 I/androidemu( 7061): HealthMonitor enabled. Returning monitor.
+12-19 11:46:43.709 D/vulkan  ( 7061): searching for layers in '/data/app/~~onfjf933czVxkmIVoIvOhA==/ir.bushehrnavigator-7BW0dcxwaSPa6d_atxKKuw==/lib/x86_64'
+12-19 11:46:43.710 D/vulkan  ( 7061): searching for layers in '/data/app/~~onfjf933czVxkmIVoIvOhA==/ir.bushehrnavigator-7BW0dcxwaSPa6d_atxKKuw==/base.apk!/lib/x86_64'
+12-19 11:46:43.763 I/ndroid.systemui( 3577): Background young concurrent copying GC freed 274014(12MB) AllocSpace objects, 0(0B) LOS objects, 39% free, 14MB/24MB, paused 52us,42us total 309.875ms
+12-19 11:46:44.623 E/SurfaceSyncGroup( 7061): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]#1) as ready
+12-19 11:46:44.635 E/SurfaceSyncGroup( 7061): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[MainActivity]#2) as ready
+12-19 11:46:44.652 W/ziparchive(  538): Unable to open '/data/app/~~onfjf933czVxkmIVoIvOhA==/ir.bushehrnavigator-7BW0dcxwaSPa6d_atxKKuw==/base.dm': No such file or directory
+12-19 11:46:44.671 I/ActivityTaskManager(  538): Displayed ir.bushehrnavigator/.MainActivity for user 0: +4s677ms
+12-19 11:46:44.687 W/Looper  ( 3577): Slow delivery took 42ms wmshell.main h=android.os.Handler c=android.window.TaskOrganizer$1$$ExternalSyntheticLambda6@13689bc m=0
+12-19 11:46:44.757 W/WindowOnBackDispatcher( 3577): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@c1b33ad
+12-19 11:46:44.757 D/CoreBackPreview(  538): Window{69610a9 u0 Splash Screen ir.bushehrnavigator EXITING}: Setting back callback null
+12-19 11:46:44.771 W/InputManager-JNI(  538): Input channel object '69610a9 Splash Screen ir.bushehrnavigator (client)' was disposed without first being removed with the input manager!
+12-19 11:46:45.263 I/logd    (    0): logdr: UID=2000 GID=2000 PID=7114 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-19 11:46:44.968 W/ProcessStats(  538): Tracking association SourceState{eab833b com.google.android.googlequicksearchbox:search/10132 BTop #6886} whose proc state 2 is better than process ProcessState{5cd3ff6 com.google.android.gms.persistent/10125 pkg=com.google.android.gms} proc state 4 (175 skipped)
+12-19 11:46:45.000 W/Looper  ( 3577): Drained
+12-19 11:46:45.002 I/ImeTracker( 1137): com.google.android.apps.nexuslauncher:ff4c8e5a: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-19 11:46:45.007 I/ImeTracker(  538): com.google.android.apps.nexuslauncher:ff4c8e5a: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 11:46:45.027 D/OneSearchSuggestProvider( 1137): Shut down the binder channel
+12-19 11:46:45.037 I/IPCThreadState( 1137): oneway function results for code 2 on binder at 0x7237906a8990 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-19 11:46:45.040 D/OomAdjuster(  538): Not killing cached processes
+12-19 11:46:45.161 I/PBSessionCacheImpl( 2657): Deleted sessionId[11687407260456493] from persistence.
+12-19 11:46:45.197 W/SearchServiceCore( 2657): Abort, client detached.
+12-19 11:46:45.220 I/MicroDetectionState( 2657): Should stop hotword detection immediately - false
+12-19 11:46:45.331 D/ActivityManager(  538): freezing 3495 com.google.android.dialer
+12-19 11:46:45.555 D/EGL_emulation( 3577): app_time_stats: avg=4195.14ms min=4195.14ms max=4195.14ms count=1
+12-19 11:46:47.664 I/InputDispatcher(  538): ccaf5fd ir.bushehrnavigator/ir.bushehrnavigator.MainActivity (server) spent 2978ms processing FocusEvent(hasFocus=true)
+12-19 11:46:47.673 I/OpenGLRenderer( 7061): Davey! duration=5086ms; Flags=1, FrameTimelineVsyncId=97014, IntendedVsync=446156517126, Vsync=446273183781, InputEventId=0, HandleInputStart=446283051726, AnimationStart=446283054865, PerformTraversalsStart=446283140879, DrawStart=447222786638, FrameDeadline=446173183792, FrameInterval=446282871327, FrameStartTime=16666665, SyncQueued=447341317565, SyncStart=447341675423, IssueDrawCommandsStart=447342953575, SwapBuffers=450972229846, FrameCompleted=451243860829, DequeueBufferDuration=4040593, QueueBufferDuration=1509655, GpuCompleted=451243860829, SwapBuffersCompleted=451236291198, DisplayPresentTime=0, CommandSubmissionCompleted=450972229846, 
+12-19 11:46:47.708 D/goldfish_vulkan( 7061): ensureSyncDeviceFd: created sync device for current Vulkan process: 141
+12-19 11:46:47.741 I/Choreographer( 7061): Skipped 296 frames!  The application may be doing too much work on its main thread.
+12-19 11:46:47.773 V/Mbgl-ConnectivityReceiver( 7061): connected - false
+12-19 11:46:47.825 D/EGL_emulation( 3577): app_time_stats: avg=6306.35ms min=6306.35ms max=6306.35ms count=1
+12-19 11:46:47.891 I/FontLog ( 5504): Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-19 11:46:47.895 I/FontLog ( 5504): Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-19 11:46:47.968 I/resolv  (  343): GetAddrInfoHandler::run: {0 786432 0 983040 10125 0}
+12-19 11:46:47.976 D/ActivityManager(  538): freezing 1600 com.google.process.gservices
+12-19 11:46:47.986 W/FontLog ( 5504): Connection failure for https://fonts.gstatic.com/s/a/5019298b144670e7ead9c5d585ab67e1a084ce0cf560d0be57be477fc3160cb1.ttf [CONTEXT service_id=132 ]
+12-19 11:46:47.990 W/FontLog ( 5504): https://fonts.gstatic.com/s/a/5019298b144670e7ead9c5d585ab67e1a084ce0cf560d0be57be477fc3160cb1.ttf Status{statusCode=Unable to resolve host "fonts.gstatic.com": No address associated with hostname, resolution=null}; declaring failure [CONTEXT service_id=132 ]
+12-19 11:46:47.999 I/FontLog ( 5504): Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=Unable to resolve host "fonts.gstatic.com": No address associated with hostname, resolution=null} [CONTEXT service_id=132 ]
+12-19 11:46:48.364 I/logd    (    0): logdr: UID=2000 GID=2000 PID=7125 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-19 11:46:48.035 D/CompatibilityChangeReporter(  538): Compat change id reported: 214016041; UID 10192; state: ENABLED
+12-19 11:46:48.037 I/ImeTracker(  538): ir.bushehrnavigator:6209d156: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-19 11:46:48.037 I/ImeTracker(  538): ir.bushehrnavigator:6209d156: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 11:46:48.057 I/GoogleInputMethodService( 1524): GoogleInputMethodService.onFinishInput():3227 
+12-19 11:46:48.099 I/GoogleInputMethodService( 1524): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-19 11:46:48.099 I/GoogleInputMethodService( 1524): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=ir.bushehrnavigator fieldId=0 fieldName=null extras=null}, false)
+12-19 11:46:48.099 I/GoogleInputMethodService( 1524): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-19 11:46:48.102 I/GoogleInputMethodService( 1524): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-19 11:46:48.744 I/OpenGLRenderer( 7061): Davey! duration=908ms; Flags=0, FrameTimelineVsyncId=98798, IntendedVsync=451389844755, Vsync=451723178075, InputEventId=0, HandleInputStart=451737870597, AnimationStart=451737874957, PerformTraversalsStart=451797998533, DrawStart=451798681772, FrameDeadline=451406511421, FrameInterval=451737188491, FrameStartTime=16666666, SyncQueued=451817761992, SyncStart=451817832100, IssueDrawCommandsStart=451817949329, SwapBuffers=451936893669, FrameCompleted=452298888889, DequeueBufferDuration=9621686, QueueBufferDuration=751602, GpuCompleted=452298888889, SwapBuffersCompleted=452296237984, DisplayPresentTime=0, CommandSubmissionCompleted=451936893669, 
+12-19 11:46:48.769 I/ndroid.systemui( 3577): Background young concurrent copying GC freed 262129(12MB) AllocSpace objects, 0(0B) LOS objects, 45% free, 13MB/24MB, paused 41us,52us total 291.261ms
+12-19 11:46:49.300 D/ProfileInstaller( 7061): Installing profile for ir.bushehrnavigator
+12-19 11:46:49.529 I/ROUTE_RESULT( 7061): FAILED kind=NO_GRAPH detail=بستهٔ نقشه نصب نشده است.
+12-19 11:46:49.591 I/OpenGLRenderer( 7061): Davey! duration=1336ms; Flags=0, FrameTimelineVsyncId=98990, IntendedVsync=451789844739, Vsync=451939844733, InputEventId=0, HandleInputStart=451944051043, AnimationStart=451944054343, PerformTraversalsStart=452509706514, DrawStart=452510100839, FrameDeadline=452323178051, FrameInterval=451943887615, FrameStartTime=16666666, SyncQueued=452678965573, SyncStart=452679013160, IssueDrawCommandsStart=452679118388, SwapBuffers=452823155238, FrameCompleted=453126764869, DequeueBufferDuration=3925, QueueBufferDuration=212859, GpuCompleted=453126764869, SwapBuffersCompleted=453115103189, DisplayPresentTime=0, CommandSubmissionCompleted=452823155238, 
+12-19 11:46:49.870 D/EGL_emulation( 7061): app_time_stats: avg=740.65ms min=355.34ms max=1050.31ms count=3
+12-19 11:46:50.036 W/ActivityTaskManager(  538): Launch timeout has expired, giving up wake lock!
+12-19 11:46:50.221 D/OomAdjuster(  538): Not killing cached processes
+12-19 11:46:50.463 I/ndroid.systemui( 3577): Background young concurrent copying GC freed 245691(11MB) AllocSpace objects, 0(0B) LOS objects, 41% free, 14MB/24MB, paused 54us,59us total 151.566ms
+12-19 11:46:50.880 I/ushehrnavigator( 7061): Background concurrent copying GC freed 48115(3395KB) AllocSpace objects, 17(1344KB) LOS objects, 49% free, 5451KB/10MB, paused 10.218ms,16us total 144.485ms
+12-19 11:46:51.491 I/logd    (    0): logdr: UID=2000 GID=2000 PID=7138 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-19 11:46:51.266 I/ndroid.systemui( 3577): Background young concurrent copying GC freed 241284(11MB) AllocSpace objects, 0(0B) LOS objects, 46% free, 13MB/24MB, paused 39us,45us total 114.233ms
+12-19 11:46:52.384 I/ushehrnavigator( 7061): Background young concurrent copying GC freed 74599(2502KB) AllocSpace objects, 18(2332KB) LOS objects, 39% free, 6585KB/10MB, paused 134us,53us total 221.886ms
+12-19 11:46:52.465 I/valhalla( 7061): Tile extract successfully loaded with tile count: 89
+12-19 11:46:52.476 W/valhalla( 7061): (stat): /data/valhalla/traffic.tar No such file or directory
+12-19 11:46:52.476 W/valhalla( 7061): Traffic tile extract could not be loaded
+12-19 11:46:52.842 D/EGL_emulation( 7061): app_time_stats: avg=990.82ms min=303.74ms max=2329.28ms count=3
+12-19 11:46:52.861 I/Choreographer( 7061): Skipped 34 frames!  The application may be doing too much work on its main thread.
+12-19 11:46:53.183 W/ushehrnavigator( 7061): Verification of kotlin.reflect.jvm.internal.impl.types.LazyWrappedType kotlin.reflect.jvm.internal.impl.types.LazyWrappedType.refine(kotlin.reflect.jvm.internal.impl.types.checker.KotlinTypeRefiner) took 341.542ms (58.56 bytecodes/s) (1872B approximate peak alloc)
+12-19 11:46:53.231 I/OpenGLRenderer( 7061): Davey! duration=823ms; Flags=0, FrameTimelineVsyncId=100268, IntendedVsync=455639844585, Vsync=455639844585, InputEventId=0, HandleInputStart=455642193918, AnimationStart=455642197687, PerformTraversalsStart=455702256421, DrawStart=455702515508, FrameDeadline=455656511251, FrameInterval=455642176174, FrameStartTime=16666666, SyncQueued=455770710080, SyncStart=455770747101, IssueDrawCommandsStart=455770845329, SwapBuffers=455914236167, FrameCompleted=456463096333, DequeueBufferDuration=4507, QueueBufferDuration=275240, GpuCompleted=456463096333, SwapBuffersCompleted=456440651605, DisplayPresentTime=0, CommandSubmissionCompleted=455914236167, 
+12-19 11:46:53.368 W/ushehrnavigator( 7061): Verification of kotlin.sequences.Sequence kotlin.reflect.jvm.internal.impl.resolve.descriptorUtil.DescriptorUtilsKt.getParents(kotlin.reflect.jvm.internal.impl.descriptors.DeclarationDescriptor) took 129.800ms (115.56 bytecodes/s) (1680B approximate peak alloc)
+12-19 11:46:53.692 I/OpenGLRenderer( 7061): Davey! duration=1024ms; Flags=0, FrameTimelineVsyncId=100394, IntendedVsync=455889844575, Vsync=456456511219, InputEventId=0, HandleInputStart=456593384569, AnimationStart=456593388822, PerformTraversalsStart=456609068472, DrawStart=456609477983, FrameDeadline=456873177869, FrameInterval=456459155068, FrameStartTime=16666666, SyncQueued=456609734710, SyncStart=456843447368, IssueDrawCommandsStart=456845392991, SwapBuffers=456853567136, FrameCompleted=457147948520, DequeueBufferDuration=10998483, QueueBufferDuration=302265, GpuCompleted=457140023796, SwapBuffersCompleted=457147948520, DisplayPresentTime=0, CommandSubmissionCompleted=456853567136, 
+12-19 11:46:53.827 I/ndroid.systemui( 3577): Background young concurrent copying GC freed 263157(12MB) AllocSpace objects, 0(0B) LOS objects, 38% free, 15MB/24MB, paused 72us,41us total 184.260ms
+12-19 11:46:54.593 I/logd    (    0): logdr: UID=2000 GID=2000 PID=7148 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-19 11:46:54.495 I/ushehrnavigator( 7061): Background concurrent copying GC freed 45168(2231KB) AllocSpace objects, 26(2928KB) LOS objects, 49% free, 7869KB/15MB, paused 180us,33us total 606.008ms
+12-19 11:46:56.254 I/ushehrnavigator( 7061): Background young concurrent copying GC freed 127418(5224KB) AllocSpace objects, 7(828KB) LOS objects, 34% free, 10MB/15MB, paused 128us,30us total 554.804ms
+12-19 11:46:57.109 I/ushehrnavigator( 7061): JIT allocated 54KB for compiled code of void ir.bushehrnavigator.ui.map.OfflineMapScreenKt.OfflineMapScreen(boolean, ir.bushehrnavigator.ui.map.MapPackageManager, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function0, ir.bushehrnavigator.data.OfflinePlace, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, ir.bushehrnavigator.routing.RoutePlanner, androidx.compose.runtime.Composer, int, int, int)
+12-19 11:46:57.136 I/ushehrnavigator( 7061): Compiler allocated 8744KB to compile void ir.bushehrnavigator.ui.map.OfflineMapScreenKt.OfflineMapScreen(boolean, ir.bushehrnavigator.ui.map.MapPackageManager, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, boolean, kotlin.jvm.functions.Function0, ir.bushehrnavigator.data.OfflinePlace, boolean, kotlin.jvm.functions.Function0, kotlin.jvm.functions.Function0, ir.bushehrnavigator.routing.RoutePlanner, androidx.compose.runtime.Composer, int, int, int)
+12-19 11:46:57.138 I/ROUTE_RESULT( 7061): FAILED kind=NO_ROAD_NEAR detail=ValhallaError(code=171, No suitable edges near location)
+12-19 11:46:57.148 D/OomAdjuster(  538): Not killing cached processes
+12-19 11:46:57.153 D/BoundBrokerSvc( 2833): onUnbind: Intent { act=com.google.android.gms.languageprofile.service.START pkg=com.google.android.gms }
+12-19 11:46:57.694 I/logd    (    0): logdr: UID=2000 GID=2000 PID=7152 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
+12-19 11:46:57.500 D/EGL_emulation( 7061): app_time_stats: avg=1548.91ms min=296.59ms max=3950.44ms count=3
+12-19 11:46:58.420 I/OpenGLRenderer( 7061): Davey! duration=866ms; Flags=0, FrameTimelineVsyncId=102356, IntendedVsync=460756511047, Vsync=461089844367, InputEventId=0, HandleInputStart=461101338795, AnimationStart=461101341337, PerformTraversalsStart=461102577214, DrawStart=461105084179, FrameDeadline=461506511017, FrameInterval=461101211327, FrameStartTime=16666666, SyncQueued=461105284904, SyncStart=461462456363, IssueDrawCommandsStart=461463364915, SwapBuffers=461552035008, FrameCompleted=461980262460, DequeueBufferDuration=4108, QueueBufferDuration=824989, GpuCompleted=461980141401, SwapBuffersCompleted=461980262460, DisplayPresentTime=0, CommandSubmissionCompleted=461552035008, 
+12-19 11:46:58.800 I/ndroid.systemui( 3577): Background young concurrent copying GC freed 211652(9947KB) AllocSpace objects, 0(0B) LOS objects, 33% free, 16MB/24MB, paused 1.145ms,53us total 173.241ms
+12-19 11:47:00.040 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:47:00.041 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:47:00.041 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:47:00.041 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:47:00.044 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 11:47:00.047 D/EGL_emulation( 3577): app_time_stats: avg=14491.89ms min=14491.89ms max=14491.89ms count=1
+12-19 11:47:00.049 W/PageIndicator( 3577): Total number of pages invalid: 0. Assuming 1 page.
+12-19 11:47:03.053 D/OomAdjuster(  538): Not killing cached processes
+12-19 11:47:04.280 I/resolv  (  343): GetAddrInfoHandler::run: {0 786432 0 983040 10125 0}
+12-19 11:47:04.281 W/enyb    ( 2833): [{0}] Failed to resolve name. status={1}
+12-19 11:47:12.780 D/OomAdjuster(  538): Not killing cached processes
+12-19 11:47:12.782 D/BoundBrokerSvc( 2833): onUnbind: Intent { act=com.google.android.gms.wallet.service.BIND pkg=com.google.android.gms }
+12-19 11:47:13.358 D/BoundBrokerSvc( 2833): onUnbind: Intent { act=com.google.android.gms.pay.service.BIND dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-19 11:47:22.405 I/MediaProvider( 1630): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-19 11:47:22.535 D/AndroidRuntime( 7159): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 11:47:22.543 I/AndroidRuntime( 7159): Using default boot image
+12-19 11:47:22.543 I/AndroidRuntime( 7159): Leaving lock profiling enabled
+12-19 11:47:22.547 I/app_process( 7159): Core platform API reporting enabled, enforcing=false
+12-19 11:47:22.547 I/app_process( 7159): Using CollectorTypeCC GC.
+12-19 11:47:22.638 D/nativeloader( 7159): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 11:47:22.653 D/app_process( 7159): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-19 11:47:22.653 D/app_process( 7159): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-19 11:47:22.660 W/app_process( 7159): Unexpected CPU variant for x86: x86_64.
+12-19 11:47:22.660 W/app_process( 7159): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-19 11:47:22.662 W/app_process( 7159): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-19 11:47:22.663 W/app_process( 7159): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-19 11:47:22.682 W/libc    ( 7159): Access denied finding property "ro.product.name_for_attestation"
+12-19 11:47:22.682 W/libc    ( 7159): Access denied finding property "ro.product.brand_for_attestation"
+12-19 11:47:22.682 W/libc    ( 7159): Access denied finding property "ro.product.model_for_attestation"
+12-19 11:47:22.685 D/AndroidRuntime( 7159): Calling main entry com.android.commands.uiautomator.Launcher
+12-19 11:47:22.678 W/main    ( 7159): type=1400 audit(0.0:34): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-19 11:47:22.690 D/UiAutomationConnection( 7159): Created on user UserHandle{0}
+12-19 11:47:22.690 I/UiAutomation( 7159): Initialized for user 0 on display 0
+12-19 11:47:22.690 W/UiAutomation( 7159): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-19 11:47:22.693 D/AccessibilityManagerService(  538): changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-19 11:47:22.694 I/UiAutomationManager(  538): Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-19 11:47:22.678 W/main    ( 7159): type=1400 audit(0.0:35): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-19 11:47:22.678 W/main    ( 7159): type=1400 audit(0.0:36): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-19 11:47:22.705 W/WindowMagnificationMgr(  538): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 11:47:22.706 V/UiAutomation( 7159): Init UiAutomation@74e75f1[id=6, displayId=0, flags=0]
+12-19 11:47:22.707 I/AiAiEcho( 1661): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 11:47:22.712 D/BatterySaverPolicy(  538): accessibility changed to true, updating policy.
+12-19 11:47:22.714 I/A       ( 2657): NGA disabled due to not being eligible.
+12-19 11:47:22.718 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:47:22.718 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:47:22.718 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:47:22.718 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:47:22.732 W/WindowMagnificationMgr(  538): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 11:47:22.734 I/AiAiEcho( 1661): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 11:47:22.740 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:47:22.740 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:47:22.740 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:47:22.740 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:47:22.792 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:47:22.794 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:47:22.794 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:47:22.794 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:47:22.795 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 11:47:22.797 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:47:22.798 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:47:22.798 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:47:22.798 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:47:22.798 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:47:22.799 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:47:22.799 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:47:22.804 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:47:22.805 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:47:22.805 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:47:22.805 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:47:22.805 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:47:22.805 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 11:47:22.805 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 11:47:22.810 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 11:47:22.811 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 11:47:22.811 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 11:47:22.820 D/SsMediaDataProvider( 3577): Forwarding Smartspace updates []
+12-19 11:47:22.832 W/PageIndicator( 3577): Total number of pages invalid: 0. Assuming 1 page.
+12-19 11:47:22.832 D/SsMediaDataProvider( 3577): Forwarding Smartspace updates []
+12-19 11:47:22.832 W/PageIndicator( 3577): Total number of pages invalid: 0. Assuming 1 page.
+12-19 11:47:22.841 D/OomAdjuster(  538): Not killing cached processes
+12-19 11:47:22.989 I/ndroid.systemui( 3577): Background young concurrent copying GC freed 238243(10MB) AllocSpace objects, 0(0B) LOS objects, 39% free, 14MB/24MB, paused 41us,56us total 108.472ms
+12-19 11:47:23.755 W/MediaProvider( 1630): isAppCloneUserPair for user 0: false
+12-19 11:47:23.924 W/AccessibilityNodeInfoDumper( 7159): Fetch time: 172ms
+12-19 11:47:23.926 I/AiAiEcho( 1661): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 11:47:23.926 W/WindowMagnificationMgr(  538): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 11:47:23.926 D/AccessibilityManagerService(  538): restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-19 11:47:23.927 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:47:23.927 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:47:23.927 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:47:23.927 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:47:23.928 I/A       ( 2657): NGA disabled due to not being eligible.
+12-19 11:47:23.930 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:47:23.930 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:47:23.930 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:47:23.931 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:47:23.931 D/BatterySaverPolicy(  538): accessibility changed to false, updating policy.
+12-19 11:47:23.932 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:47:23.932 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:47:23.932 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:47:23.933 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:47:23.933 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 11:47:23.935 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 11:47:23.935 D/AndroidRuntime( 7159): Shutting down VM
+12-19 11:47:23.935 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 11:47:23.943 D/SsMediaDataProvider( 3577): Forwarding Smartspace updates []
+12-19 11:47:23.944 W/PageIndicator( 3577): Total number of pages invalid: 0. Assuming 1 page.
+12-19 11:47:24.907 W/BpBinder( 7180): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 11:47:24.907 W/ProcessState( 7180): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 11:47:25.282 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-19 11:47:24.927 I/hwservicemanager(  144): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-19 11:47:24.928 I/Gralloc4( 7180): mapper 4.x is not supported
+12-19 11:47:25.767 I/ActivityManager(  538): Force stopping ir.bushehrnavigator appid=10192 user=0: from pid 7184
+12-19 11:47:25.777 D/DisplayManagerService(  538): Drop pending events for gone uid 10192
+12-19 11:47:25.797 I/ActivityManager(  538): Killing 7061:ir.bushehrnavigator/u0a192 (adj 0): stop ir.bushehrnavigator due to from pid 7184
+12-19 11:47:25.805 W/ActivityTaskManager(  538): Force removing ActivityRecord{c636218 u0 ir.bushehrnavigator/.MainActivity t16 f}}: app died, no saved state
+12-19 11:47:25.809 V/WindowManagerShell( 3577): Transition requested: android.os.BinderProxy@a4bf188 TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=ir.bushehrnavigator/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{ir.bushehrnavigator/ir.bushehrnavigator.MainActivity} numActivities=0 lastActiveTime=445169 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@d1d7721} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 11:47:25.852 W/Looper  ( 3577): Slow dispatch took 44ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda1@ebb9b08 m=0
+12-19 11:47:25.861 I/BpBinder(  409): onLastStrongRef automatically unlinking death recipients: 
+12-19 11:47:26.016 D/CarrierSvcBindHelper( 1088): onHandleForceStop: [ir.bushehrnavigator]
+12-19 11:47:26.017 D/CarrierSvcBindHelper( 1088): No carrier app for: 0
+12-19 11:47:26.372 I/binder_alloc(    0): 7061: binder_alloc_buf, no vma
+12-19 11:47:26.374 I/binder  (    0): cannot allocate buffer: vma cleared, target dead or dying
+12-19 11:47:26.374 I/binder  (    0): 538:565 transaction async to 7061:0 failed 624060/29189/-3, size 1484-16 line 3406
+12-19 11:47:26.096 E/IPCThreadState(  538): Binder transaction failure: 624060/29189/-3
+12-19 11:47:26.101 W/WindowManager(  538): Failed to deliver inset control state change to w=Window{ccaf5fd u0 ir.bushehrnavigator/ir.bushehrnavigator.MainActivity}
+12-19 11:47:26.101 W/WindowManager(  538): android.os.DeadObjectException
+12-19 11:47:26.101 W/WindowManager(  538): 	at android.os.BinderProxy.transactNative(Native Method)
+12-19 11:47:26.101 W/WindowManager(  538): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-19 11:47:26.101 W/WindowManager(  538): 	at android.view.IWindow$Stub$Proxy.insetsControlChanged(IWindow.java:479)
+12-19 11:47:26.101 W/WindowManager(  538): 	at com.android.server.wm.WindowState.notifyInsetsControlChanged(WindowState.java:3802)
+12-19 11:47:26.101 W/WindowManager(  538): 	at com.android.server.wm.InsetsStateController.lambda$notifyPendingInsetsControlChanged$3(InsetsStateController.java:343)
+12-19 11:47:26.101 W/WindowManager(  538): 	at com.android.server.wm.InsetsStateController.$r8$lambda$8yykPRG1GyNq_J17QvL9d5xANMc(InsetsStateController.java:0)
+12-19 11:47:26.101 W/WindowManager(  538): 	at com.android.server.wm.InsetsStateController$$ExternalSyntheticLambda2.run(R8$$SyntheticClass:0)
+12-19 11:47:26.101 W/WindowManager(  538): 	at com.android.server.wm.WindowAnimator.executeAfterPrepareSurfacesRunnables(WindowAnimator.java:294)
+12-19 11:47:26.101 W/WindowManager(  538): 	at com.android.server.wm.WindowAnimator.animate(WindowAnimator.java:202)
+12-19 11:47:26.101 W/WindowManager(  538): 	at com.android.server.wm.WindowAnimator.lambda$new$1(WindowAnimator.java:99)
+12-19 11:47:26.101 W/WindowManager(  538): 	at com.android.server.wm.WindowAnimator.$r8$lambda$aHNu1uhcqxihX5NZc4McDDQPAyw(WindowAnimator.java:0)
+12-19 11:47:26.101 W/WindowManager(  538): 	at com.android.server.wm.WindowAnimator$$ExternalSyntheticLambda1.doFrame(R8$$SyntheticClass:0)
+12-19 11:47:26.101 W/WindowManager(  538): 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1337)
+12-19 11:47:26.101 W/WindowManager(  538): 	at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1348)
+12-19 11:47:26.101 W/WindowManager(  538): 	at android.view.Choreographer.doCallbacks(Choreographer.java:952)
+12-19 11:47:26.101 W/WindowManager(  538): 	at android.view.Choreographer.doFrame(Choreographer.java:878)
+12-19 11:47:26.101 W/WindowManager(  538): 	at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1322)
+12-19 11:47:26.101 W/WindowManager(  538): 	at android.os.Handler.handleCallback(Handler.java:958)
+12-19 11:47:26.101 W/WindowManager(  538): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-19 11:47:26.101 W/WindowManager(  538): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-19 11:47:26.101 W/WindowManager(  538): 	at android.os.Looper.loop(Looper.java:294)
+12-19 11:47:26.101 W/WindowManager(  538): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-19 11:47:26.101 W/WindowManager(  538): 	at com.android.server.ServiceThread.run(ServiceThread.java:46)
+12-19 11:47:26.111 W/Looper  (  538): Slow dispatch took 125ms android.fg h=android.os.Handler c=com.android.server.am.SameProcessApplicationThread$$ExternalSyntheticLambda1@2949bae m=0
+12-19 11:47:26.205 I/Zygote  (  344): Process 7061 exited due to signal 9 (Killed)
+12-19 11:47:26.208 I/WindowManager(  538): WIN DEATH: Window{ccaf5fd u0 ir.bushehrnavigator/ir.bushehrnavigator.MainActivity}
+12-19 11:47:26.220 W/InputManager-JNI(  538): Input channel object 'ccaf5fd ir.bushehrnavigator/ir.bushehrnavigator.MainActivity (client)' was disposed without first being removed with the input manager!
+12-19 11:47:26.225 I/ImeTracker(  538): ir.bushehrnavigator:cad2a078: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_REMOVE_CLIENT
+12-19 11:47:26.227 I/ImeTracker(  538): ir.bushehrnavigator:cad2a078: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 11:47:26.231 D/CompatibilityChangeReporter(  538): Compat change id reported: 161252188; UID 10192; state: DISABLED
+12-19 11:47:26.235 W/ActivityTaskManager(  538): callingPackage for (uid=2000, pid=7190) has no WPC
+12-19 11:47:26.239 D/CompatibilityChangeReporter(  538): Compat change id reported: 265464455; UID 10192; state: DISABLED
+12-19 11:47:26.240 D/CompatibilityChangeReporter(  538): Compat change id reported: 265452344; UID 10192; state: DISABLED
+12-19 11:47:26.240 D/CompatibilityChangeReporter(  538): Compat change id reported: 266124927; UID 10192; state: DISABLED
+12-19 11:47:26.240 D/CompatibilityChangeReporter(  538): Compat change id reported: 265451093; UID 10192; state: DISABLED
+12-19 11:47:26.240 D/CompatibilityChangeReporter(  538): Compat change id reported: 265456536; UID 10192; state: DISABLED
+12-19 11:47:26.240 D/CompatibilityChangeReporter(  538): Compat change id reported: 255940284; UID 10192; state: DISABLED
+12-19 11:47:26.241 D/CompatibilityChangeReporter(  538): Compat change id reported: 236283604; UID 10192; state: DISABLED
+12-19 11:47:26.241 D/CompatibilityChangeReporter(  538): Compat change id reported: 263959004; UID 10192; state: DISABLED
+12-19 11:47:26.241 D/CompatibilityChangeReporter(  538): Compat change id reported: 264304459; UID 10192; state: DISABLED
+12-19 11:47:26.241 D/CompatibilityChangeReporter(  538): Compat change id reported: 264301586; UID 10192; state: DISABLED
+12-19 11:47:26.241 D/CompatibilityChangeReporter(  538): Compat change id reported: 254631730; UID 10192; state: DISABLED
+12-19 11:47:26.242 D/CompatibilityChangeReporter(  538): Compat change id reported: 273509367; UID 10192; state: DISABLED
+12-19 11:47:26.242 D/CompatibilityChangeReporter(  538): Compat change id reported: 263259275; UID 10192; state: DISABLED
+12-19 11:47:26.242 D/CompatibilityChangeReporter(  538): Compat change id reported: 174042980; UID 10192; state: DISABLED
+12-19 11:47:26.242 D/CompatibilityChangeReporter(  538): Compat change id reported: 174042936; UID 10192; state: DISABLED
+12-19 11:47:26.244 W/Looper  (  538): Slow dispatch took 102ms main h=com.android.server.media.MediaRouterService$UserHandler c=android.app.LoadedApk$ReceiverDispatcher$Args$$ExternalSyntheticLambda0@94a9f6b m=0
+12-19 11:47:26.249 D/CompatibilityChangeReporter(  538): Compat change id reported: 181136395; UID 10192; state: DISABLED
+12-19 11:47:26.255 D/CompatibilityChangeReporter(  538): Compat change id reported: 194480991; UID 10192; state: ENABLED
+12-19 11:47:26.283 W/ProcessStats(  538): Tracking association SourceState{8d5889d com.google.android.gms/10125 BTop #6917} whose proc state 2 is better than process ProcessState{5cd3ff6 com.google.android.gms.persistent/10125 pkg=com.google.android.gms} proc state 4 (38 skipped)
+12-19 11:47:26.289 W/Looper  (  538): Slow dispatch took 405ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@2b45b11 m=0
+12-19 11:47:26.293 W/Looper  (  538): Slow delivery took 406ms android.ui h=com.android.server.am.ActivityManagerService$UiHandler c=com.android.server.am.UidObserverController$$ExternalSyntheticLambda0@2b45b11 m=0
+12-19 11:47:26.310 V/ActivityManager(  538): Got obituary of 7061:ir.bushehrnavigator
+12-19 11:47:26.352 W/Looper  (  538): Slow dispatch took 239ms android.fg h=android.os.Handler c=com.android.server.am.SameProcessApplicationThread$$ExternalSyntheticLambda1@5071199 m=0
+12-19 11:47:26.357 W/Looper  (  538): Slow delivery took 355ms android.fg h=android.os.Handler c=com.android.server.am.SameProcessApplicationThread$$ExternalSyntheticLambda1@b54c5e m=0
+12-19 11:47:26.377 D/CompatibilityChangeReporter(  538): Compat change id reported: 184838306; UID 10192; state: DISABLED
+12-19 11:47:26.382 D/CompatibilityChangeReporter(  538): Compat change id reported: 185004937; UID 10192; state: DISABLED
+12-19 11:47:26.409 D/CompatibilityChangeReporter(  538): Compat change id reported: 197654537; UID 10192; state: ENABLED
+12-19 11:47:26.415 V/SplashScreenExceptionList(  538): SplashScreen checking exception for package ir.bushehrnavigator (target sdk:35) -> false
+12-19 11:47:26.425 D/CompatibilityChangeReporter(  538): Compat change id reported: 205907456; UID 10192; state: ENABLED
+12-19 11:47:26.438 D/SplashScreenView( 3577): Build android.window.SplashScreenView{5883d42 V.E...... ......ID 0,0-0,0}
+12-19 11:47:26.438 D/SplashScreenView( 3577): Icon: view: null drawable: null size: 0
+12-19 11:47:26.438 D/SplashScreenView( 3577): Branding: view: android.view.View{b86153 G.ED..... ......I. 0,0-0,0 #10204ef android:id/splashscreen_branding_view} drawable: null size w: 0 h: 0
+12-19 11:47:26.457 I/ActivityTaskManager(  538): Add Task{4c44471 #16 type=standard A=10192:ir.bushehrnavigator} to hidden list because adding Task{c93ab74 #17 type=standard A=10192:ir.bushehrnavigator}
+12-19 11:47:26.469 I/ActivityTaskManager(  538): START u0 {flg=0x10000000 cmp=ir.bushehrnavigator/.MainActivity (has extras)} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-19 11:47:26.472 W/system_server(  538): Long monitor contention with owner binder:538_5 (624) at void java.lang.Object.wait(long, int)(Object.java:-2) waiters=0 in void com.android.server.wm.WindowAnimator.lambda$new$1(long) for 239ms
+12-19 11:47:26.474 D/CompatibilityChangeReporter(  538): Compat change id reported: 168419799; UID 10192; state: DISABLED
+12-19 11:47:26.474 D/CompatibilityChangeReporter(  538): Compat change id reported: 273564678; UID 10192; state: DISABLED
+12-19 11:47:26.591 V/WindowManager(  538): Unknown focus tokens, dropping reportFocusChanged
+12-19 11:47:26.598 D/CompatibilityChangeReporter(  538): Compat change id reported: 135634846; UID 10192; state: DISABLED
+12-19 11:47:26.612 W/Looper  (  538): Drained
+12-19 11:47:26.623 W/Looper  (  538): Drained
+12-19 11:47:26.628 D/CompatibilityChangeReporter(  538): Compat change id reported: 143937733; UID 10192; state: ENABLED
+12-19 11:47:26.720 D/CompatibilityChangeReporter(  538): Compat change id reported: 265195908; UID 10192; state: ENABLED
+12-19 11:47:26.795 D/CoreBackPreview(  538): Window{52e2e55 u0 Splash Screen ir.bushehrnavigator}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@a3255f8, mPriority=0, mIsAnimationCallback=false}
+12-19 11:47:26.875 D/Zygote  (  344): Forked child process 7195
+12-19 11:47:26.879 W/ActivityManager(  538): Slow operation: 285ms so far, now at startProcess: returned from zygote!
+12-19 11:47:26.883 W/ActivityManager(  538): Slow operation: 289ms so far, now at startProcess: done updating battery stats
+12-19 11:47:26.883 W/ActivityManager(  538): Slow operation: 290ms so far, now at startProcess: building log message
+12-19 11:47:26.883 I/ActivityManager(  538): Start proc 7195:ir.bushehrnavigator/u0a192 for next-top-activity {ir.bushehrnavigator/ir.bushehrnavigator.MainActivity}
+12-19 11:47:26.883 W/ActivityManager(  538): Slow operation: 290ms so far, now at startProcess: starting to update pids map
+12-19 11:47:26.883 W/ActivityManager(  538): Slow operation: 290ms so far, now at startProcess: done updating pids map
+12-19 11:47:26.910 W/ActivityTaskManager(  538): Activity top resumed state loss timeout for ActivityRecord{9da520a u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+12-19 11:47:26.957 W/ActivityTaskManager(  538): Activity pause timeout for ActivityRecord{9da520a u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7}
+12-19 11:47:27.021 E/SurfaceSyncGroup( 1137): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[NexusLauncherActivity]#14) as ready
+12-19 11:47:27.158 W/Looper  (  538): Slow dispatch took 137ms main h=android.app.PropertyInvalidatedCache$AutoCorker$1 c=null m=0
+12-19 11:47:27.171 I/ushehrnavigator( 7195): Late-enabling -Xcheck:jni
+12-19 11:47:27.330 W/Looper  ( 3577): Slow dispatch took 174ms wmshell.main h=android.os.Handler c=null m=1
+12-19 11:47:27.358 E/SurfaceSyncGroup( 1137): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[NexusLauncherActivity]#15) as ready
+12-19 11:47:27.421 I/ushehrnavigator( 7195): Using CollectorTypeCC GC.
+12-19 11:47:27.425 W/ushehrnavigator( 7195): Unexpected CPU variant for x86: x86_64.
+12-19 11:47:27.425 W/ushehrnavigator( 7195): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-19 11:47:27.623 I/OpenGLRenderer( 1137): Davey! duration=1522ms; Flags=1, FrameTimelineVsyncId=114165, IntendedVsync=489456509899, Vsync=489506509897, InputEventId=0, HandleInputStart=489518103088, AnimationStart=489518103467, PerformTraversalsStart=489518103722, DrawStart=489696541667, FrameDeadline=489473176565, FrameInterval=489518065299, FrameStartTime=16666666, SyncQueued=490495405959, SyncStart=490502860681, IssueDrawCommandsStart=490516765700, SwapBuffers=490766323230, FrameCompleted=490985976249, DequeueBufferDuration=5825, QueueBufferDuration=16781661, GpuCompleted=490985976249, SwapBuffersCompleted=490979862194, DisplayPresentTime=-11708475988613325, CommandSubmissionCompleted=490766323230, 
+12-19 11:47:27.625 I/Choreographer( 2657): Skipped 45 frames!  The application may be doing too much work on its main thread.
+12-19 11:47:27.663 W/AppSearchIcing(  538): icing-search-engine.cc:283: Error: 5, Message: Document (com.google.android.googlequicksearchbox$OneSearchZeroStateGoogleSuggestions/default, zp) not found.
+12-19 11:47:27.695 I/Choreographer( 1137): Skipped 101 frames!  The application may be doing too much work on its main thread.
+12-19 11:47:27.710 I/adbd    (  422): jdwp connection from 7195
+12-19 11:47:27.715 D/OneSearchSuggestProvider( 1137): Created the binder channel successfully for end point service =com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService , mChannel=z1{delegate=s1{logId=25, target=directaddress:///AndroidComponentAddress%5BIntent%20%7B%20act=grpc.io.action.BIND%20cmp=com.google.android.googlequicksearchbox/com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService%20%7D%5D}} , mOneSearchConnection=X1.T@39c62ad
+12-19 11:47:27.756 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:47:27.759 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:47:27.759 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:47:27.759 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:47:27.795 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 11:47:27.945 W/Looper  ( 3577): Slow delivery took 202ms wmshell.main h=android.os.Handler c=com.android.wm.shell.common.ExecutorUtils$$ExternalSyntheticLambda0@718e439 m=0
+12-19 11:47:27.953 I/OpenGLRenderer( 1137): Davey! duration=1789ms; Flags=0, FrameTimelineVsyncId=114237, IntendedVsync=489606509893, Vsync=491289843159, InputEventId=0, HandleInputStart=491299027821, AnimationStart=491299028719, PerformTraversalsStart=491299089020, DrawStart=491299438494, FrameDeadline=491006509837, FrameInterval=491293327325, FrameStartTime=16666666, SyncQueued=491299618480, SyncStart=491299658309, IssueDrawCommandsStart=491299947112, SwapBuffers=491333034209, FrameCompleted=491395605092, DequeueBufferDuration=5347, QueueBufferDuration=530712, GpuCompleted=491395605092, SwapBuffersCompleted=491389596652, DisplayPresentTime=-11708475988613325, CommandSubmissionCompleted=491333034209, 
+12-19 11:47:28.011 W/Looper  ( 3577): Drained
+12-19 11:47:28.074 W/system_server(  538): Long monitor contention with owner binder:538_9 (995) at void com.android.server.am.ActivityManagerService.finishAttachApplicationInner(long, int, int)(ActivityManagerService.java:4940) waiters=0 in int com.android.server.am.ActivityManagerService.bindServiceInstance(android.app.IApplicationThread, android.os.IBinder, android.content.Intent, java.lang.String, android.app.IServiceConnection, long, java.lang.String, boolean, int, java.lang.String, android.app.IApplicationThread, java.lang.String, int) for 319ms
+12-19 11:47:28.090 W/A       ( 2657): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-19 11:47:28.110 D/CompatibilityChangeReporter( 7195): Compat change id reported: 171979766; UID 10192; state: ENABLED
+12-19 11:47:28.111 D/CompatibilityChangeReporter( 7195): Compat change id reported: 242716250; UID 10192; state: ENABLED
+12-19 11:47:28.131 W/ndroid.systemui( 3577): Suspending all threads took: 7.544ms
+12-19 11:47:28.148 D/OomAdjuster(  538): Not killing cached processes
+12-19 11:47:28.215 I/A       ( 2657): Created gRPC endpoint to "search" for service class com.google.android.apps.search.googleapp.search.suggest.plugins.onesearch.server.OneSearchSuggestService
+12-19 11:47:28.249 D/CompatibilityChangeReporter(  538): Compat change id reported: 170503758; UID 10192; state: ENABLED
+12-19 11:47:28.327 W/ziparchive( 7195): Unable to open '/data/app/~~onfjf933czVxkmIVoIvOhA==/ir.bushehrnavigator-7BW0dcxwaSPa6d_atxKKuw==/base.dm': No such file or directory
+12-19 11:47:28.327 W/ziparchive( 7195): Unable to open '/data/app/~~onfjf933czVxkmIVoIvOhA==/ir.bushehrnavigator-7BW0dcxwaSPa6d_atxKKuw==/base.dm': No such file or directory
+12-19 11:47:28.365 W/Looper  ( 3577): Slow dispatch took 71ms wmshell.main h=android.os.Handler c=null m=2
+12-19 11:47:28.369 I/ndroid.systemui( 3577): Background young concurrent copying GC freed 209106(9973KB) AllocSpace objects, 0(0B) LOS objects, 17% free, 20MB/24MB, paused 65us,18.524ms total 1.427s
+12-19 11:47:28.372 V/WindowManagerShell( 3577): onTransitionReady android.os.BinderProxy@a4bf188: {id=20 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@c852cb7} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=17)/@0x8385078 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@4ddfc24} m=CLOSE f=NONE leash=Surface(name=Task=16)/@0xd4f0351 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 11:47:28.372 V/WindowManagerShell( 3577): Playing animation for (#20)android.os.BinderProxy@a4bf188@0
+12-19 11:47:28.372 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.transition.DefaultMixedHandler@46700f
+12-19 11:47:28.372 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@ebc789c
+12-19 11:47:28.372 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@7a712a5
+12-19 11:47:28.373 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.recents.RecentsTransitionHandler@a6f667a
+12-19 11:47:28.373 V/ShellRecents( 3577): RecentsTransitionHandler.startAnimation: no controller found
+12-19 11:47:28.373 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.pip.PipTransition@f03fe2b
+12-19 11:47:28.373 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.splitscreen.StageCoordinator@c668288
+12-19 11:47:28.373 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.transition.RemoteTransitionHandler@9b3421
+12-19 11:47:28.373 V/WindowManagerShell( 3577): Transition doesn't have explicit remote, search filters for match for {id=20 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@c852cb7} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=17)/@0x8385078 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@4ddfc24} m=CLOSE f=NONE leash=Surface(name=Task=16)/@0xd4f0351 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 11:47:28.373 V/WindowManagerShell( 3577):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@7f1db23, appThread = android.app.IApplicationThread$Stub$Proxy@2d12820, debugName = LauncherToDream }}
+12-19 11:47:28.389 V/WindowManagerShell( 3577):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@60805d9, appThread = android.app.IApplicationThread$Stub$Proxy@208cb9e, debugName = QuickstepLaunchHome }}
+12-19 11:47:28.389 V/WindowManagerShell( 3577):  Delegate animation for #20 to null
+12-19 11:47:28.389 V/WindowManagerShell( 3577):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@e7d7046
+12-19 11:47:28.389 V/WindowManagerShell( 3577): start default transition animation, info = {id=20 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@c852cb7} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=17)/@0x8385078 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@4ddfc24} m=CLOSE f=NONE leash=Surface(name=Task=16)/@0xd4f0351 sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 11:47:28.392 V/WindowManagerShell( 3577): loadAnimation: anim=android.view.animation.AnimationSet@ab5dd53 animAttr=0xb type=CLOSE isEntrance=false
+12-19 11:47:28.393 V/WindowManagerShell( 3577): loadAnimation: anim=android.view.animation.AnimationSet@41dcb89 animAttr=0xa type=CLOSE isEntrance=true
+12-19 11:47:28.434 V/WindowManagerShell( 3577):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@e7d7046
+12-19 11:47:28.434 W/Looper  ( 3577): Slow dispatch took 62ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.Transitions$TransitionPlayerImpl$$ExternalSyntheticLambda0@a3d4652 m=0
+12-19 11:47:28.435 V/WindowManager(  538): Sent Transition #20 createdAt=12-19 11:47:25.806 via request=TransitionRequestInfo { type = CLOSE, triggerTask = TaskInfo{userId=0 taskId=16 displayId=0 isRunning=false baseIntent=Intent { flg=0x10000000 cmp=ir.bushehrnavigator/.MainActivity } baseActivity=null topActivity=null origActivity=null realActivity=ComponentInfo{ir.bushehrnavigator/ir.bushehrnavigator.MainActivity} numActivities=0 lastActiveTime=445169 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{cff8148 Task{4c44471 #16 type=standard A=10192:ir.bushehrnavigator}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=Rect(0, 128 - 0, 0) topActivityInfo=null launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=true isVisible=true isVisibleRequested=true isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-19 11:47:28.435 V/WindowManager(  538):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-19 11:47:28.435 V/WindowManager(  538):     info={id=20 t=CLOSE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{86c9a41 Task{c93ab74 #17 type=standard A=10192:ir.bushehrnavigator}}} m=OPEN f=MOVE_TO_TOP leash=Surface(name=Task=17)/@0x7b890e sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0},{WCT{RemoteToken{cff8148 Task{4c44471 #16 type=standard A=10192:ir.bushehrnavigator}}} m=CLOSE f=NONE leash=Surface(name=Task=16)/@0x165173a sb=Rect(0, 0 - 1080, 2400) eb=Rect(0, 0 - 1080, 2400) d=0}]}
+12-19 11:47:28.447 W/WindowManager(  538): Failed to deliver inset control state change to w=Window{ccaf5fd u0 ir.bushehrnavigator/ir.bushehrnavigator.MainActivity EXITING}
+12-19 11:47:28.447 W/WindowManager(  538): android.os.DeadObjectException
+12-19 11:47:28.447 W/WindowManager(  538): 	at android.os.BinderProxy.transactNative(Native Method)
+12-19 11:47:28.447 W/WindowManager(  538): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-19 11:47:28.447 W/WindowManager(  538): 	at android.view.IWindow$Stub$Proxy.insetsControlChanged(IWindow.java:479)
+12-19 11:47:28.447 W/WindowManager(  538): 	at com.android.server.wm.WindowState.notifyInsetsControlChanged(WindowState.java:3802)
+12-19 11:47:28.447 W/WindowManager(  538): 	at com.android.server.wm.InsetsStateController.lambda$notifyPendingInsetsControlChanged$3(InsetsStateController.java:343)
+12-19 11:47:28.447 W/WindowManager(  538): 	at com.android.server.wm.InsetsStateController.$r8$lambda$8yykPRG1GyNq_J17QvL9d5xANMc(InsetsStateController.java:0)
+12-19 11:47:28.447 W/WindowManager(  538): 	at com.android.server.wm.InsetsStateController$$ExternalSyntheticLambda2.run(R8$$SyntheticClass:0)
+12-19 11:47:28.447 W/WindowManager(  538): 	at com.android.server.wm.WindowAnimator.executeAfterPrepareSurfacesRunnables(WindowAnimator.java:294)
+12-19 11:47:28.447 W/WindowManager(  538): 	at com.android.server.wm.RootWindowContainer.performSurfacePlacementNoTrace(RootWindowContainer.java:811)
+12-19 11:47:28.447 W/WindowManager(  538): 	at com.android.server.wm.RootWindowContainer.performSurfacePlacement(RootWindowContainer.java:756)
+12-19 11:47:28.447 W/WindowManager(  538): 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacementLoop(WindowSurfacePlacer.java:177)
+12-19 11:47:28.447 W/WindowManager(  538): 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement(WindowSurfacePlacer.java:126)
+12-19 11:47:28.447 W/WindowManager(  538): 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement(WindowSurfacePlacer.java:115)
+12-19 11:47:28.447 W/WindowManager(  538): 	at com.android.server.wm.WindowSurfacePlacer$Traverser.run(WindowSurfacePlacer.java:57)
+12-19 11:47:28.447 W/WindowManager(  538): 	at android.os.Handler.handleCallback(Handler.java:958)
+12-19 11:47:28.447 W/WindowManager(  538): 	at android.os.Handler.dispatchMessage(Handler.java:99)
+12-19 11:47:28.447 W/WindowManager(  538): 	at android.os.Looper.loopOnce(Looper.java:205)
+12-19 11:47:28.447 W/WindowManager(  538): 	at android.os.Looper.loop(Looper.java:294)
+12-19 11:47:28.447 W/WindowManager(  538): 	at android.os.HandlerThread.run(HandlerThread.java:67)
+12-19 11:47:28.447 W/WindowManager(  538): 	at com.android.server.ServiceThread.run(ServiceThread.java:46)
+12-19 11:47:28.478 W/Looper  ( 3577): Slow dispatch took 31ms wmshell.anim h=android.view.Choreographer$FrameHandler c=android.view.Choreographer$FrameDisplayEventReceiver@f6fafb5 m=0
+12-19 11:47:28.519 V/WindowManagerShell( 3577): Transition animation finished (aborted=false), notifying core (#20)android.os.BinderProxy@a4bf188@0
+12-19 11:47:28.525 I/Choreographer(  538): Skipped 33 frames!  The application may be doing too much work on its main thread.
+12-19 11:47:28.597 W/system_server(  538): Long monitor contention with owner android.anim (565) at void com.android.server.wm.InputMonitor$UpdateInputWindows.run()(InputMonitor.java:140) waiters=2 in android.app.ActivityTaskManager$RootTaskInfo com.android.server.wm.ActivityTaskManagerService.getFocusedRootTaskInfo() for 229ms
+12-19 11:47:28.600 W/WindowManager(  538): Exception thrown during dispatchAppVisibility Window{ccaf5fd u0 ir.bushehrnavigator/ir.bushehrnavigator.MainActivity EXITING}
+12-19 11:47:28.600 W/WindowManager(  538): android.os.DeadObjectException
+12-19 11:47:28.600 W/WindowManager(  538): 	at android.os.BinderProxy.transactNative(Native Method)
+12-19 11:47:28.600 W/WindowManager(  538): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-19 11:47:28.600 W/WindowManager(  538): 	at android.view.IWindow$Stub$Proxy.dispatchAppVisibility(IWindow.java:546)
+12-19 11:47:28.600 W/WindowManager(  538): 	at com.android.server.wm.WindowState.sendAppVisibilityToClients(WindowState.java:3271)
+12-19 11:47:28.600 W/WindowManager(  538): 	at com.android.server.wm.WindowContainer.sendAppVisibilityToClients(WindowContainer.java:1221)
+12-19 11:47:28.600 W/WindowManager(  538): 	at com.android.server.wm.WindowToken.setClientVisible(WindowToken.java:409)
+12-19 11:47:28.600 W/WindowManager(  538): 	at com.android.server.wm.ActivityRecord.setClientVisible(ActivityRecord.java:6946)
+12-19 11:47:28.600 W/WindowManager(  538): 	at com.android.server.wm.ActivityRecord.postApplyAnimation(ActivityRecord.java:5637)
+12-19 11:47:28.600 W/WindowManager(  538): 	at com.android.server.wm.ActivityRecord.commitVisibility(ActivityRecord.java:5580)
+12-19 11:47:28.600 W/WindowManager(  538): 	at com.android.server.wm.Transition.finishTransition(Transition.java:1151)
+12-19 11:47:28.600 W/WindowManager(  538): 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:868)
+12-19 11:47:28.600 W/WindowManager(  538): 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:396)
+12-19 11:47:28.600 W/WindowManager(  538): 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:286)
+12-19 11:47:28.600 W/WindowManager(  538): 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:181)
+12-19 11:47:28.600 W/WindowManager(  538): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-19 11:47:28.600 W/WindowManager(  538): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-19 11:47:28.600 I/Process (  538): Sending signal. PID: 7061 SIG: 9
+12-19 11:47:28.603 W/WindowManager(  538): Failed to deliver inset control state change to w=Window{ccaf5fd u0 ir.bushehrnavigator/ir.bushehrnavigator.MainActivity EXITING}
+12-19 11:47:28.603 W/WindowManager(  538): android.os.DeadObjectException
+12-19 11:47:28.603 W/WindowManager(  538): 	at android.os.BinderProxy.transactNative(Native Method)
+12-19 11:47:28.603 W/WindowManager(  538): 	at android.os.BinderProxy.transact(BinderProxy.java:584)
+12-19 11:47:28.603 W/WindowManager(  538): 	at android.view.IWindow$Stub$Proxy.insetsControlChanged(IWindow.java:479)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.WindowState.notifyInsetsControlChanged(WindowState.java:3802)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.InsetsStateController.lambda$notifyPendingInsetsControlChanged$3(InsetsStateController.java:343)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.InsetsStateController.$r8$lambda$8yykPRG1GyNq_J17QvL9d5xANMc(InsetsStateController.java:0)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.InsetsStateController$$ExternalSyntheticLambda2.run(R8$$SyntheticClass:0)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.WindowAnimator.executeAfterPrepareSurfacesRunnables(WindowAnimator.java:294)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.RootWindowContainer.performSurfacePlacementNoTrace(RootWindowContainer.java:811)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.RootWindowContainer.performSurfacePlacement(RootWindowContainer.java:756)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacementLoop(WindowSurfacePlacer.java:177)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement(WindowSurfacePlacer.java:126)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.WindowSurfacePlacer.performSurfacePlacement(WindowSurfacePlacer.java:115)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.WindowState.setupWindowForRemoveOnExit(WindowState.java:2538)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.WindowState.removeIfPossible(WindowState.java:2498)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.WindowToken.removeAllWindowsIfPossible(WindowToken.java:249)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.ActivityRecord.removeIfPossible(ActivityRecord.java:4259)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.ActivityRecord.handleCompleteDeferredRemoval(ActivityRecord.java:4266)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval(WindowContainer.java:1396)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.TaskFragment.handleCompleteDeferredRemoval(TaskFragment.java:2844)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval(WindowContainer.java:1396)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval(WindowContainer.java:1396)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval(WindowContainer.java:1396)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval(WindowContainer.java:1396)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval(WindowContainer.java:1396)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.WindowContainer.handleCompleteDeferredRemoval(WindowContainer.java:1396)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.DisplayContent.handleCompleteDeferredRemoval(DisplayContent.java:3382)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.Transition.finishTransition(Transition.java:1322)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.TransitionController.finishTransition(TransitionController.java:868)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.WindowOrganizerController.finishTransition(WindowOrganizerController.java:396)
+12-19 11:47:28.603 W/WindowManager(  538): 	at android.window.IWindowOrganizerController$Stub.onTransact(IWindowOrganizerController.java:286)
+12-19 11:47:28.603 W/WindowManager(  538): 	at com.android.server.wm.WindowOrganizerController.onTransact(WindowOrganizerController.java:181)
+12-19 11:47:28.603 W/WindowManager(  538): 	at android.os.Binder.execTransactInternal(Binder.java:1339)
+12-19 11:47:28.603 W/WindowManager(  538): 	at android.os.Binder.execTransact(Binder.java:1275)
+12-19 11:47:28.607 V/WindowManager(  538): Finish Transition #20: created at 12-19 11:47:25.806 collect-started=0.495ms request-sent=1.711ms started=46.267ms ready=1981.567ms sent=2406.786ms finished=2792.307ms
+12-19 11:47:28.617 W/ActivityManager(  538): setHasOverlayUi called on unknown pid: 7061
+12-19 11:47:28.626 V/WindowManagerShell( 3577): Track 0 became idle
+12-19 11:47:28.626 V/WindowManagerShell( 3577): All active transition animations finished
+12-19 11:47:28.626 W/Looper  ( 3577): Slow dispatch took 121ms wmshell.main h=android.os.Handler c=com.android.wm.shell.transition.DefaultTransitionHandler$$ExternalSyntheticLambda0@ed2b128 m=0
+12-19 11:47:28.676 E/BpTransactionCompletedListener(  409): Failed to transact (-32)
+12-19 11:47:28.676 E/BpTransactionCompletedListener(  409): Failed to transact (-32)
+12-19 11:47:28.775 D/EGL_emulation( 3577): app_time_stats: avg=28727.15ms min=28727.15ms max=28727.15ms count=1
+12-19 11:47:28.870 I/A       ( 2657): GMSCore Auth returned 0 accounts.
+12-19 11:47:28.870 I/A       ( 2657): GoogleOwnersProvider returned 0 accounts.
+12-19 11:47:28.957 D/EGL_emulation( 3577): app_time_stats: avg=41131.73ms min=41131.73ms max=41131.73ms count=1
+12-19 11:47:29.101 I/resolv  (  343): GetAddrInfoHandler::run: {0 262144 0 983040 10132 0}
+12-19 11:47:29.109 I/resolv  (  343): res_nmkquery: (QUERY, IN, A)
+12-19 11:47:29.112 I/resolv  (  343): doQuery: rcode=0, ancount=0, return value=-3
+12-19 11:47:29.135 I/resolv  (  343): GetAddrInfoHandler::run: {0 262144 0 983040 10132 0}
+12-19 11:47:29.142 I/resolv  (  343): res_nmkquery: (QUERY, IN, A)
+12-19 11:47:29.142 I/resolv  (  343): doQuery: rcode=0, ancount=0, return value=-3
+12-19 11:47:29.148 W/A       ( 2657): GetSuggestions failed
+12-19 11:47:29.148 W/A       ( 2657): com.google.frameworks.client.data.android.ab: Http networking stack error
+12-19 11:47:29.148 W/A       ( 2657): 	at com.google.frameworks.client.data.android.y.run(PG:7)
+12-19 11:47:29.148 W/A       ( 2657): 	at com.google.android.libraries.i.ae.run(PG:1)
+12-19 11:47:29.148 W/A       ( 2657): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 11:47:29.148 W/A       ( 2657): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 11:47:29.148 W/A       ( 2657): 	at com.google.android.libraries.i.k.run(PG:2)
+12-19 11:47:29.148 W/A       ( 2657): 	at com.google.android.libraries.i.p.run(PG:4)
+12-19 11:47:29.148 W/A       ( 2657): 	at java.lang.Thread.run(Thread.java:1012)
+12-19 11:47:29.148 W/A       ( 2657): Caused by: iq: Exception in CronetUrlRequest: net::ERR_INTERNET_DISCONNECTED, ErrorCode=2, InternalErrorCode=-106, Retryable=false
+12-19 11:47:29.148 W/A       ( 2657): 	at org.chromium.net.impl.CronetUrlRequest.onError(:com.google.android.gms.dynamite_cronetdynamite@231818047@23.18.18 (190800-0):5)
+12-19 11:47:29.151 E/OneSearchSuggestProvider( 1137): Unable to get suggestions from AGA
+12-19 11:47:29.151 E/OneSearchSuggestProvider( 1137): io.grpc.StatusRuntimeException: UNKNOWN
+12-19 11:47:29.151 E/OneSearchSuggestProvider( 1137): 	at S2.d.a(Unknown Source:68)
+12-19 11:47:29.151 E/OneSearchSuggestProvider( 1137): 	at io.grpc.internal.p.b(Unknown Source:32)
+12-19 11:47:29.151 E/OneSearchSuggestProvider( 1137): 	at io.grpc.internal.p.a(Unknown Source:14)
+12-19 11:47:29.151 E/OneSearchSuggestProvider( 1137): 	at io.grpc.internal.C.run(Unknown Source:6)
+12-19 11:47:29.151 E/OneSearchSuggestProvider( 1137): 	at io.grpc.internal.y2.run(Unknown Source:18)
+12-19 11:47:29.151 E/OneSearchSuggestProvider( 1137): 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1145)
+12-19 11:47:29.151 E/OneSearchSuggestProvider( 1137): 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:644)
+12-19 11:47:29.151 E/OneSearchSuggestProvider( 1137): 	at java.lang.Thread.run(Thread.java:1012)
+12-19 11:47:29.159 D/SearchTargetUtil( 1137):  query= size=0
+12-19 11:47:30.006 I/ndroid.systemui( 3577): Background concurrent copying GC freed 370999(17MB) AllocSpace objects, 0(0B) LOS objects, 49% free, 22MB/44MB, paused 55us,61us total 939.424ms
+12-19 11:47:30.087 D/nativeloader( 7195): Configuring clns-6 for other apk /data/app/~~onfjf933czVxkmIVoIvOhA==/ir.bushehrnavigator-7BW0dcxwaSPa6d_atxKKuw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~onfjf933czVxkmIVoIvOhA==/ir.bushehrnavigator-7BW0dcxwaSPa6d_atxKKuw==/lib/x86_64:/data/app/~~onfjf933czVxkmIVoIvOhA==/ir.bushehrnavigator-7BW0dcxwaSPa6d_atxKKuw==/base.apk!/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/ir.bushehrnavigator
+12-19 11:47:30.097 V/GraphicsEnvironment( 7195): Currently set values for:
+12-19 11:47:30.097 V/GraphicsEnvironment( 7195):   angle_gl_driver_selection_pkgs=[]
+12-19 11:47:30.097 V/GraphicsEnvironment( 7195):   angle_gl_driver_selection_values=[]
+12-19 11:47:30.097 V/GraphicsEnvironment( 7195): ANGLE GameManagerService for ir.bushehrnavigator: false
+12-19 11:47:30.097 V/GraphicsEnvironment( 7195): ir.bushehrnavigator is not listed in per-application setting
+12-19 11:47:30.097 V/GraphicsEnvironment( 7195): Neither updatable production driver nor prerelease driver is supported.
+12-19 11:47:30.114 I/ActivityManager(  538): Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 7195
+12-19 11:47:30.122 D/libEGL  ( 7195): loaded /vendor/lib64/egl/libEGL_emulation.so
+12-19 11:47:30.124 D/libEGL  ( 7195): loaded /vendor/lib64/egl/libGLESv1_CM_emulation.so
+12-19 11:47:30.131 D/libEGL  ( 7195): loaded /vendor/lib64/egl/libGLESv2_emulation.so
+12-19 11:47:30.238 D/CompatibilityChangeReporter( 7195): Compat change id reported: 237531167; UID 10192; state: DISABLED
+12-19 11:47:30.240 W/OpenGLRenderer( 7195): Unknown dataspace 0
+12-19 11:47:30.462 E/TaskPersister(  538): File error accessing recents directory (directory doesn't exist?).
+12-19 11:47:30.510 D/CoreBackPreview(  538): Window{a3d871e u0 ir.bushehrnavigator/ir.bushehrnavigator.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@32391b, mPriority=0, mIsAnimationCallback=false}
+12-19 11:47:30.663 W/ushehrnavigator( 7195): Accessing hidden field Landroid/graphics/Typeface;->sSystemFontMap:Ljava/util/Map; (unsupported, reflection, allowed)
+12-19 11:47:30.739 D/CompatibilityChangeReporter(  538): Compat change id reported: 161145287; UID 10192; state: ENABLED
+12-19 11:47:30.802 W/OpenGLRenderer( 7195): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+12-19 11:47:30.841 I/hwservicemanager(  144): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-19 11:47:30.844 I/Gralloc4( 7195): mapper 4.x is not supported
+12-19 11:47:31.199 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-19 11:47:31.088 E/platform( 7195): Failed to open rendernode: No such file or directory
+12-19 11:47:31.107 I/androidemu( 7195): HealthMonitor enabled. Returning monitor.
+12-19 11:47:31.117 D/vulkan  ( 7195): searching for layers in '/data/app/~~onfjf933czVxkmIVoIvOhA==/ir.bushehrnavigator-7BW0dcxwaSPa6d_atxKKuw==/lib/x86_64'
+12-19 11:47:31.117 D/vulkan  ( 7195): searching for layers in '/data/app/~~onfjf933czVxkmIVoIvOhA==/ir.bushehrnavigator-7BW0dcxwaSPa6d_atxKKuw==/base.apk!/lib/x86_64'
+12-19 11:47:32.044 E/SurfaceSyncGroup( 7195): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(wmsSync-VRI[MainActivity]#1) as ready
+12-19 11:47:32.048 E/SurfaceSyncGroup( 7195): Failed to receive transaction ready in 1000ms. Marking SurfaceSyncGroup(VRI[MainActivity]#2) as ready
+12-19 11:47:32.074 W/ziparchive(  538): Unable to open '/data/app/~~onfjf933czVxkmIVoIvOhA==/ir.bushehrnavigator-7BW0dcxwaSPa6d_atxKKuw==/base.dm': No such file or directory
+12-19 11:47:32.103 I/ActivityTaskManager(  538): Displayed ir.bushehrnavigator/.MainActivity for user 0: +5s841ms
+12-19 11:47:32.228 W/WindowOnBackDispatcher( 3577): sendCancelIfRunning: isInProgress=falsecallback=android.view.ViewRootImpl$$ExternalSyntheticLambda17@6a5e2b4
+12-19 11:47:32.240 W/InputManager-JNI(  538): Input channel object '52e2e55 Splash Screen ir.bushehrnavigator (client)' was disposed without first being removed with the input manager!
+12-19 11:47:32.242 D/CoreBackPreview(  538): Window{52e2e55 u0 Splash Screen ir.bushehrnavigator EXITING}: Setting back callback null
+12-19 11:47:32.407 D/EGL_emulation( 3577): app_time_stats: avg=3632.12ms min=3632.12ms max=3632.12ms count=1
+12-19 11:47:32.432 D/OneSearchSuggestProvider( 1137): Shut down the binder channel
+12-19 11:47:32.471 I/IPCThreadState( 1137): oneway function results for code 2 on binder at 0x7237906b2110 will be dropped but finished with status UNKNOWN_TRANSACTION
+12-19 11:47:32.520 I/ImeTracker( 1137): com.google.android.apps.nexuslauncher:f55b1a55: onRequestHide at ORIGIN_CLIENT_HIDE_SOFT_INPUT reason HIDE_SOFT_INPUT
+12-19 11:47:32.520 I/ImeTracker( 1137): com.google.android.apps.nexuslauncher:f55b1a55: onFailed at PHASE_CLIENT_VIEW_SERVED
+12-19 11:47:32.661 I/PBSessionCacheImpl( 2657): Deleted sessionId[11687407260456494] from persistence.
+12-19 11:47:32.708 W/SearchServiceCore( 2657): Abort, client detached.
+12-19 11:47:33.177 I/resolv  (  343): GetAddrInfoHandler::run: {0 786432 0 983040 10125 0}
+12-19 11:47:33.180 W/enyb    ( 2833): [{0}] Failed to resolve name. status={1}
+12-19 11:47:33.241 I/resolv  (  343): GetAddrInfoHandler::run: {0 786432 0 983040 10125 0}
+12-19 11:47:33.242 W/enyb    ( 5504): [{0}] Failed to resolve name. status={1}
+12-19 11:47:34.202 W/healthd (    0): battery l=100 v=5000 t=25.0 h=2 st=2 c=900000 fc=3000000 cc=10 chg=a
+12-19 11:47:33.855 D/OomAdjuster(  538): Not killing cached processes
+12-19 11:47:34.411 I/InputDispatcher(  538): a3d871e ir.bushehrnavigator/ir.bushehrnavigator.MainActivity (server) spent 2075ms processing FocusEvent(hasFocus=true)
+12-19 11:47:34.469 D/goldfish_vulkan( 7195): ensureSyncDeviceFd: created sync device for current Vulkan process: 141
+12-19 11:47:34.470 I/OpenGLRenderer( 7195): Davey! duration=4288ms; Flags=1, FrameTimelineVsyncId=115181, IntendedVsync=493723176395, Vsync=493839843057, InputEventId=0, HandleInputStart=493844621162, AnimationStart=493844624230, PerformTraversalsStart=493844702996, DrawStart=494647569319, FrameDeadline=493739843061, FrameInterval=493844519062, FrameStartTime=16666666, SyncQueued=494775495743, SyncStart=494775827572, IssueDrawCommandsStart=494780670446, SwapBuffers=497839033701, FrameCompleted=498011629932, DequeueBufferDuration=2433307, QueueBufferDuration=1665471, GpuCompleted=498011629932, SwapBuffersCompleted=498003673503, DisplayPresentTime=0, CommandSubmissionCompleted=497839033701, 
+12-19 11:47:34.495 D/EGL_emulation( 3577): app_time_stats: avg=5537.97ms min=5537.97ms max=5537.97ms count=1
+12-19 11:47:34.558 I/Choreographer( 7195): Skipped 254 frames!  The application may be doing too much work on its main thread.
+12-19 11:47:34.579 V/Mbgl-ConnectivityReceiver( 7195): connected - false
+12-19 11:47:34.639 I/FontLog ( 5504): Received query Noto Color Emoji Compat, URI content://com.google.android.gms.fonts [CONTEXT service_id=132 ]
+12-19 11:47:34.640 I/FontLog ( 5504): Query [emojicompat-emoji-font] resolved to {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} [CONTEXT service_id=132 ]
+12-19 11:47:34.669 I/resolv  (  343): GetAddrInfoHandler::run: {0 786432 0 983040 10125 0}
+12-19 11:47:34.671 W/FontLog ( 5504): Connection failure for https://fonts.gstatic.com/s/a/5019298b144670e7ead9c5d585ab67e1a084ce0cf560d0be57be477fc3160cb1.ttf [CONTEXT service_id=132 ]
+12-19 11:47:34.672 W/FontLog ( 5504): https://fonts.gstatic.com/s/a/5019298b144670e7ead9c5d585ab67e1a084ce0cf560d0be57be477fc3160cb1.ttf Status{statusCode=Unable to resolve host "fonts.gstatic.com": No address associated with hostname, resolution=null}; declaring failure [CONTEXT service_id=132 ]
+12-19 11:47:34.673 I/FontLog ( 5504): Fetch {Noto Color Emoji Compat, wdth 100.0, wght 400, ital 0.0, bestEffort false} end status Status{statusCode=Unable to resolve host "fonts.gstatic.com": No address associated with hostname, resolution=null} [CONTEXT service_id=132 ]
+12-19 11:47:34.679 D/CompatibilityChangeReporter(  538): Compat change id reported: 214016041; UID 10192; state: ENABLED
+12-19 11:47:34.680 I/ImeTracker(  538): ir.bushehrnavigator:85011fd7: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-19 11:47:34.680 I/ImeTracker(  538): ir.bushehrnavigator:85011fd7: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-19 11:47:34.715 I/GoogleInputMethodService( 1524): GoogleInputMethodService.onFinishInput():3227 
+12-19 11:47:34.720 I/GoogleInputMethodService( 1524): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 0, unlocked = true
+12-19 11:47:34.721 I/GoogleInputMethodService( 1524): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=ir.bushehrnavigator fieldId=0 fieldName=null extras=null}, false)
+12-19 11:47:34.722 I/GoogleInputMethodService( 1524): GoogleInputMethodService.shouldHideHeaderOnInitialState():4008 ShouldHideHeaderOnInitialState = false
+12-19 11:47:34.722 I/GoogleInputMethodService( 1524): GoogleInputMethodService.updateDeviceLockedStatus():2087 repeatCheckTimes = 2, unlocked = true
+12-19 11:47:35.674 I/OpenGLRenderer( 7195): Davey! duration=760ms; Flags=0, FrameTimelineVsyncId=116892, IntendedVsync=498239842881, Vsync=498273176213, InputEventId=0, HandleInputStart=498284306802, AnimationStart=498284310309, PerformTraversalsStart=498328933160, DrawStart=498329488227, FrameDeadline=498256509547, FrameInterval=498284248160, FrameStartTime=16666666, SyncQueued=498333127324, SyncStart=498351419461, IssueDrawCommandsStart=498355753031, SwapBuffers=498694007142, FrameCompleted=499018988184, DequeueBufferDuration=2841432, QueueBufferDuration=11526962, GpuCompleted=499016084515, SwapBuffersCompleted=499018988184, DisplayPresentTime=0, CommandSubmissionCompleted=498694007142, 
+12-19 11:47:35.743 I/ndroid.systemui( 3577): Background young concurrent copying GC freed 548807(25MB) AllocSpace objects, 0(0B) LOS objects, 65% free, 12MB/36MB, paused 114us,39us total 123.297ms
+12-19 11:47:35.785 D/ProfileInstaller( 7195): Installing profile for ir.bushehrnavigator
+12-19 11:47:37.022 D/EGL_emulation( 7195): app_time_stats: avg=869.36ms min=251.78ms max=1343.83ms count=3
+12-19 11:47:37.289 I/ndroid.systemui( 3577): Background young concurrent copying GC freed 521246(23MB) AllocSpace objects, 0(0B) LOS objects, 65% free, 12MB/36MB, paused 66us,41us total 109.278ms
+12-19 11:47:37.804 I/ushehrnavigator( 7195): Background concurrent copying GC freed 141637(6480KB) AllocSpace objects, 47(5080KB) LOS objects, 49% free, 6894KB/13MB, paused 760us,34us total 378.298ms
+12-19 11:47:38.899 D/OomAdjuster(  538): Not killing cached processes
+12-19 11:47:38.900 D/BoundBrokerSvc( 5504): onUnbind: Intent { act=com.google.android.gms.auth.account.data.service.START pkg=com.google.android.gms }
+12-19 11:47:38.985 D/BoundBrokerSvc( 5504): onUnbind: Intent { act=com.google.android.gms.gmscompliance.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentBoundBrokerService }
+12-19 11:47:38.985 D/BoundBrokerSvc( 5504): onUnbind: Intent { act=com.google.android.gms.clearcut.bootcount.service.START pkg=com.google.android.gms }
+12-19 11:47:39.024 I/ndroid.systemui( 3577): Background young concurrent copying GC freed 517445(23MB) AllocSpace objects, 0(0B) LOS objects, 60% free, 14MB/36MB, paused 39us,43us total 396.249ms
+12-19 11:47:39.100 I/.gms.persistent( 5504): Background young concurrent copying GC freed 41283(1813KB) AllocSpace objects, 0(0B) LOS objects, 7% free, 21MB/23MB, paused 56us,19us total 114.871ms
+12-19 11:47:39.598 I/BushehrDbg( 7195): attempt 1 lat=28.95000000000003 lon=50.829999999999984 zoom=14.0 wanted 28.95,50.83,14.0
+12-19 11:47:42.103 I/ndroid.systemui( 3577): Background young concurrent copying GC freed 516138(23MB) AllocSpace objects, 0(0B) LOS objects, 61% free, 14MB/36MB, paused 46us,45us total 119.181ms
+12-19 11:47:42.603 I/BushehrDbg( 7195): recheck 1 lat=28.95000000000003 lon=50.829999999999984 zoom=14.0
+12-19 11:47:44.105 I/BushehrDbg( 7195): final lat=28.95000000000003 lon=50.829999999999984 zoom=14.0
+12-19 11:47:44.679 D/ActivityManager(  538): freezing 1981 com.google.process.gapps
+12-19 11:47:44.893 D/ActivityManager(  538): freezing 2833 com.google.android.gms
+12-19 11:47:45.273 I/WorkerManager( 2657): dispose()
+12-19 11:47:45.274 W/A       ( 2657): Queue length for executor EventBus is now 11. Perhaps some tasks are too long, or the pool is too small.
+12-19 11:47:48.679 D/ActivityManager(  538): sync unfroze 4552 com.google.android.projection.gearhead:shared for 6
+12-19 11:47:48.680 D/OomAdjuster(  538): Not killing cached processes
+12-19 11:47:48.700 I/GH.IconVerifyService( 4552): triggerSource = BOOT_COMPLETE, componentState = 2
+12-19 11:47:48.716 W/gearhead:shared( 4552): Accessing hidden field Ljava/util/Collections$SynchronizedCollection;->mutex:Ljava/lang/Object; (max-target-o, reflection, denied)
+12-19 11:47:48.717 W/gearhead:shared( 4552): Accessing hidden method Ljava/util/Collections$SynchronizedSet;-><init>(Ljava/util/Set;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-19 11:47:48.717 W/gearhead:shared( 4552): Accessing hidden method Ljava/util/Collections$SynchronizedCollection;-><init>(Ljava/util/Collection;Ljava/lang/Object;)V (max-target-o, reflection, denied)
+12-19 11:47:48.729 D/CompatibilityChangeReporter(  538): Compat change id reported: 261072174; UID 10123; state: ENABLED
+12-19 11:47:57.421 D/TaplEvents( 1137): TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_DOWN, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1200.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=520998, downTime=520998, deviceId=-1, source=0x1002, displayId=0, eventId=-595549945 }
+12-19 11:47:58.284 D/EGL_emulation( 7195): app_time_stats: avg=10624.27ms min=232.66ms max=21015.88ms count=2
+12-19 11:47:58.788 D/ActivityManager(  538): freezing 4552 com.google.android.projection.gearhead:shared
+12-19 11:47:58.917 D/TaplEvents( 1137): TIS / TouchInteractionService.onInputEvent: MotionEvent { action=ACTION_UP, actionButton=0, id[0]=0, x[0]=540.0, y[0]=1200.0, toolType[0]=TOOL_TYPE_FINGER, buttonState=0, classification=NONE, metaState=0, flags=0x0, edgeFlags=0x0, pointerCount=1, historySize=0, eventTime=522510, downTime=520998, deviceId=-1, source=0x1002, displayId=0, eventId=-311210674 }
+12-19 11:48:00.070 D/EGL_emulation( 3577): app_time_stats: avg=27663.00ms min=27663.00ms max=27663.00ms count=1
+12-19 11:48:00.077 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:48:00.077 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:48:00.077 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:48:00.085 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:48:00.119 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:48:00.120 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:48:00.120 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:48:00.123 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:48:00.124 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 11:48:00.134 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 11:48:00.150 W/PageIndicator( 3577): Total number of pages invalid: 0. Assuming 1 page.
+12-19 11:48:00.150 W/PageIndicator( 3577): Total number of pages invalid: 0. Assuming 1 page.
+12-19 11:48:02.219 D/ActivityManager(  538): sync unfroze 1600 com.google.process.gservices for 7
+12-19 11:48:03.075 W/BpBinder( 7291): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-19 11:48:03.075 W/ProcessState( 7291): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-19 11:48:03.455 I/servicemanager(    0): Could not find android.hardware.graphics.allocator.IAllocator/default in the VINTF manifest.
+12-19 11:48:03.105 I/hwservicemanager(  144): getTransport: Cannot find entry android.hardware.graphics.mapper@4.0::IMapper/default in either framework or device VINTF manifest.
+12-19 11:48:03.106 I/Gralloc4( 7291): mapper 4.x is not supported
+12-19 11:48:03.420 I/ndroid.systemui( 3577): Background young concurrent copying GC freed 466797(21MB) AllocSpace objects, 0(0B) LOS objects, 54% free, 16MB/36MB, paused 146us,39us total 103.351ms
+12-19 11:48:04.075 I/MediaProvider( 1630): Deleted 0 0 0 0 0 0 1 items on external_primary due to com.android.shell
+12-19 11:48:04.240 D/AndroidRuntime( 7295): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-19 11:48:04.248 I/AndroidRuntime( 7295): Using default boot image
+12-19 11:48:04.248 I/AndroidRuntime( 7295): Leaving lock profiling enabled
+12-19 11:48:04.251 I/app_process( 7295): Core platform API reporting enabled, enforcing=false
+12-19 11:48:04.252 I/app_process( 7295): Using CollectorTypeCC GC.
+12-19 11:48:04.417 D/nativeloader( 7295): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-19 11:48:04.432 D/app_process( 7295): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-19 11:48:04.432 D/app_process( 7295): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-19 11:48:04.439 W/app_process( 7295): Unexpected CPU variant for x86: x86_64.
+12-19 11:48:04.439 W/app_process( 7295): Known variants: atom, sandybridge, silvermont, goldmont, goldmont-plus, tremont, kabylake, default
+12-19 11:48:04.440 W/app_process( 7295): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]} | PCL[])
+12-19 11:48:04.441 W/app_process( 7295): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*4168958247]{PCL[/system/framework/android.test.base.jar*836642756]#PCL[/system/framework/android.test.mock.jar*3186112116]}#PCL[/system/framework/android.test.base.jar*836642756]} | PCL[/system/framework/android.test.runner.jar*4168958247])
+12-19 11:48:04.458 W/main    ( 7295): type=1400 audit(0.0:37): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-19 11:48:04.467 W/libc    ( 7295): Access denied finding property "ro.product.name_for_attestation"
+12-19 11:48:04.467 W/libc    ( 7295): Access denied finding property "ro.product.brand_for_attestation"
+12-19 11:48:04.468 W/libc    ( 7295): Access denied finding property "ro.product.model_for_attestation"
+12-19 11:48:04.472 D/AndroidRuntime( 7295): Calling main entry com.android.commands.uiautomator.Launcher
+12-19 11:48:04.466 W/main    ( 7295): type=1400 audit(0.0:38): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-19 11:48:04.481 D/UiAutomationConnection( 7295): Created on user UserHandle{0}
+12-19 11:48:04.481 I/UiAutomation( 7295): Initialized for user 0 on display 0
+12-19 11:48:04.481 W/UiAutomation( 7295): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-19 11:48:04.466 W/main    ( 7295): type=1400 audit(0.0:39): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=86 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-19 11:48:04.484 D/AccessibilityManagerService(  538): changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-19 11:48:04.484 I/UiAutomationManager(  538): Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-19 11:48:04.504 W/WindowMagnificationMgr(  538): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 11:48:04.505 V/UiAutomation( 7295): Init UiAutomation@5fbcb2b[id=7, displayId=0, flags=0]
+12-19 11:48:04.507 I/AiAiEcho( 1661): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 11:48:04.533 W/WindowMagnificationMgr(  538): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 11:48:04.537 I/A       ( 2657): NGA disabled due to not being eligible.
+12-19 11:48:04.630 D/OomAdjuster(  538): Not killing cached processes
+12-19 11:48:04.638 D/BatterySaverPolicy(  538): accessibility changed to true, updating policy.
+12-19 11:48:04.647 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:48:04.647 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:48:04.647 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:48:04.649 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:48:04.653 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 11:48:04.655 I/AiAiEcho( 1661): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 11:48:04.656 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:48:04.656 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:48:04.656 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:48:04.656 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:48:04.656 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:48:04.656 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:48:04.656 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:48:04.656 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:48:04.659 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:48:04.659 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:48:04.659 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:48:04.659 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:48:04.659 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:48:04.659 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:48:04.659 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:48:04.659 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:48:04.660 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:48:04.660 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:48:04.660 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:48:04.660 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:48:04.660 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 11:48:04.663 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 11:48:04.668 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 11:48:04.672 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 11:48:04.672 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 11:48:04.696 D/SsMediaDataProvider( 3577): Forwarding Smartspace updates []
+12-19 11:48:04.705 W/PageIndicator( 3577): Total number of pages invalid: 0. Assuming 1 page.
+12-19 11:48:04.707 D/SsMediaDataProvider( 3577): Forwarding Smartspace updates []
+12-19 11:48:04.708 W/PageIndicator( 3577): Total number of pages invalid: 0. Assuming 1 page.
+12-19 11:48:04.767 I/ndroid.systemui( 3577): Background young concurrent copying GC freed 452826(20MB) AllocSpace objects, 0(0B) LOS objects, 54% free, 16MB/36MB, paused 52us,47us total 179.190ms
+12-19 11:48:05.618 W/MediaProvider( 1630): isAppCloneUserPair for user 0: false
+12-19 11:48:05.816 W/AccessibilityNodeInfoDumper( 7295): Fetch time: 204ms
+12-19 11:48:05.819 W/WindowMagnificationMgr(  538): requestConnection duplicated request: connect=false, mConnectionState=DISCONNECTED
+12-19 11:48:05.819 D/AccessibilityManagerService(  538): restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-19 11:48:05.821 D/AndroidRuntime( 7295): Shutting down VM
+12-19 11:48:05.824 I/AiAiEcho( 1661): Settings changed for uri: content://settings/secure/accessibility_enabled
+12-19 11:48:05.825 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:48:05.825 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:48:05.825 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:48:05.825 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:48:05.827 I/A       ( 2657): NGA disabled due to not being eligible.
+12-19 11:48:05.827 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:48:05.828 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:48:05.828 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:48:05.830 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:48:05.830 I/AiAiEcho( 1661): Predicting[0]: 
+12-19 11:48:05.831 I/AiAiEcho( 1661): EchoTargets: 
+12-19 11:48:05.831 I/AiAiEcho( 1661): Filtered by AiAi flag check: 
+12-19 11:48:05.831 I/AiAiEcho( 1661): Ranked targets strategy: SORT, count: 0, ranking metadata: 
+12-19 11:48:05.832 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface home with targets# 0 (types=[])
+12-19 11:48:05.835 D/BatterySaverPolicy(  538): accessibility changed to false, updating policy.
+12-19 11:48:05.835 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface media_data_manager with targets# 0 (types=[])
+12-19 11:48:05.835 I/AiAiEcho( 1661): #postPredictionTargets: Sending updates to UISurface lockscreen with targets# 0 (types=[])
+12-19 11:48:05.888 D/SsMediaDataProvider( 3577): Forwarding Smartspace updates []
+12-19 11:48:05.888 W/PageIndicator( 3577): Total number of pages invalid: 0. Assuming 1 page.
+12-19 11:48:07.076 I/logd    (    0): logdr: UID=2000 GID=2000 PID=7314 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns
