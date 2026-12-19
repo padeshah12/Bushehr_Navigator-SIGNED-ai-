@@ -1,0 +1,116 @@
+2026-12-18 10:09:35.299740838 [32;1m[INFO][0m Running valhalla_build_tiles with 2 thread(s).
+2026-12-18 10:09:35.299779911 [32;1m[INFO][0m Start stage = initialize End stage = cleanup
+2026-12-18 10:09:35.301263539 [32;1m[INFO][0m Parsing files for ways: /home/runner/work/Bushehr_Navigator-SIGNED-ai-/Bushehr_Navigator-SIGNED-ai-/dist/routing/city/area.osm.pbf
+2026-12-18 10:09:35.301386229 [32;1m[INFO][0m Parsing ways...
+2026-12-18 10:09:35.511231030 [32;1m[INFO][0m Clarifying and fixing cul-de-sacs...
+2026-12-18 10:09:35.513137089 [32;1m[INFO][0m Added 3 culdesac roundabouts from 25 candidates.
+2026-12-18 10:09:35.513147920 [TIMING] src/mjolnir/pbfgraphparser.cc::clarify_and_fix took 0s
+2026-12-18 10:09:35.513152979 [32;1m[INFO][0m Finished with 7253 routable ways containing 38594 nodes
+2026-12-18 10:09:35.513568347 [32;1m[INFO][0m Sorting osm access tags by way id...
+2026-12-18 10:09:35.513751580 [32;1m[INFO][0m Finished
+2026-12-18 10:09:35.513924274 [TIMING] src/mjolnir/pbfgraphparser.cc::ParseWays took 0s
+2026-12-18 10:09:35.515165989 [32;1m[INFO][0m Parsing files for relations: /home/runner/work/Bushehr_Navigator-SIGNED-ai-/Bushehr_Navigator-SIGNED-ai-/dist/routing/city/area.osm.pbf
+2026-12-18 10:09:35.515255627 [32;1m[INFO][0m Parsing relations...
+2026-12-18 10:09:35.523157506 [32;1m[INFO][0m Finished with 3 simple turn restrictions
+2026-12-18 10:09:35.523169749 [32;1m[INFO][0m Finished with 0 lane connections
+2026-12-18 10:09:35.523289794 [32;1m[INFO][0m Sorting complex restrictions by from id...
+2026-12-18 10:09:35.523333295 [32;1m[INFO][0m Sorting complex restrictions by to id...
+2026-12-18 10:09:35.523363231 [32;1m[INFO][0m Finished
+2026-12-18 10:09:35.523563105 [TIMING] src/mjolnir/pbfgraphparser.cc::ParseRelations took 0s
+2026-12-18 10:09:35.524789903 [32;1m[INFO][0m Parsing files for nodes: /home/runner/work/Bushehr_Navigator-SIGNED-ai-/Bushehr_Navigator-SIGNED-ai-/dist/routing/city/area.osm.pbf
+2026-12-18 10:09:35.524817244 [32;1m[INFO][0m Sorting osm way node references by node id...
+2026-12-18 10:09:35.528588477 [32;1m[INFO][0m Parsing nodes...
+2026-12-18 10:09:35.581844085 [32;1m[INFO][0m Finished with 25572 nodes contained in routable ways
+2026-12-18 10:09:35.581858071 [32;1m[INFO][0m Sorting osm way node references by way index and node shape index...
+2026-12-18 10:09:35.586258472 [32;1m[INFO][0m Finished: max_osm_id 14475001921
+2026-12-18 10:09:35.586267109 [32;1m[INFO][0m Number of nodes with refs (exits) = 0
+2026-12-18 10:09:35.586269824 [32;1m[INFO][0m Number of nodes with exit_to = 0
+2026-12-18 10:09:35.586272289 [32;1m[INFO][0m Number of nodes with names = 1
+2026-12-18 10:09:35.586274603 [32;1m[INFO][0m Number of nodes with linguistics = 1
+2026-12-18 10:09:35.586276897 [32;1m[INFO][0m Number of way refs = 0
+2026-12-18 10:09:35.586279161 [32;1m[INFO][0m Number of reverse way refs = 0
+2026-12-18 10:09:35.586281496 [32;1m[INFO][0m Unique Node Strings (names, refs, etc.) = 1
+2026-12-18 10:09:35.586283840 [32;1m[INFO][0m Unique Strings (names, refs, etc.) = 2715
+2026-12-18 10:09:35.586494605 [TIMING] src/mjolnir/pbfgraphparser.cc::ParseNodes took 0s
+2026-12-18 10:09:35.586513260 [32;1m[INFO][0m Creating graph edges from ways...
+2026-12-18 10:09:35.591816311 [32;1m[INFO][0m Finished with 18660 graph edges
+2026-12-18 10:09:35.592679959 [32;1m[INFO][0m Sorting graph...
+2026-12-18 10:09:35.596757505 [32;1m[INFO][0m Nodes processed. Sorting begin and end nodes by edge.
+2026-12-18 10:09:35.598795865 [32;1m[INFO][0m Sorting begin and end nodes done. Populating edges...
+2026-12-18 10:09:35.599908128 [32;1m[INFO][0m Finished with 12891 graph nodes
+2026-12-18 10:09:35.599957841 [TIMING] src/mjolnir/graphbuilder.cc::BuildEdges took 0s
+2026-12-18 10:09:35.600006041 [32;1m[INFO][0m Writing tile manifest to /home/runner/work/Bushehr_Navigator-SIGNED-ai-/Bushehr_Navigator-SIGNED-ai-/dist/routing/city/tiles/tile_manifest.json
+2026-12-18 10:09:35.600037370 [32;1m[INFO][0m Building edge shapes from 38594 way nodes...
+2026-12-18 10:09:35.600553015 [TIMING] src/mjolnir/graphbuilder.cc::BuildEdgeShapes took 0s
+2026-12-18 10:09:35.600575297 [32;1m[INFO][0m Reclassifying_V2 link graph edges...
+2026-12-18 10:09:35.602481497 [32;1m[INFO][0m Class: 0 exit count = 0
+2026-12-18 10:09:35.602489903 [32;1m[INFO][0m Class: 1 exit count = 22
+2026-12-18 10:09:35.602492438 [32;1m[INFO][0m Class: 2 exit count = 81
+2026-12-18 10:09:35.602494682 [32;1m[INFO][0m Class: 3 exit count = 34
+2026-12-18 10:09:35.602496926 [32;1m[INFO][0m Class: 4 exit count = 149
+2026-12-18 10:09:35.602499070 [32;1m[INFO][0m Class: 5 exit count = 2
+2026-12-18 10:09:35.602501194 [32;1m[INFO][0m Class: 6 exit count = 3
+2026-12-18 10:09:35.602503358 [32;1m[INFO][0m Class: 7 exit count = 0
+2026-12-18 10:09:35.603108532 [32;1m[INFO][0m Finished with 33 link edges reclassified.  Turn channel count = 99
+2026-12-18 10:09:35.603195354 [TIMING] src/mjolnir/linkclassification.cc::ReclassifyLinks took 0s
+2026-12-18 10:09:35.603204040 [32;1m[INFO][0m Reclassifying ferry connection graph edges...
+2026-12-18 10:09:35.605072430 [32;1m[INFO][0m Finished ReclassifyFerryEdges: ferry_endpoint_count = 0, 0 edges reclassified
+2026-12-18 10:09:35.605135748 [TIMING] src/mjolnir/ferry_connections.cc::ReclassifyFerryConnections took 0s
+2026-12-18 10:09:35.621050764 [TIMING] src/mjolnir/graphbuilder.cc::ComputeFerrySpeeds took 0s
+2026-12-18 10:09:35.621065141 [32;1m[INFO][0m Building 3 tiles with 2 threads...
+2026-12-18 10:09:35.622585547 [33;1m[WARN][0m Time zone db not found.  Not saving time zone information.
+2026-12-18 10:09:35.623330043 [33;1m[WARN][0m Time zone db not found.  Not saving time zone information.
+2026-12-18 10:09:35.686125658 [32;1m[INFO][0m Finished
+2026-12-18 10:09:35.686153209 [TIMING] src/mjolnir/graphbuilder.cc::BuildLocalTiles took 0s
+2026-12-18 10:09:35.686158550 [32;1m[INFO][0m Node Count = 12891
+2026-12-18 10:09:35.686161195 [32;1m[INFO][0m Directed Edge Count = 37320
+2026-12-18 10:09:35.686163509 [32;1m[INFO][0m EdgeInfo Count = 18677
+2026-12-18 10:09:35.686166474 [TIMING] src/mjolnir/graphbuilder.cc::Build took 0s
+2026-12-18 10:09:35.686175622 [32;1m[INFO][0m Enhancing local graph...
+2026-12-18 10:09:35.696267470 [32;1m[INFO][0m Disabled default speeds assignment from config
+2026-12-18 10:09:35.697756330 [32;1m[INFO][0m Disabled default speeds assignment from config
+2026-12-18 10:09:35.802674573 [32;1m[INFO][0m Finished with max_density 22.267086
+2026-12-18 10:09:35.802694280 [32;1m[INFO][0m internal intersection = 758
+2026-12-18 10:09:35.802713416 [TIMING] src/mjolnir/graphenhancer.cc::Enhance took 0s
+2026-12-18 10:09:35.802730859 [32;1m[INFO][0m GraphFilter - nothing to filter. Skipping...
+2026-12-18 10:09:35.802734365 [TIMING] src/mjolnir/graphfilter.cc::Filter took 0s
+2026-12-18 10:09:35.802760484 [32;1m[INFO][0m Transit directory not found. Transit will not be added.
+2026-12-18 10:09:35.802771625 [32;1m[INFO][0m HierarchyBuilder
+2026-12-18 10:09:35.806222688 [TIMING] src/mjolnir/hierarchybuilder.cc::CreateNodeAssociations took 0s
+2026-12-18 10:09:35.809353231 [32;1m[INFO][0m Associated 15272 new nodes to base nodes
+2026-12-18 10:09:35.810160964 [TIMING] src/mjolnir/hierarchybuilder.cc::SortSequences took 0s
+2026-12-18 10:09:35.844997447 [TIMING] src/mjolnir/hierarchybuilder.cc::FormTilesInNewLevel took 0s
+2026-12-18 10:09:35.845194105 [TIMING] src/mjolnir/hierarchybuilder.cc::RemoveUnusedLocalTiles took 0s
+2026-12-18 10:09:35.845216046 [32;1m[INFO][0m Done HierarchyBuilder
+2026-12-18 10:09:35.845225794 [TIMING] src/mjolnir/hierarchybuilder.cc::Build took 0s
+2026-12-18 10:09:35.845780413 [32;1m[INFO][0m Creating shortcuts on level 1
+2026-12-18 10:09:36.236065277 [32;1m[INFO][0m Finished with 888 shortcuts superseding 4388 edges, average ~4 edges per shortcut
+2026-12-18 10:09:36.236091256 [32;1m[INFO][0m Creating shortcuts on level 0
+2026-12-18 10:09:36.266010679 [32;1m[INFO][0m Finished with 208 shortcuts superseding 1210 edges, average ~5 edges per shortcut
+2026-12-18 10:09:36.266027831 [TIMING] src/mjolnir/shortcutbuilder.cc::Build took 0s
+2026-12-18 10:09:36.266046086 [33;1m[WARN][0m Elevation storage directory does not exist
+2026-12-18 10:09:36.266698247 [32;1m[INFO][0m Adding complex turn restrictions at level 2
+2026-12-18 10:09:36.285377137 [TIMING] src/mjolnir/restrictionbuilder.cc::HandleOnlyRestrictionProperties took 0s
+2026-12-18 10:09:36.285396163 [32;1m[INFO][0m --Forward restrictions added: 0
+2026-12-18 10:09:36.285399499 [32;1m[INFO][0m --Reverse restrictions added: 0
+2026-12-18 10:09:36.285496551 [32;1m[INFO][0m Adding complex turn restrictions at level 1
+2026-12-18 10:09:36.291135592 [TIMING] src/mjolnir/restrictionbuilder.cc::HandleOnlyRestrictionProperties took 0s
+2026-12-18 10:09:36.291148416 [32;1m[INFO][0m --Forward restrictions added: 0
+2026-12-18 10:09:36.291151602 [32;1m[INFO][0m --Reverse restrictions added: 0
+2026-12-18 10:09:36.291224027 [32;1m[INFO][0m Adding complex turn restrictions at level 0
+2026-12-18 10:09:36.293969179 [TIMING] src/mjolnir/restrictionbuilder.cc::HandleOnlyRestrictionProperties took 0s
+2026-12-18 10:09:36.293982203 [32;1m[INFO][0m --Forward restrictions added: 1
+2026-12-18 10:09:36.293985189 [32;1m[INFO][0m --Reverse restrictions added: 1
+2026-12-18 10:09:36.293989096 [32;1m[INFO][0m Finished
+2026-12-18 10:09:36.294003744 [TIMING] src/mjolnir/restrictionbuilder.cc::Build took 0s
+2026-12-18 10:09:36.294011037 [32;1m[INFO][0m Validating, finishing and binning tiles...
+2026-12-18 10:09:36.336496086 [32;1m[INFO][0m Finished
+2026-12-18 10:09:36.336514160 [32;1m[INFO][0m Binning inter-tile edges...
+2026-12-18 10:09:36.342395144 [32;1m[INFO][0m Finished
+2026-12-18 10:09:36.342410152 [33;1m[WARN][0m Possible duplicates at level: 0 = 0
+2026-12-18 10:09:36.342413328 [33;1m[WARN][0m Possible duplicates at level: 1 = 0
+2026-12-18 10:09:36.342415803 [33;1m[WARN][0m Possible duplicates at level: 2 = 0
+2026-12-18 10:09:36.342438706 [TIMING] src/mjolnir/graphvalidator.cc::Validate took 0s
+2026-12-18 10:09:36.342836210 [32;1m[INFO][0m Cleaning up temporary *.bin files within /home/runner/work/Bushehr_Navigator-SIGNED-ai-/Bushehr_Navigator-SIGNED-ai-/dist/routing/city/tiles/
+2026-12-18 10:09:36.343551059 [TIMING] src/mjolnir/osmdata.cc::cleanup_temp_files took 0s
+2026-12-18 10:09:36.343868834 [TIMING] src/mjolnir/util.cc::build_tile_set took 1s

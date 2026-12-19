@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "BushehrNavigator"
 include(":app")
+include(":routingbench")

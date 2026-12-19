@@ -1,0 +1,7 @@
+{
+ "abilist": "x86_64,arm64-v8a",
+ "sdk": "34",
+ "note": "x86_64 emulator with software rendering; speed and RAM are NOT those of a real ARM phone",
+ "airplane_mode_on": "1",
+ "default_route": ""
+}

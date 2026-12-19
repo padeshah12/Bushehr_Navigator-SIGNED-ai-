@@ -1,0 +1,117 @@
+Activity Resolver Table:
+  Non-Data Actions:
+      android.intent.action.MAIN:
+        5db4098 ir.bushehrnavigator.routingbench.rallista/ir.bushehrnavigator.routingbench.MainActivity filter 99900f1
+          Action: "android.intent.action.MAIN"
+          Category: "android.intent.category.LAUNCHER"
+
+Receiver Resolver Table:
+  Non-Data Actions:
+      androidx.profileinstaller.action.SAVE_PROFILE:
+        fd504d6 ir.bushehrnavigator.routingbench.rallista/androidx.profileinstaller.ProfileInstallReceiver filter 4abbb2d
+          Action: "androidx.profileinstaller.action.SAVE_PROFILE"
+      androidx.profileinstaller.action.INSTALL_PROFILE:
+        fd504d6 ir.bushehrnavigator.routingbench.rallista/androidx.profileinstaller.ProfileInstallReceiver filter 8b07357
+          Action: "androidx.profileinstaller.action.INSTALL_PROFILE"
+      androidx.profileinstaller.action.SKIP_FILE:
+        fd504d6 ir.bushehrnavigator.routingbench.rallista/androidx.profileinstaller.ProfileInstallReceiver filter 28fce44
+          Action: "androidx.profileinstaller.action.SKIP_FILE"
+      androidx.profileinstaller.action.BENCHMARK_OPERATION:
+        fd504d6 ir.bushehrnavigator.routingbench.rallista/androidx.profileinstaller.ProfileInstallReceiver filter 1f49862
+          Action: "androidx.profileinstaller.action.BENCHMARK_OPERATION"
+
+Domain verification status:
+
+Permissions:
+  Permission [ir.bushehrnavigator.routingbench.rallista.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION] (b3237a):
+    sourcePackage=ir.bushehrnavigator.routingbench.rallista
+    uid=10194 gids=[] type=0 prot=signature
+    perm=PermissionInfo{b71772b ir.bushehrnavigator.routingbench.rallista.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION}
+    flags=0x0
+
+Registered ContentProviders:
+  ir.bushehrnavigator.routingbench.rallista/androidx.startup.InitializationProvider:
+    Provider{7e10788 ir.bushehrnavigator.routingbench.rallista/androidx.startup.InitializationProvider}
+
+ContentProvider Authorities:
+  [ir.bushehrnavigator.routingbench.rallista.androidx-startup]:
+    Provider{7e10788 ir.bushehrnavigator.routingbench.rallista/androidx.startup.InitializationProvider}
+      applicationInfo=ApplicationInfo{64bd521 ir.bushehrnavigator.routingbench.rallista}
+
+Key Set Manager:
+  [ir.bushehrnavigator.routingbench.rallista]
+      Signing KeySets: 57
+
+Packages:
+  Package [ir.bushehrnavigator.routingbench.rallista] (1bffd46):
+    appId=10194
+    pkg=Package{80e5b07 ir.bushehrnavigator.routingbench.rallista}
+    codePath=/data/app/~~v4kewHbhKnCeCOotBKHA5g==/ir.bushehrnavigator.routingbench.rallista-76Nak74ZkzK0OECBSY9qJg==
+    resourcePath=/data/app/~~v4kewHbhKnCeCOotBKHA5g==/ir.bushehrnavigator.routingbench.rallista-76Nak74ZkzK0OECBSY9qJg==
+    legacyNativeLibraryDir=/data/app/~~v4kewHbhKnCeCOotBKHA5g==/ir.bushehrnavigator.routingbench.rallista-76Nak74ZkzK0OECBSY9qJg==/lib
+    extractNativeLibs=false
+    primaryCpuAbi=arm64-v8a
+    secondaryCpuAbi=null
+    cpuAbiOverride=null
+    versionCode=1 minSdk=26 targetSdk=35
+    minExtensionVersions=[]
+    versionName=r1
+    usesNonSdkApi=false
+    splits=[base]
+    apkSigningVersion=2
+    flags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privateFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    forceQueryable=false
+    dataDir=/data/user/0/ir.bushehrnavigator.routingbench.rallista
+    supportsScreens=[small, medium, large, xlarge, resizeable, anyDensity]
+    timeStamp=2026-12-18 11:29:27
+    lastUpdateTime=2026-12-18 11:29:27
+    installerPackageName=null
+    installerPackageUid=-1
+    initiatingPackageName=com.android.shell
+    originatingPackageName=null
+    packageSource=1
+    appMetadataFilePath=null
+    signatures=PackageSignatures{c431434 version:2, signatures:[f0f4dda9], past signatures:[]}
+    installPermissionsFixed=true
+    pkgFlags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    privatePkgFlags=[ PRIVATE_FLAG_ACTIVITIES_RESIZE_MODE_RESIZEABLE_VIA_SDK_VERSION ALLOW_AUDIO_PLAYBACK_CAPTURE PRIVATE_FLAG_ALLOW_NATIVE_HEAP_POINTER_TAGGING ]
+    apexModuleName=null
+    declared permissions:
+      ir.bushehrnavigator.routingbench.rallista.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: prot=signature
+    requested permissions:
+      ir.bushehrnavigator.routingbench.rallista.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+    install permissions:
+      ir.bushehrnavigator.routingbench.rallista.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION: granted=true
+    User 0: ceDataInode=327841 installed=true hidden=false suspended=false distractionFlags=0 stopped=true notLaunched=true enabled=0 instant=false virtual=false
+      installReason=0
+      firstInstallTime=2026-12-18 11:29:27
+      uninstallReason=0
+      overlay paths:
+        /product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      legacy overlay paths:
+        /product/overlay/EmulationPixel6/EmulationPixel6Overlay.apk
+        /product/overlay/NavigationBarModeGestural/NavigationBarModeGesturalOverlay.apk
+      runtime permissions:
+
+Queries:
+  system apps queryable: false
+  queries via forceQueryable:
+  queries via package name:
+  queries via component:
+    com.google.android.settings.intelligence:
+      ir.bushehrnavigator.routingbench.rallista
+  queryable via interaction:
+    User 0:
+  queryable via uses-library:
+
+Dexopt state:
+  [ir.bushehrnavigator.routingbench.rallista]
+    path: /data/app/~~v4kewHbhKnCeCOotBKHA5g==/ir.bushehrnavigator.routingbench.rallista-76Nak74ZkzK0OECBSY9qJg==/base.apk
+      x86_64: [status=run-from-apk] [reason=unknown] [primary-abi]
+        [location is error]
+
+Compiler stats:
+  [ir.bushehrnavigator.routingbench.rallista]
+    (No recorded stats)
