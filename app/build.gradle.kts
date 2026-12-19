@@ -6,7 +6,8 @@ plugins {
 
 android {
     namespace = "ir.bushehrnavigator"
-    compileSdk = 35
+    // 36: required by the AAR metadata of ai.mapmap:valhalla-engine (R1 evidence). targetSdk and minSdk are unchanged.
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "ir.bushehrnavigator"
@@ -14,6 +15,9 @@ android {
         targetSdk = 35
         versionCode = 2
         versionName = "0.1.1"
+        // Optional: -PabiFilters=arm64-v8a,x86_64 builds a smaller test APK. Without it every ABI is packaged as before.
+        providers.gradleProperty("abiFilters").orNull?.split(',')?.map { it.trim() }?.filter { it.isNotEmpty() }
+            ?.let { list -> ndk { abiFilters.addAll(list) } }
     }
 
     buildFeatures {
@@ -47,6 +51,15 @@ dependencies {
     // Native vector/raster map renderer. Pin an exact stable release.
     implementation("org.maplibre.gl:android-sdk:13.8.0")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")
+
+    // Offline routing engine (R1 evidence: MIT, runs with no network; graph tiles must be built with Valhalla 3.9.1).
+    // The companion libraries are the ones both distributions declare as runtime dependencies; the engine's public
+    // constructors mention Moshi and ValhallaConfig, so they are on the compile classpath too.
+    implementation("ai.mapmap:valhalla-engine:3.9.1-1")
+    implementation("com.squareup.moshi:moshi-kotlin:1.15.1")
+    implementation("io.github.rallista:valhalla-models:0.6.0")
+    implementation("io.github.rallista:valhalla-models-config:0.6.0")
+    implementation("com.stadiamaps:osrm-openapi:0.0.10")
 
     testImplementation("junit:junit:4.13.2")
     // Android's org.json is a stub on the JVM; tests of manifest parsing need the real implementation.
