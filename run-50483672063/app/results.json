@@ -1,0 +1,1244 @@
+{
+  "checks": {
+    "package installs itself on first launch": {
+      "ok": true,
+      "detail": ""
+    },
+    "routing graph file is installed with the package": {
+      "ok": true,
+      "detail": "---- 1 u0_a192 u0_a192 18554880 2026-12-19 12:01 files/map-packages/bushehr-street/routing-graph.tar"
+    },
+    "airplane mode on, no route to the internet": {
+      "ok": true,
+      "detail": ""
+    },
+    "batch finished": {
+      "ok": true,
+      "detail": "12-19 12:02:07.003 I/ROUTE_BATCH( 5030): BATCH_DONE bytes=191502"
+    },
+    "engine opened": {
+      "ok": true,
+      "detail": "valhalla-3.9.1 (ai.mapmap)"
+    },
+    "route intercity-bushehr-borazjan (بوشهر → برازجان)": {
+      "ok": true,
+      "detail": "61.855 km, 40.9 min, 16 maneuvers, first 764 ms"
+    },
+    "route intercity-borazjan-bushehr (برازجان → بوشهر)": {
+      "ok": true,
+      "detail": "63.238 km, 42.2 min, 16 maneuvers, first 92 ms"
+    },
+    "route intercity-bushehr-dalaki (بوشهر → دالکی)": {
+      "ok": true,
+      "detail": "81.758 km, 50.9 min, 15 maneuvers, first 88 ms"
+    },
+    "route intercity-dalaki-borazjan (دالکی → برازجان)": {
+      "ok": true,
+      "detail": "21.806 km, 15.9 min, 13 maneuvers, first 48 ms"
+    },
+    "route intercity-borazjan-dalaki (برازجان → دالکی)": {
+      "ok": true,
+      "detail": "21.87 km, 16.2 min, 15 maneuvers, first 51 ms"
+    },
+    "route intercity-bushehr-ganaveh (بوشهر → بندر گناوه)": {
+      "ok": true,
+      "detail": "110.685 km, 77.4 min, 19 maneuvers, first 106 ms"
+    },
+    "route intercity-bushehr-kangan (بوشهر → بندر کنگان)": {
+      "ok": true,
+      "detail": "201.928 km, 123.9 min, 33 maneuvers, first 290 ms"
+    },
+    "route intercity-kangan-asaluyeh (بندر کنگان → عسلویه)": {
+      "ok": true,
+      "detail": "84.088 km, 54.7 min, 21 maneuvers, first 76 ms"
+    },
+    "route intercity-bushehr-asaluyeh (بوشهر → عسلویه)": {
+      "ok": true,
+      "detail": "285.752 km, 172.9 min, 40 maneuvers, first 85 ms"
+    },
+    "route intercity-bushehr-khormoj (بوشهر → خورموج)": {
+      "ok": true,
+      "detail": "79.101 km, 51.7 min, 18 maneuvers, first 86 ms"
+    },
+    "route intercity-borazjan-ahram (برازجان → اَهرَم)": {
+      "ok": true,
+      "detail": "47.847 km, 38.5 min, 18 maneuvers, first 66 ms"
+    },
+    "route intercity-jam-asaluyeh (جم → عسلویه)": {
+      "ok": true,
+      "detail": "78.009 km, 54.1 min, 26 maneuvers, first 86 ms"
+    },
+    "route intercity-bushehr-dayyer (بوشهر → بندر دیر)": {
+      "ok": true,
+      "detail": "200.975 km, 122.7 min, 25 maneuvers, first 145 ms"
+    },
+    "route city-00 (سالن ۲۰۰۰ نفره فجر → زمین اسکیت)": {
+      "ok": true,
+      "detail": "8.953 km, 9.7 min, 13 maneuvers, first 48 ms"
+    },
+    "route city-02 (پردیس ساحلی دانشگاه خلیج فارس Persian Gulf University Coastal Campus → بانک ملی)": {
+      "ok": true,
+      "detail": "12.306 km, 12.7 min, 13 maneuvers, first 32 ms"
+    },
+    "route city-03 (پست بانک → هتل سعدی)": {
+      "ok": true,
+      "detail": "1.746 km, 2.4 min, 6 maneuvers, first 30 ms"
+    },
+    "route city-04 (مهدکودک نیکان → پیتزا ساندویچ بوشهر سلف سرویس)": {
+      "ok": true,
+      "detail": "11.048 km, 11.8 min, 16 maneuvers, first 83 ms"
+    },
+    "route city-05 (دانشگاه خلیج فارس بوشهر → بانک اقتصاد نوین)": {
+      "ok": true,
+      "detail": "11.182 km, 12.8 min, 18 maneuvers, first 83 ms"
+    },
+    "route city-06 (بانک مسکن → بستنی نعمت بوشهر)": {
+      "ok": true,
+      "detail": "9.959 km, 10.8 min, 18 maneuvers, first 77 ms"
+    },
+    "route city-07 (اداره آب و فاضلاب → بانک ملت)": {
+      "ok": true,
+      "detail": "2.003 km, 3.2 min, 10 maneuvers, first 43 ms"
+    },
+    "route city-08 (زبانسرا → مجموعه ورزشی شهید صدوقی)": {
+      "ok": true,
+      "detail": "9.648 km, 10.4 min, 15 maneuvers, first 93 ms"
+    },
+    "route city-09 (موسسه اعتباری نور → نمایندگی بیمه ایران لیلا دانا)": {
+      "ok": true,
+      "detail": "3.499 km, 4.1 min, 5 maneuvers, first 45 ms"
+    },
+    "route city-10 (منطقه ده عملیات انتقال گاز → کافه کاکتوس)": {
+      "ok": true,
+      "detail": "0.96 km, 1.6 min, 4 maneuvers, first 69 ms"
+    },
+    "route city-11 (بنیاد نخبگان استان بوشهر → رستوران و فست‌فود)": {
+      "ok": true,
+      "detail": "4.518 km, 5.6 min, 9 maneuvers, first 40 ms"
+    },
+    "route city-12 (سازمان مدیریت و برنامه‌ریزی استان بوشهر → دبیرستان امام خمینی)": {
+      "ok": true,
+      "detail": "4.329 km, 5.4 min, 9 maneuvers, first 71 ms"
+    },
+    "route city-13 (بانک سپه → خیاطی دنیا)": {
+      "ok": true,
+      "detail": "1.839 km, 3.0 min, 8 maneuvers, first 37 ms"
+    },
+    "route city-14 (بانک سپه → مسجد صاحب الزمان کوی بهمنی)": {
+      "ok": true,
+      "detail": "11.841 km, 12.9 min, 23 maneuvers, first 54 ms"
+    },
+    "route city-15 (شیرینی سرای کیک پاک → کتابخانه خلیج‌فارس)": {
+      "ok": true,
+      "detail": "4.78 km, 5.5 min, 11 maneuvers, first 37 ms"
+    },
+    "route city-16 (بانک ملی → پخش عمده خلیج فارس)": {
+      "ok": true,
+      "detail": "11.408 km, 12.9 min, 19 maneuvers, first 77 ms"
+    },
+    "route city-17 (فرماندهی نیرو انتظامی استان بوشهر → لوازم خانگي آدينه)": {
+      "ok": true,
+      "detail": "7.928 km, 7.8 min, 9 maneuvers, first 38 ms"
+    },
+    "route city-18 (زیبا سرای اگرین → حسینیه ارشاد محله تل کوتی و عسلی)": {
+      "ok": true,
+      "detail": "3.389 km, 5.0 min, 9 maneuvers, first 29 ms"
+    },
+    "route city-19 (بانک کشاورزی → درمانگاه امام صادق)": {
+      "ok": true,
+      "detail": "1.382 km, 2.2 min, 6 maneuvers, first 12 ms"
+    },
+    "route local-borazjan-0 (بیمارستان هفده شهریور → تعمییرات عصر موبایل ( خوشابی))": {
+      "ok": true,
+      "detail": "5.849 km, 7.3 min, 14 maneuvers, first 47 ms"
+    },
+    "route local-borazjan-1 (دبستان شهید احمد اسدی → مهد کودک امید ایران)": {
+      "ok": true,
+      "detail": "2.047 km, 3.0 min, 12 maneuvers, first 30 ms"
+    },
+    "route local-borazjan-2 (چاپ و تبلیغات توانا → مدرسه رشد)": {
+      "ok": true,
+      "detail": "3.217 km, 4.5 min, 13 maneuvers, first 41 ms"
+    },
+    "route local-borazjan-3 (کافه و صبحانه خوری سایه → شهرداری برازجان)": {
+      "ok": true,
+      "detail": "2.317 km, 3.5 min, 10 maneuvers, first 77 ms"
+    },
+    "route village-borazjan-0 (لی پهه → برازجان)": {
+      "ok": true,
+      "detail": "48.475 km, 34.2 min, 24 maneuvers, first 147 ms"
+    },
+    "route village-borazjan-1 (پلنگی → برازجان)": {
+      "ok": true,
+      "detail": "45.682 km, 42.9 min, 16 maneuvers, first 41 ms"
+    },
+    "route village-borazjan-2 (شول دشتستان → برازجان)": {
+      "ok": true,
+      "detail": "27.075 km, 32.0 min, 13 maneuvers, first 137 ms"
+    },
+    "route local-dalaki-0 (امداد خودرو و جرثقیل خودروبر بهرامی → سرقنات)": {
+      "ok": true,
+      "detail": "6.839 km, 6.0 min, 10 maneuvers, first 60 ms"
+    },
+    "route local-dalaki-1 (نیرو انتظامی جمهوری اسلامی ایران → راهنمایی و رانندگی)": {
+      "ok": true,
+      "detail": "3.039 km, 3.2 min, 5 maneuvers, first 23 ms"
+    },
+    "route local-dalaki-2 (مسجد → راهنمایی و رانندگی)": {
+      "ok": true,
+      "detail": "3.985 km, 3.3 min, 4 maneuvers, first 16 ms"
+    },
+    "route local-dalaki-3 (امامزاده احمد → جایگاه اختصاصی غدیر وحدتیه)": {
+      "ok": true,
+      "detail": "10.238 km, 10.1 min, 10 maneuvers, first 31 ms"
+    },
+    "route village-dalaki-0 (ده نو → دالکی)": {
+      "ok": true,
+      "detail": "36.198 km, 23.1 min, 13 maneuvers, first 121 ms"
+    },
+    "route village-dalaki-1 (چاه خانی → دالکی)": {
+      "ok": true,
+      "detail": "35.235 km, 21.3 min, 11 maneuvers, first 24 ms"
+    },
+    "route village-dalaki-2 (نظرآقا → دالکی)": {
+      "ok": true,
+      "detail": "27.664 km, 25.0 min, 17 maneuvers, first 76 ms"
+    },
+    "expected failure fail-open-sea (دریا، خارج از شبکه → بوشهر)": {
+      "ok": true,
+      "detail": "kind=NO_ROAD_NEAR ValhallaError(code=171, No suitable edges near location)"
+    },
+    "expected failure fail-outside-province (تهران (خارج از استان) → بوشهر)": {
+      "ok": true,
+      "detail": "kind=NO_ROAD_NEAR ValhallaError(code=171, No suitable edges near location)"
+    },
+    "expected failure fail-dest-sea (بوشهر → دریا، خارج از شبکه)": {
+      "ok": true,
+      "detail": "kind=NO_ROAD_NEAR ValhallaError(code=171, No suitable edges near location)"
+    },
+    "expected failure fail-invalid-lat (عرض جغرافیایی نامعتبر → بوشهر)": {
+      "ok": true,
+      "detail": "kind=INVALID_INPUT coordinates out of range"
+    },
+    "expected failure fail-invalid-lon (طول جغرافیایی نامعتبر → بوشهر)": {
+      "ok": true,
+      "detail": "kind=INVALID_INPUT coordinates out of range"
+    },
+    "every case produced a result row": {
+      "ok": true,
+      "detail": "[]"
+    },
+    "stress loop: all requests succeeded": {
+      "ok": true,
+      "detail": "{\"requests\": 92, \"ok\": 92, \"failed\": 0, \"slowest_ms\": 145.502058, \"median_ms\": 50.015877, \"p95_ms\": 120.288248}"
+    },
+    "app alive after the batch": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 10-ui-borazjan-to-dalaki-by-search: route state OK": {
+      "ok": true,
+      "detail": "12-19 12:02:56.465 I/ROUTE_RESULT( 6003): OK km=22.059 min=16.325866666666666 maneuvers=22 ms=3311.276183 first=START last=DESTINATION"
+    },
+    "UI 10-ui-borazjan-to-dalaki-by-search: route panel visible": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 10-ui-borazjan-to-dalaki-by-search: distance/time/maneuver text on screen": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 10-ui-borazjan-to-dalaki-by-search: Persian maneuver list visible": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 11-ui-bushehr-city: route state OK": {
+      "ok": true,
+      "detail": "12-19 12:03:49.104 I/ROUTE_RESULT( 6216): OK km=11.585 min=15.747733333333334 maneuvers=21 ms=5530.442413 first=START last=DESTINATION"
+    },
+    "UI 11-ui-bushehr-city: route panel visible": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 11-ui-bushehr-city: distance/time/maneuver text on screen": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 11-ui-bushehr-city: Persian maneuver list visible": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 12-ui-bushehr-to-borazjan: route state OK": {
+      "ok": true,
+      "detail": "12-19 12:04:48.508 I/ROUTE_RESULT( 6362): OK km=63.115 min=42.42133333333334 maneuvers=20 ms=3120.940449 first=START_LEFT last=DESTINATION"
+    },
+    "UI 12-ui-bushehr-to-borazjan: route panel visible": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 12-ui-bushehr-to-borazjan: distance/time/maneuver text on screen": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 12-ui-bushehr-to-borazjan: Persian maneuver list visible": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 13-ui-no-road-sea: route state FAILED": {
+      "ok": true,
+      "detail": "12-19 12:05:37.764 I/ROUTE_RESULT( 6520): FAILED kind=NO_ROAD_NEAR detail=ValhallaError(code=171, No suitable edges near location)"
+    },
+    "UI 13-ui-no-road-sea: route panel visible": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 13-ui-no-road-sea: failure message visible": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI long-press on the map selects a point (offers route chips)": {
+      "ok": true,
+      "detail": ""
+    },
+    "no crash in the log": {
+      "ok": true,
+      "detail": "[]"
+    }
+  },
+  "notes": [
+    "fail-same-point: informational, ok=True kind=None km=0"
+  ],
+  "graph_listing": "-rw------- 1 u0_a192 u0_a192 18554880 2026-12-19 12:01 files/map-packages/bushehr-street/routing-graph.tar",
+  "batch_wall_s": 40.7,
+  "engine": "valhalla-3.9.1 (ai.mapmap)",
+  "engine_init_ms": 6522.430918,
+  "mem": {
+    "mem_start": {
+      "vmHwmKb": 214624,
+      "vmRssKb": 212840
+    },
+    "mem_after_init": {
+      "vmHwmKb": 287556,
+      "vmRssKb": 274420
+    },
+    "mem_after_routes": {
+      "vmHwmKb": 345812,
+      "vmRssKb": 345180
+    },
+    "mem_end": {
+      "vmHwmKb": 368036,
+      "vmRssKb": 357260
+    }
+  },
+  "stress": {
+    "requests": 92,
+    "ok": 92,
+    "failed": 0,
+    "slowest_ms": 145.502058,
+    "median_ms": 50.015877,
+    "p95_ms": 120.288248
+  },
+  "rows": [
+    {
+      "id": "intercity-bushehr-borazjan",
+      "kind": "intercity",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 763.501589,
+      "warm_ms": [
+        111.016321,
+        158.466771
+      ],
+      "km": 61.855,
+      "min": 40.9,
+      "maneuvers": 16,
+      "straight_km": 51.519,
+      "first_type": 3,
+      "last_type": 5
+    },
+    {
+      "id": "intercity-borazjan-bushehr",
+      "kind": "intercity",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 91.731103,
+      "warm_ms": [
+        71.308723,
+        77.184557
+      ],
+      "km": 63.238,
+      "min": 42.2,
+      "maneuvers": 16,
+      "straight_km": 51.519,
+      "first_type": 2,
+      "last_type": 5
+    },
+    {
+      "id": "intercity-bushehr-dalaki",
+      "kind": "intercity",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 87.810939,
+      "warm_ms": [
+        254.941683,
+        68.859398
+      ],
+      "km": 81.758,
+      "min": 50.9,
+      "maneuvers": 15,
+      "straight_km": 70.48,
+      "first_type": 3,
+      "last_type": 4
+    },
+    {
+      "id": "intercity-dalaki-borazjan",
+      "kind": "intercity",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 48.044654,
+      "warm_ms": [
+        40.311317,
+        46.947101
+      ],
+      "km": 21.806,
+      "min": 15.9,
+      "maneuvers": 13,
+      "straight_km": 19.895,
+      "first_type": 1,
+      "last_type": 5
+    },
+    {
+      "id": "intercity-borazjan-dalaki",
+      "kind": "intercity",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 51.325606,
+      "warm_ms": [
+        54.925624,
+        47.711538
+      ],
+      "km": 21.87,
+      "min": 16.2,
+      "maneuvers": 15,
+      "straight_km": 19.895,
+      "first_type": 2,
+      "last_type": 4
+    },
+    {
+      "id": "intercity-bushehr-ganaveh",
+      "kind": "intercity",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 106.42649,
+      "warm_ms": [
+        76.129046,
+        99.885698
+      ],
+      "km": 110.685,
+      "min": 77.4,
+      "maneuvers": 19,
+      "straight_km": 79.027,
+      "first_type": 3,
+      "last_type": 6
+    },
+    {
+      "id": "intercity-bushehr-kangan",
+      "kind": "intercity",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 289.785223,
+      "warm_ms": [
+        145.658451,
+        142.756923
+      ],
+      "km": 201.928,
+      "min": 123.9,
+      "maneuvers": 33,
+      "straight_km": 170.27,
+      "first_type": 3,
+      "last_type": 5
+    },
+    {
+      "id": "intercity-kangan-asaluyeh",
+      "kind": "intercity",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 76.04436,
+      "warm_ms": [
+        62.760923,
+        79.826268
+      ],
+      "km": 84.088,
+      "min": 54.7,
+      "maneuvers": 21,
+      "straight_km": 66.899,
+      "first_type": 3,
+      "last_type": 5
+    },
+    {
+      "id": "intercity-bushehr-asaluyeh",
+      "kind": "intercity",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 85.47952,
+      "warm_ms": [
+        63.373265,
+        100.878434
+      ],
+      "km": 285.752,
+      "min": 172.9,
+      "maneuvers": 40,
+      "straight_km": 236.56,
+      "first_type": 3,
+      "last_type": 5
+    },
+    {
+      "id": "intercity-bushehr-khormoj",
+      "kind": "intercity",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 86.275544,
+      "warm_ms": [
+        52.427406,
+        53.630686
+      ],
+      "km": 79.101,
+      "min": 51.7,
+      "maneuvers": 18,
+      "straight_km": 60.124,
+      "first_type": 3,
+      "last_type": 5
+    },
+    {
+      "id": "intercity-borazjan-ahram",
+      "kind": "intercity",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 66.077899,
+      "warm_ms": [
+        68.610458,
+        94.126217
+      ],
+      "km": 47.847,
+      "min": 38.5,
+      "maneuvers": 18,
+      "straight_km": 43.026,
+      "first_type": 2,
+      "last_type": 4
+    },
+    {
+      "id": "intercity-jam-asaluyeh",
+      "kind": "intercity",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 86.226562,
+      "warm_ms": [
+        49.508141,
+        70.44703
+      ],
+      "km": 78.009,
+      "min": 54.1,
+      "maneuvers": 26,
+      "straight_km": 47.763,
+      "first_type": 3,
+      "last_type": 5
+    },
+    {
+      "id": "intercity-bushehr-dayyer",
+      "kind": "intercity",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 144.716459,
+      "warm_ms": [
+        116.112774,
+        150.339377
+      ],
+      "km": 200.975,
+      "min": 122.7,
+      "maneuvers": 25,
+      "straight_km": 161.504,
+      "first_type": 3,
+      "last_type": 5
+    },
+    {
+      "id": "city-00",
+      "kind": "city",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 48.098214,
+      "warm_ms": [
+        79.312073,
+        23.834918
+      ],
+      "km": 8.953,
+      "min": 9.7,
+      "maneuvers": 13,
+      "straight_km": 7.31,
+      "first_type": 2,
+      "last_type": 5
+    },
+    {
+      "id": "city-02",
+      "kind": "city",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 31.630748,
+      "warm_ms": [
+        81.20534,
+        74.389618
+      ],
+      "km": 12.306,
+      "min": 12.7,
+      "maneuvers": 13,
+      "straight_km": 7.684,
+      "first_type": 2,
+      "last_type": 5
+    },
+    {
+      "id": "city-03",
+      "kind": "city",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 30.044539,
+      "warm_ms": [
+        34.621069,
+        28.982568
+      ],
+      "km": 1.746,
+      "min": 2.4,
+      "maneuvers": 6,
+      "straight_km": 0.378,
+      "first_type": 2,
+      "last_type": 5
+    },
+    {
+      "id": "city-04",
+      "kind": "city",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 82.590552,
+      "warm_ms": [
+        54.794799,
+        343.938928
+      ],
+      "km": 11.048,
+      "min": 11.8,
+      "maneuvers": 16,
+      "straight_km": 5.774,
+      "first_type": 3,
+      "last_type": 6
+    },
+    {
+      "id": "city-05",
+      "kind": "city",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 83.123995,
+      "warm_ms": [
+        69.152113,
+        86.724964
+      ],
+      "km": 11.182,
+      "min": 12.8,
+      "maneuvers": 18,
+      "straight_km": 8.681,
+      "first_type": 2,
+      "last_type": 5
+    },
+    {
+      "id": "city-06",
+      "kind": "city",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 77.416562,
+      "warm_ms": [
+        53.711336,
+        77.652533
+      ],
+      "km": 9.959,
+      "min": 10.8,
+      "maneuvers": 18,
+      "straight_km": 5.467,
+      "first_type": 1,
+      "last_type": 6
+    },
+    {
+      "id": "city-07",
+      "kind": "city",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 42.733801,
+      "warm_ms": [
+        29.935887,
+        31.410021
+      ],
+      "km": 2.003,
+      "min": 3.2,
+      "maneuvers": 10,
+      "straight_km": 1.325,
+      "first_type": 2,
+      "last_type": 5
+    },
+    {
+      "id": "city-08",
+      "kind": "city",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 93.273267,
+      "warm_ms": [
+        56.97973,
+        50.161945
+      ],
+      "km": 9.648,
+      "min": 10.4,
+      "maneuvers": 15,
+      "straight_km": 7.754,
+      "first_type": 3,
+      "last_type": 5
+    },
+    {
+      "id": "city-09",
+      "kind": "city",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 44.843711,
+      "warm_ms": [
+        68.011507,
+        54.170199
+      ],
+      "km": 3.499,
+      "min": 4.1,
+      "maneuvers": 5,
+      "straight_km": 1.665,
+      "first_type": 2,
+      "last_type": 5
+    },
+    {
+      "id": "city-10",
+      "kind": "city",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 68.756966,
+      "warm_ms": [
+        26.866149,
+        26.148491
+      ],
+      "km": 0.96,
+      "min": 1.6,
+      "maneuvers": 4,
+      "straight_km": 0.759,
+      "first_type": 2,
+      "last_type": 5
+    },
+    {
+      "id": "city-11",
+      "kind": "city",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 39.68901,
+      "warm_ms": [
+        80.963991,
+        17.401856
+      ],
+      "km": 4.518,
+      "min": 5.6,
+      "maneuvers": 9,
+      "straight_km": 3.556,
+      "first_type": 2,
+      "last_type": 5
+    },
+    {
+      "id": "city-12",
+      "kind": "city",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 70.995777,
+      "warm_ms": [
+        44.153594,
+        29.154514
+      ],
+      "km": 4.329,
+      "min": 5.4,
+      "maneuvers": 9,
+      "straight_km": 2.265,
+      "first_type": 2,
+      "last_type": 6
+    },
+    {
+      "id": "city-13",
+      "kind": "city",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 37.074479,
+      "warm_ms": [
+        36.017236,
+        21.357301
+      ],
+      "km": 1.839,
+      "min": 3.0,
+      "maneuvers": 8,
+      "straight_km": 1.601,
+      "first_type": 3,
+      "last_type": 5
+    },
+    {
+      "id": "city-14",
+      "kind": "city",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 53.625328,
+      "warm_ms": [
+        51.904227,
+        40.507288
+      ],
+      "km": 11.841,
+      "min": 12.9,
+      "maneuvers": 23,
+      "straight_km": 8.21,
+      "first_type": 3,
+      "last_type": 6
+    },
+    {
+      "id": "city-15",
+      "kind": "city",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 37.298073,
+      "warm_ms": [
+        51.067222,
+        51.365626
+      ],
+      "km": 4.78,
+      "min": 5.5,
+      "maneuvers": 11,
+      "straight_km": 2.522,
+      "first_type": 1,
+      "last_type": 4
+    },
+    {
+      "id": "city-16",
+      "kind": "city",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 76.517193,
+      "warm_ms": [
+        46.181471,
+        80.420212
+      ],
+      "km": 11.408,
+      "min": 12.9,
+      "maneuvers": 19,
+      "straight_km": 7.981,
+      "first_type": 2,
+      "last_type": 5
+    },
+    {
+      "id": "city-17",
+      "kind": "city",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 37.807561,
+      "warm_ms": [
+        33.617696,
+        43.787689
+      ],
+      "km": 7.928,
+      "min": 7.8,
+      "maneuvers": 9,
+      "straight_km": 5.409,
+      "first_type": 1,
+      "last_type": 4
+    },
+    {
+      "id": "city-18",
+      "kind": "city",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 29.12433,
+      "warm_ms": [
+        30.085991,
+        34.974424
+      ],
+      "km": 3.389,
+      "min": 5.0,
+      "maneuvers": 9,
+      "straight_km": 1.568,
+      "first_type": 2,
+      "last_type": 5
+    },
+    {
+      "id": "city-19",
+      "kind": "city",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 11.982201,
+      "warm_ms": [
+        22.648984,
+        18.382855
+      ],
+      "km": 1.382,
+      "min": 2.2,
+      "maneuvers": 6,
+      "straight_km": 0.816,
+      "first_type": 2,
+      "last_type": 5
+    },
+    {
+      "id": "local-borazjan-0",
+      "kind": "local-borazjan",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 46.857668,
+      "warm_ms": [
+        32.158024,
+        66.98571
+      ],
+      "km": 5.849,
+      "min": 7.3,
+      "maneuvers": 14,
+      "straight_km": 4.061,
+      "first_type": 2,
+      "last_type": 5
+    },
+    {
+      "id": "local-borazjan-1",
+      "kind": "local-borazjan",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 30.344916,
+      "warm_ms": [
+        50.745233,
+        36.838208
+      ],
+      "km": 2.047,
+      "min": 3.0,
+      "maneuvers": 12,
+      "straight_km": 1.65,
+      "first_type": 2,
+      "last_type": 5
+    },
+    {
+      "id": "local-borazjan-2",
+      "kind": "local-borazjan",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 40.505726,
+      "warm_ms": [
+        64.034528,
+        34.298309
+      ],
+      "km": 3.217,
+      "min": 4.5,
+      "maneuvers": 13,
+      "straight_km": 2.442,
+      "first_type": 3,
+      "last_type": 4
+    },
+    {
+      "id": "local-borazjan-3",
+      "kind": "local-borazjan",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 77.344885,
+      "warm_ms": [
+        62.882224,
+        56.07857
+      ],
+      "km": 2.317,
+      "min": 3.5,
+      "maneuvers": 10,
+      "straight_km": 1.875,
+      "first_type": 2,
+      "last_type": 4
+    },
+    {
+      "id": "village-borazjan-0",
+      "kind": "village-borazjan",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 146.653361,
+      "warm_ms": [
+        87.466237,
+        40.244607
+      ],
+      "km": 48.475,
+      "min": 34.2,
+      "maneuvers": 24,
+      "straight_km": 40.285,
+      "first_type": 2,
+      "last_type": 5
+    },
+    {
+      "id": "village-borazjan-1",
+      "kind": "village-borazjan",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 40.954073,
+      "warm_ms": [
+        42.240057,
+        77.285647
+      ],
+      "km": 45.682,
+      "min": 42.9,
+      "maneuvers": 16,
+      "straight_km": 31.665,
+      "first_type": 3,
+      "last_type": 5
+    },
+    {
+      "id": "village-borazjan-2",
+      "kind": "village-borazjan",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 137.017312,
+      "warm_ms": [
+        99.191004,
+        155.866181
+      ],
+      "km": 27.075,
+      "min": 32.0,
+      "maneuvers": 13,
+      "straight_km": 23.914,
+      "first_type": 2,
+      "last_type": 5
+    },
+    {
+      "id": "local-dalaki-0",
+      "kind": "local-dalaki",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 60.491977,
+      "warm_ms": [
+        19.639485,
+        25.932059
+      ],
+      "km": 6.839,
+      "min": 6.0,
+      "maneuvers": 10,
+      "straight_km": 4.547,
+      "first_type": 2,
+      "last_type": 6
+    },
+    {
+      "id": "local-dalaki-1",
+      "kind": "local-dalaki",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 23.367572,
+      "warm_ms": [
+        6.94879,
+        6.945906
+      ],
+      "km": 3.039,
+      "min": 3.2,
+      "maneuvers": 5,
+      "straight_km": 1.607,
+      "first_type": 2,
+      "last_type": 5
+    },
+    {
+      "id": "local-dalaki-2",
+      "kind": "local-dalaki",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 15.837567,
+      "warm_ms": [
+        19.493628,
+        9.875155
+      ],
+      "km": 3.985,
+      "min": 3.3,
+      "maneuvers": 4,
+      "straight_km": 2.091,
+      "first_type": 2,
+      "last_type": 5
+    },
+    {
+      "id": "local-dalaki-3",
+      "kind": "local-dalaki",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 30.946631,
+      "warm_ms": [
+        24.730131,
+        29.210818
+      ],
+      "km": 10.238,
+      "min": 10.1,
+      "maneuvers": 10,
+      "straight_km": 6.166,
+      "first_type": 1,
+      "last_type": 5
+    },
+    {
+      "id": "village-dalaki-0",
+      "kind": "village-dalaki",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 121.202999,
+      "warm_ms": [
+        97.896928,
+        37.194007
+      ],
+      "km": 36.198,
+      "min": 23.1,
+      "maneuvers": 13,
+      "straight_km": 31.33,
+      "first_type": 2,
+      "last_type": 4
+    },
+    {
+      "id": "village-dalaki-1",
+      "kind": "village-dalaki",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 23.697464,
+      "warm_ms": [
+        55.601559,
+        53.049722
+      ],
+      "km": 35.235,
+      "min": 21.3,
+      "maneuvers": 11,
+      "straight_km": 31.526,
+      "first_type": 3,
+      "last_type": 4
+    },
+    {
+      "id": "village-dalaki-2",
+      "kind": "village-dalaki",
+      "expect": "route",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 75.621982,
+      "warm_ms": [
+        27.996441,
+        65.107245
+      ],
+      "km": 27.664,
+      "min": 25.0,
+      "maneuvers": 17,
+      "straight_km": 12.266,
+      "first_type": 3,
+      "last_type": 4
+    },
+    {
+      "id": "fail-open-sea",
+      "kind": "no-road",
+      "expect": "failure",
+      "ok": false,
+      "failure_kind": "NO_ROAD_NEAR",
+      "first_ms": 47.726761,
+      "warm_ms": null
+    },
+    {
+      "id": "fail-outside-province",
+      "kind": "no-road",
+      "expect": "failure",
+      "ok": false,
+      "failure_kind": "NO_ROAD_NEAR",
+      "first_ms": 16.71946,
+      "warm_ms": null
+    },
+    {
+      "id": "fail-dest-sea",
+      "kind": "no-road",
+      "expect": "failure",
+      "ok": false,
+      "failure_kind": "NO_ROAD_NEAR",
+      "first_ms": 4.544993,
+      "warm_ms": null
+    },
+    {
+      "id": "fail-same-point",
+      "kind": "same-point",
+      "expect": "any",
+      "ok": true,
+      "failure_kind": null,
+      "first_ms": 16.392173,
+      "warm_ms": [
+        7.714109,
+        9.245568
+      ],
+      "km": 0,
+      "min": 0.0,
+      "maneuvers": 2,
+      "straight_km": 0.0,
+      "first_type": 3,
+      "last_type": 6
+    },
+    {
+      "id": "fail-invalid-lat",
+      "kind": "invalid",
+      "expect": "failure",
+      "ok": false,
+      "failure_kind": "INVALID_INPUT",
+      "first_ms": 0.018127,
+      "warm_ms": null
+    },
+    {
+      "id": "fail-invalid-lon",
+      "kind": "invalid",
+      "expect": "failure",
+      "ok": false,
+      "failure_kind": "INVALID_INPUT",
+      "first_ms": 0.004286,
+      "warm_ms": null
+    }
+  ],
+  "first_ms": {
+    "n": 47,
+    "median": 60.491977,
+    "p95": 146.653361,
+    "max": 763.501589
+  },
+  "dumpsys_total_pss_kb": 270858,
+  "fatal_in_log": [],
+  "ok": true,
+  "fails": []
+}

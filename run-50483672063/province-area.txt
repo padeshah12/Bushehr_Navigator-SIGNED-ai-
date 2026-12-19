@@ -1,0 +1,2 @@
+input bounds [50.0694, 27.2381, 52.9134, 30.295] area_deg2 2.3837
+buffered bounds [49.9695, 27.1382, 53.0133, 30.395] margin_deg 0.1 valid True

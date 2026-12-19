@@ -1,0 +1,9 @@
+bbox(minlon,minlat,maxlon,maxlat) 50.70,28.80,51.00,29.05
+File:
+  Number of nodes: 57632
+  Number of ways: 12043
+  Number of relations: 521
+restriction relations in extract: 5
+roundabout ways in extract:       82
+oneway=yes ways:                  691
+all highways:                     7342

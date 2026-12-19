@@ -1,0 +1,29 @@
+snapshot sha256 2b5fb4670626be66ef0729ab6afb2565000f89da15c4eac7f00b7bd939ad4389
+total 40992
+-rwxr-xr-x 1 runner runner 7275912 Dec 19 11:49 valhalla_add_landmarks
+-rwxr-xr-x 1 runner runner 6416168 Dec 19 11:49 valhalla_add_predicted_traffic
+-rwxr-xr-x 1 runner runner 1481768 Dec 19 11:49 valhalla_build_admins
+-rwxr-xr-x 1 runner runner 6354632 Dec 19 11:49 valhalla_build_tiles
+-rwxr-xr-x 1 runner runner 6972936 Dec 19 11:49 valhalla_convert_transit
+-rwxr-xr-x 1 runner runner 3640904 Dec 19 11:49 valhalla_ingest_transit
+-rwxr-xr-x 1 runner runner 9820408 Dec 19 11:49 valhalla_service
+pyvalhalla: Version: 3.9.1
+bbox(minlon,minlat,maxlon,maxlat) polygon:province-area.geojson
+File:
+  Number of nodes: 502020
+  Number of ways: 59813
+  Number of relations: 852
+restriction relations in extract: 52
+roundabout ways in extract:       490
+oneway=yes ways:                  5271
+all highways:                     42171
+config keys: ['additional_data', 'httpd', 'logging', 'loki', 'meili', 'mjolnir', 'odin', 'service_limits', 'statsd', 'thor']
+admins: built (7024640 bytes)
+2026-12-19 11:50:51.948100836 [33;1m[WARN][0m Possible duplicates at level: 2 = 0
+2026-12-19 11:50:51.948185953 [TIMING] src/mjolnir/graphvalidator.cc::Validate took 0s
+2026-12-19 11:50:51.950666691 [32;1m[INFO][0m Cleaning up temporary *.bin files within /home/runner/work/Bushehr_Navigator-SIGNED-ai-/Bushehr_Navigator-SIGNED-ai-/dist/routing/province/tiles/
+2026-12-19 11:50:51.953234127 [TIMING] src/mjolnir/osmdata.cc::cleanup_temp_files took 0s
+2026-12-19 11:50:51.954074543 [TIMING] src/mjolnir/util.cc::build_tile_set took 3s
+{"tile_files": 89, "tiles_tar_bytes": 18554880, "tiles_tar_gz_bytes": 6843650, "area_pbf_bytes": 4231786}
+extract	12.43	3344656	exit=0
+build_tiles	3.62	195980	exit=0
