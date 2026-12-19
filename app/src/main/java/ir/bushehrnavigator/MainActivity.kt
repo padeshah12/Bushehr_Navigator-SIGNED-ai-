@@ -138,6 +138,8 @@ private fun BushehrNavigatorApp(darkMode: Boolean, onDarkModeChange: (Boolean) -
 
     val mapPackages = remember { MapPackageManager(context) }
     LaunchedEffect(mapPackages) { mapPackages.refresh() }
+    val routePlanner = remember { ir.bushehrnavigator.routing.RoutePlanner(context) }
+    DisposableEffect(routePlanner) { onDispose { routePlanner.close() } }
 
     // Debug builds only: `am start --es dbg_query <text>` opens the search tab with that query
     // (adb cannot type Persian). Release builds ignore it.
@@ -151,6 +153,58 @@ private fun BushehrNavigatorApp(darkMode: Boolean, onDarkModeChange: (Boolean) -
     }
 
     val readyPackage = mapPackages.readyPackage
+    // Recompute the route whenever the endpoints or the installed package change (all on the device, no network).
+    LaunchedEffect(routePlanner.origin, routePlanner.destination, readyPackage?.manifest?.version, readyPackage?.manifest?.layers?.routingGraph?.sha256) {
+        routePlanner.compute(readyPackage)
+    }
+    LaunchedEffect(routePlanner.state) {
+        val state = routePlanner.state
+        val intent = (context as? android.app.Activity)?.intent
+        val debuggable = (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        if (debuggable && intent?.hasExtra("dbg_route_dump") == true) {
+            when (state) {
+                is ir.bushehrnavigator.routing.RouteUiState.Ready -> android.util.Log.i(
+                    "ROUTE_RESULT",
+                    "OK km=${state.route.distanceMeters / 1000.0} min=${state.route.durationSeconds / 60.0} maneuvers=${state.route.maneuvers.size} ms=${state.elapsedMs} " +
+                        "first=${state.route.maneuvers.firstOrNull()?.type} last=${state.route.maneuvers.lastOrNull()?.type}"
+                )
+                is ir.bushehrnavigator.routing.RouteUiState.Failed -> android.util.Log.i("ROUTE_RESULT", "FAILED kind=${state.failure.kind} detail=${state.failure.detail}")
+                else -> Unit
+            }
+        }
+    }
+    // Debug builds only: route endpoints from intent extras (adb cannot type Persian): dbg_route_from_q / dbg_route_to_q resolve the
+    // first search result; dbg_route_from_ll / dbg_route_to_ll take "lat,lon". dbg_route_batch runs files/route-batch.json.
+    LaunchedEffect(placeCount, readyPackage?.manifest?.version) {
+        val debuggable = (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        val intent = (context as? android.app.Activity)?.intent ?: return@LaunchedEffect
+        if (!debuggable) return@LaunchedEffect
+        fun ll(key: String): ir.bushehrnavigator.routing.RoutePoint? = intent.getStringExtra(key)?.split(',')?.let {
+            if (it.size == 2) ir.bushehrnavigator.routing.RoutePoint(it[0].trim().toDouble(), it[1].trim().toDouble()) else null
+        }
+        suspend fun resolve(qKey: String): ir.bushehrnavigator.routing.RouteEndpoint? {
+            val q = intent.getStringExtra(qKey) ?: return null
+            val hit = withContext(Dispatchers.IO) { index.search(q).firstOrNull { it.latitude != null && it.longitude != null } } ?: return null
+            return ir.bushehrnavigator.routing.RouteEndpoint(hit.name, ir.bushehrnavigator.routing.RoutePoint(hit.latitude!!, hit.longitude!!))
+        }
+        if ((placeCount ?: 0) > 0) {
+            val from = resolve("dbg_route_from_q") ?: ll("dbg_route_from_ll")?.let { ir.bushehrnavigator.routing.RouteEndpoint("نقطهٔ ${it.latitude},${it.longitude}", it) }
+            val to = resolve("dbg_route_to_q") ?: ll("dbg_route_to_ll")?.let { ir.bushehrnavigator.routing.RouteEndpoint("نقطهٔ ${it.latitude},${it.longitude}", it) }
+            if (from != null) routePlanner.setOrigin(from.label, from.point)
+            if (to != null) routePlanner.setDestination(to.label, to.point)
+            if (from != null || to != null) selectedTab = AppTab.MAP
+        }
+    }
+    // Debug only, its own effect: the effect above restarts whenever placeCount changes, which would cancel a running batch.
+    LaunchedEffect(readyPackage?.manifest?.version) {
+        val debuggable = (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        val intent = (context as? android.app.Activity)?.intent ?: return@LaunchedEffect
+        val pkg = readyPackage ?: return@LaunchedEffect
+        if (debuggable && intent.hasExtra("dbg_route_batch") && !intent.getBooleanExtra("dbg_batch_started", false)) {
+            intent.putExtra("dbg_batch_started", true)
+            ir.bushehrnavigator.routing.debug.RouteBatchRunner.run(context, routePlanner, pkg)
+        }
+    }
     LaunchedEffect(readyPackage?.manifest?.version, readyPackage?.manifest?.layers?.places?.sha256) {
         placeCount = null
         try {
@@ -252,7 +306,8 @@ private fun BushehrNavigatorApp(darkMode: Boolean, onDarkModeChange: (Boolean) -
                             selectedPlace = selectedPlace,
                             isSelectedSaved = selectedPlace?.let { sel -> SavedPlace.from(sel)?.let { s -> saved.any { it.id == s.id } } } == true,
                             onToggleSelectedSaved = { selectedPlace?.let(::toggleSaved) },
-                            onClearSelected = { selectedPlace = null }
+                            onClearSelected = { selectedPlace = null },
+                            routePlanner = routePlanner
                         )
                         AppTab.SEARCH -> SearchScreen(
                             query = query,

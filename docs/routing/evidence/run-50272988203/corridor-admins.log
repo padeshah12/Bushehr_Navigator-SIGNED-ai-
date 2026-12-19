@@ -1,0 +1,58 @@
+2026-12-18 10:09:52.486051842 [32;1m[INFO][0m Parsing files: /home/runner/work/Bushehr_Navigator-SIGNED-ai-/Bushehr_Navigator-SIGNED-ai-/dist/routing/corridor/area.osm.pbf
+2026-12-18 10:09:52.486112846 [32;1m[INFO][0m Parsing relations...
+2026-12-18 10:09:52.502715775 [32;1m[INFO][0m Finished with 2 admin polygons comprised of 632 ways
+2026-12-18 10:09:52.502734901 [32;1m[INFO][0m Parsing ways...
+2026-12-18 10:09:52.523801566 [32;1m[INFO][0m Finished with 0 ways comprised of 0 nodes
+2026-12-18 10:09:52.523826373 [32;1m[INFO][0m Parsing nodes...
+2026-12-18 10:09:52.543451279 [32;1m[INFO][0m Finished with 0 nodes
+2026-12-18 10:09:52.617215771 [32;1m[INFO][0m Created admin table.
+2026-12-18 10:09:52.617299788 [32;1m[INFO][0m Created admin access table.
+2026-12-18 10:09:52.617304787 [32;1m[INFO][0m Start populating admin tables.
+2026-12-18 10:09:52.617363357 [33;1m[WARN][0m استان بوشهر (269575) is missing way member 893990621
+2026-12-18 10:09:52.617368036 [33;1m[WARN][0m استان بوشهر (269575) is degenerate and will be skipped
+2026-12-18 10:09:52.617371242 [33;1m[WARN][0m ایران (304938) is missing way member 305917633
+2026-12-18 10:09:52.617373897 [33;1m[WARN][0m ایران (304938) is degenerate and will be skipped
+2026-12-18 10:09:52.617381170 [32;1m[INFO][0m Inserted 0 admin areas
+2026-12-18 10:09:52.618081902 [32;1m[INFO][0m Created spatial index
+2026-12-18 10:09:52.618133108 [32;1m[INFO][0m Created Level index
+2026-12-18 10:09:52.618173925 [32;1m[INFO][0m Done updating parent admin
+2026-12-18 10:09:52.618200114 [32;1m[INFO][0m Done updating drive on right column.
+2026-12-18 10:09:52.618241621 [32;1m[INFO][0m Created Drive On Right index
+2026-12-18 10:09:52.618265997 [32;1m[INFO][0m Done updating allow intersection names column.
+2026-12-18 10:09:52.618310069 [32;1m[INFO][0m Created allow intersection names index
+2026-12-18 10:09:52.618363920 [32;1m[INFO][0m Done updating supported languages
+2026-12-18 10:09:52.618394538 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Cymru / Wales
+2026-12-18 10:09:52.618400088 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for United States
+2026-12-18 10:09:52.618404136 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Türkiye
+2026-12-18 10:09:52.618408353 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Greece
+2026-12-18 10:09:52.618411880 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Finland
+2026-12-18 10:09:52.618415517 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Switzerland
+2026-12-18 10:09:52.618419073 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for France
+2026-12-18 10:09:52.618422630 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for England
+2026-12-18 10:09:52.618426217 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Russia
+2026-12-18 10:09:52.618429914 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Belarus
+2026-12-18 10:09:52.618433460 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Hungary
+2026-12-18 10:09:52.618449541 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Belgium
+2026-12-18 10:09:52.618453378 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for United Kingdom
+2026-12-18 10:09:52.618456964 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Iceland
+2026-12-18 10:09:52.618461012 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Austria
+2026-12-18 10:09:52.618464789 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Brazil
+2026-12-18 10:09:52.618468376 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Denmark
+2026-12-18 10:09:52.618471922 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for China
+2026-12-18 10:09:52.618475509 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Spain
+2026-12-18 10:09:52.618479156 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Australia
+2026-12-18 10:09:52.618482692 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Ireland
+2026-12-18 10:09:52.618486219 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Netherlands
+2026-12-18 10:09:52.618489856 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Norway
+2026-12-18 10:09:52.618493443 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Italy
+2026-12-18 10:09:52.618496969 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Alba / Scotland
+2026-12-18 10:09:52.618500626 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Sweden
+2026-12-18 10:09:52.618504193 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Northern Ireland
+2026-12-18 10:09:52.618507739 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Oman
+2026-12-18 10:09:52.618511276 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Slovakia
+2026-12-18 10:09:52.618514823 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Philippines
+2026-12-18 10:09:52.618522006 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Poland
+2026-12-18 10:09:52.618525663 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for ประเทศไทย
+2026-12-18 10:09:52.618529170 [31;1m[ERROR][0m sqlite3_step() error: NOT NULL constraint failed: admin_access.admin_id.  Ignore if not using a planet extract or check if there was a name change for Romania
+2026-12-18 10:09:52.618533688 [32;1m[INFO][0m Writing database to disk.
+2026-12-18 10:09:52.632357333 [32;1m[INFO][0m Finished.

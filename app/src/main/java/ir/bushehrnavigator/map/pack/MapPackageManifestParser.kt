@@ -112,7 +112,13 @@ object MapPackageManifestParser {
         val layer = obj(key)
         return when (val status = layer.string("status")) {
             "not-included" -> DataLayerSpec.NotIncluded
-            "included" -> DataLayerSpec(included = true, file = layer.string("file"), sha256 = layer.string("sha256"))
+            "included" -> DataLayerSpec(
+                included = true,
+                file = layer.string("file"),
+                sha256 = layer.string("sha256"),
+                engine = layer.optionalString("engine"),
+                engineVersion = layer.optionalString("engineVersion")
+            )
             else -> throw ManifestFormatException("layers.$key.status '$status' is not 'included' or 'not-included'")
         }
     }
