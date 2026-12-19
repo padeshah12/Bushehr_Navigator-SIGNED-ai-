@@ -1,0 +1,52 @@
+Name:	ingbench.mapmap
+Umask:	0077
+State:	S (sleeping)
+Tgid:	2934
+Ngid:	0
+Pid:	2934
+PPid:	337
+TracerPid:	0
+Uid:	10192	10192	10192	10192
+Gid:	10192	10192	10192	10192
+FDSize:	128
+Groups:	9997 20192 50192 
+VmPeak:	14873920 kB
+VmSize:	14146208 kB
+VmLck:	       0 kB
+VmPin:	       0 kB
+VmHWM:	  190288 kB
+VmRSS:	  147468 kB
+RssAnon:	   69312 kB
+RssFile:	   76872 kB
+RssShmem:	    1284 kB
+VmData:	  608516 kB
+VmStk:	    8192 kB
+VmExe:	       8 kB
+VmLib:	  151488 kB
+VmPTE:	    1260 kB
+VmSwap:	   16776 kB
+CoreDumping:	0
+THP_enabled:	1
+Threads:	18
+SigQ:	0/9871
+SigPnd:	0000000000000000
+ShdPnd:	0000000000000000
+SigBlk:	0000000080001204
+SigIgn:	0000000000000001
+SigCgt:	0000006e400084f8
+CapInh:	0000000000000000
+CapPrm:	0000000000000000
+CapEff:	0000000000000000
+CapBnd:	0000000000000000
+CapAmb:	0000000000000000
+NoNewPrivs:	0
+Seccomp:	2
+Seccomp_filters:	1
+Speculation_Store_Bypass:	vulnerable
+SpeculationIndirectBranch:	always enabled
+Cpus_allowed:	3
+Cpus_allowed_list:	0-1
+Mems_allowed:	1
+Mems_allowed_list:	0
+voluntary_ctxt_switches:	279
+nonvoluntary_ctxt_switches:	286

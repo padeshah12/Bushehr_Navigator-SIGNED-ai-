@@ -87,7 +87,14 @@ data class LicenseInfo(
 )
 
 /** Optional data layers reserved for search and routing. Absent layers are reported, not faked. */
-data class DataLayerSpec(val included: Boolean, val file: String?, val sha256: String?) {
+data class DataLayerSpec(
+    val included: Boolean,
+    val file: String?,
+    val sha256: String?,
+    /** Optional: engine that reads this layer (routing graph: "valhalla") and the exact engine version it was built with. */
+    val engine: String? = null,
+    val engineVersion: String? = null
+) {
     companion object {
         val NotIncluded = DataLayerSpec(included = false, file = null, sha256 = null)
     }
@@ -149,6 +156,9 @@ data class InstalledPackage(val manifest: MapPackageManifest, val directory: Fil
 
     /** The places.jsonl of the package, or null when the package carries no places layer. */
     val placesFile: File? get() = manifest.layers.places.takeIf { it.included }?.file?.let { File(directory, it) }
+
+    /** The routing graph file of the package (not PMTiles: a separate engine-specific artifact), or null when absent. */
+    val routingGraphFile: File? get() = manifest.layers.routingGraph.takeIf { it.included }?.file?.let { File(directory, it) }
 }
 
 enum class IssueCode {

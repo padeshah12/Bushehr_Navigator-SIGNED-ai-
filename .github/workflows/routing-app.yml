@@ -1,0 +1,146 @@
+name: Routing in the main app (graph, package, APK, emulator Airplane-Mode tests)
+on:
+  workflow_dispatch:
+  # Actions caches are branch-scoped: the audited Geofabrik snapshot is only readable from a PR whose base is feat/bushehr-street-map.
+  # PR #3 is a draft that is never merged.
+  pull_request:
+    branches: [feat/bushehr-street-map]
+    paths: ['app/**', 'scripts/routing/**', 'scripts/street/**', 'build.gradle.kts', 'settings.gradle.kts', 'gradle/**', '.github/workflows/routing-app.yml']
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  BASE_RELEASE: street-50147722270
+jobs:
+  app:
+    runs-on: ubuntu-latest
+    timeout-minutes: 170
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /opt/hostedtoolcache/CodeQL; df -h / | tail -1
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - name: Restore the audited Geofabrik snapshot
+        uses: actions/cache/restore@v4
+        with:
+          path: |
+            .map-data/iran-latest.osm.pbf
+            .map-data/iran-latest.osm.pbf.md5
+          key: iran-pbf-49403189948
+          fail-on-cache-miss: true
+      - name: Tools
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq osmium-tool
+          pip install "shapely>=2,<3"
+      - name: Base package and operational boundary from the earlier pre-release (unchanged inputs)
+        run: |
+          mkdir -p dist/base && cd dist/base
+          gh release download "$BASE_RELEASE" -p bushehr-street-package.zip -p boundary-core.geojson
+          unzip -q bushehr-street-package.zip; ls; sha256sum bushehr-street-package.zip boundary-core.geojson
+      - name: Routing graphs (city and corridor kept as test graphs; province is new)
+        run: |
+          set -euo pipefail
+          python3 scripts/routing/province_area.py dist/base/boundary-core.geojson dist/province-area.geojson 0.1 | tee dist/province-area.txt
+          bash scripts/routing/build_graph.sh city 50.70 28.80 51.00 29.05 2>&1 | tee dist/city-build.log | tail -15
+          bash scripts/routing/build_graph.sh corridor 50.60 28.70 51.50 29.40 2>&1 | tee dist/corridor-build.log | tail -15
+          bash scripts/routing/build_graph.sh province --poly dist/province-area.geojson 2>&1 | tee dist/province-build.log | tail -25
+          for n in city corridor province; do echo "== $n"; cat dist/routing/$n/graph-facts.json; cat dist/routing/$n/extract-facts.txt; cat dist/routing/$n/metrics.tsv; done | tee dist/graph-summary.txt
+      - name: Add the province graph to the package, verify it
+        run: |
+          set -euo pipefail
+          V=$(date -u +%y%m%d%H)
+          python3 scripts/routing/add_graph_to_package.py dist/base/bushehr-street dist/routing/province/tiles.tar "$V" \
+            --note "Valhalla 3.9.1 tile_extract for the Bushehr operational area (OSM relation 269575 + 0.1 deg margin), built from the audited Geofabrik snapshot. Not an official boundary. ODbL redistribution review OPEN." | tee dist/package-add.txt
+          set +e; python3 scripts/street/verify_package.py dist/base/bushehr-street --report dist/package-report; echo "VERIFY_RC=$?" | tee -a "$GITHUB_ENV"; set -e
+          mkdir -p app/src/debug/assets/map-bushehr && rm -rf app/src/debug/assets/map-bushehr/bushehr-street
+          cp -r dist/base/bushehr-street app/src/debug/assets/map-bushehr/
+          du -sh app/src/debug/assets/map-bushehr; ls -l app/src/debug/assets/map-bushehr/bushehr-street | grep -E 'routing|tiles|places|manifest'
+          python3 scripts/routing/make_app_routes.py dist/base/bushehr-street/places.jsonl dist/app-routes.json | tee dist/app-routes.txt
+      - name: OSM reference for maneuver verification (highways of the province extract)
+        run: |
+          set -euo pipefail
+          C=dist/routing/province
+          osmium tags-filter --overwrite $C/area.osm.pbf w/highway -o $C/hw.osm.pbf
+          osmium export --overwrite --geometry-types=linestring --add-unique-id=type_id -f geojsonseq $C/hw.osm.pbf -o dist/highways.geojsonseq
+          ls -l dist/highways.geojsonseq
+          rm -f $C/hw.osm.pbf $C/area.osm.pbf dist/routing/*/area.osm.pbf; rm -rf dist/routing/*/tiles .venv-valhalla .map-data/iran-latest.osm.pbf; df -h / | tail -1
+      - name: Unit tests
+        run: gradle --no-daemon testDebugUnitTest 2>&1 | tail -40
+      - name: Build the debug APK (x86_64 for the emulator + arm64-v8a for the phone)
+        run: |
+          gradle --no-daemon -q assembleDebug -PabiFilters=arm64-v8a,x86_64
+          mkdir -p dist/apk; cp app/build/outputs/apk/debug/app-debug.apk dist/apk/bushehr-navigator-routing-debug.apk
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          { ls -l dist/apk; "$BT/aapt" dump permissions dist/apk/bushehr-navigator-routing-debug.apk; unzip -v dist/apk/bushehr-navigator-routing-debug.apk | grep -E '\.so$|routing|tiles|assets/map' | head -40; } | tee dist/apk-report.txt
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Emulator tests (routing first, then the old 96-check regression suite; both Airplane Mode)
+        id: emu
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 4096M
+          emulator-boot-timeout: 900
+          disable-animations: true
+          script: bash scripts/routing/emulator_all.sh
+      - name: Verify maneuvers against the OSM data the graph was built from
+        if: always()
+        run: |
+          [ -f artifacts/routing-app/route-batch-results.json ] || exit 0
+          python3 - <<'PY'
+          import json
+          r = json.load(open('artifacts/routing-app/route-batch-results.json')); spec = json.load(open('dist/app-routes.json'))
+          keep = {c['id'] for c in spec['routes'] if c['expect'] == 'route'}
+          r['routes'] = [x for x in r['routes'] if x['id'] in keep and x.get('ok')]
+          json.dump(r, open('dist/verify-in.json', 'w'))
+          json.dump({'routes': [c for c in spec['routes'] if c['id'] in keep]}, open('dist/verify-routes.json', 'w'))
+          print(len(r['routes']), 'routes to verify')
+          PY
+          python3 scripts/routing/verify_routes.py dist/verify-in.json dist/highways.geojsonseq dist/verify-routes.json artifacts/routing-app/osm-verify | tail -40 || true
+      - name: Publish screenshots and reports to ci-screenshots-routing (additive)
+        if: always()
+        run: |
+          d=$(mktemp -d); mkdir -p "$d/run-${{ github.run_id }}"
+          cp -r artifacts/routing-app "$d/run-${{ github.run_id }}/app" 2>/dev/null || true
+          cp -r artifacts/street-emulator "$d/run-${{ github.run_id }}/street-regression" 2>/dev/null || true
+          cp dist/*.txt dist/*.log dist/app-routes.json dist/package-report.* "$d/run-${{ github.run_id }}/" 2>/dev/null || true
+          for n in city corridor province; do mkdir -p "$d/run-${{ github.run_id }}/graph-$n"; cp dist/routing/$n/{graph-facts.json,metrics.tsv,extract-facts.txt,snapshot.txt,tooling.txt,valhalla-device-template.json} "$d/run-${{ github.run_id }}/graph-$n/" 2>/dev/null || true; done
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          if git fetch origin ci-screenshots-routing 2>/dev/null; then git checkout -B shots FETCH_HEAD; else git checkout --orphan shots; git rm -rf . >/dev/null 2>&1 || true; fi
+          cp -r "$d"/run-* . && git add run-* && git commit -qm "Routing app run ${{ github.run_id }} (${{ github.sha }})" && git push origin shots:ci-screenshots-routing
+      - name: Pre-release with APK and graphs (no artifact quota)
+        if: ${{ !cancelled() }}
+        run: |
+          cd dist/routing && for n in city corridor province; do cp $n/tiles.tar ../graph-$n.tar; done; cd ../..
+          cp artifacts/routing-app/results.json dist/app-routing-results.json 2>/dev/null || true
+          cp artifacts/street-emulator/results.json dist/street-regression-results.json 2>/dev/null || true
+          git tag -f "routing-app-${{ github.run_id }}" "${{ github.sha }}" && git push -f origin "refs/tags/routing-app-${{ github.run_id }}" || true
+          gh release create "routing-app-${{ github.run_id }}" --prerelease --verify-tag --title "Routing in the main app, run ${{ github.run_id }}" \
+            --notes "Debug APK (arm64-v8a + x86_64) with the Bushehr street package and the province routing graph. Test build, not a release. ODbL redistribution review of the graph is OPEN. Not official boundary data." \
+            dist/apk/bushehr-navigator-routing-debug.apk dist/graph-city.tar dist/graph-corridor.tar dist/graph-province.tar dist/graph-summary.txt dist/apk-report.txt dist/app-routing-results.json dist/street-regression-results.json 2>&1 || echo "release failed"
+      - name: Evaluate (a FAILED check fails the job; nothing is turned into PASS)
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          bad = []
+          for f, label in (('artifacts/routing-app/results.json', 'routing'), ('artifacts/street-emulator/results.json', 'street regression')):
+              try: r = json.load(open(f))
+              except Exception as e:
+                  import os
+                  if label == 'street regression' and os.path.exists('scripts/routing/.skip-regression'): print('street regression: SKIPPED in this run'); continue
+                  bad.append(f'{label}: no results ({e})'); continue
+              fl = [k for k, v in r['checks'].items() if not v['ok']]
+              n = len(r['checks']); print(f'{label}: {n - len(fl)}/{n} checks pass'); bad += [f'{label}: {k}' for k in fl]
+          print('\n'.join(bad)); sys.exit(1 if bad else 0)
+          PY

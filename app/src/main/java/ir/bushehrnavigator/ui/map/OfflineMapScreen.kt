@@ -21,7 +21,12 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.filled.SwapVert
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
@@ -89,7 +94,8 @@ fun OfflineMapScreen(
     selectedPlace: OfflinePlace? = null,
     isSelectedSaved: Boolean = false,
     onToggleSelectedSaved: () -> Unit = {},
-    onClearSelected: () -> Unit = {}
+    onClearSelected: () -> Unit = {},
+    routePlanner: ir.bushehrnavigator.routing.RoutePlanner? = null
 ) {
     val quality = LocalGlassQuality.current
     val context = LocalContext.current
@@ -143,6 +149,28 @@ fun OfflineMapScreen(
             controller.showPlace(place.latitude, place.longitude)
         } else if (place == null) {
             controller.clearPlace()
+        }
+    }
+
+    // Route drawing: the planner owns the data, the controller only draws it (and re-draws it after a style reload).
+    if (routePlanner != null) {
+        DisposableEffect(routePlanner, controller) {
+            controller.onMapLongPress = { lat, lon ->
+                routePlanner.setPicked("نقطهٔ انتخاب‌شده روی نقشه", ir.bushehrnavigator.routing.RoutePoint(lat, lon))
+            }
+            onDispose { controller.onMapLongPress = null }
+        }
+        val routeState = routePlanner.state
+        LaunchedEffect(routeState, routePlanner.origin, routePlanner.destination, loadState) {
+            if (loadState !is MapLoadState.Ready) return@LaunchedEffect
+            val o = routePlanner.origin?.point?.let { it.latitude to it.longitude }
+            val d = routePlanner.destination?.point?.let { it.latitude to it.longitude }
+            if (routeState is ir.bushehrnavigator.routing.RouteUiState.Ready) {
+                controller.showRoute(routeState.route.shape.map { it.latitude to it.longitude }, o, d)
+            } else {
+                controller.clearRoute()
+                controller.showEndpoints(o, d)
+            }
         }
     }
 
@@ -208,8 +236,17 @@ fun OfflineMapScreen(
                     saved = isSelectedSaved,
                     onToggleSaved = onToggleSelectedSaved,
                     onClose = onClearSelected,
+                    onSetOrigin = routePlanner?.let { planner ->
+                        { selectedPlace.latitude?.let { lat -> selectedPlace.longitude?.let { lon -> planner.setOrigin(selectedPlace.name, ir.bushehrnavigator.routing.RoutePoint(lat, lon)) } } }
+                    },
+                    onSetDestination = routePlanner?.let { planner ->
+                        { selectedPlace.latitude?.let { lat -> selectedPlace.longitude?.let { lon -> planner.setDestination(selectedPlace.name, ir.bushehrnavigator.routing.RoutePoint(lat, lon)) } } }
+                    },
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 8.dp)
                 )
+            }
+            if (routePlanner != null && routePlanner.active) {
+                RoutePanel(routePlanner, Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 8.dp))
             }
             Spacer(Modifier.height(10.dp))
             GlassSheet(
@@ -276,9 +313,18 @@ private fun SelectedPlaceCard(
     saved: Boolean,
     onToggleSaved: () -> Unit,
     onClose: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    onSetOrigin: (() -> Unit)? = null,
+    onSetDestination: (() -> Unit)? = null
 ) {
     GlassPanel(modifier) {
+        if (onSetOrigin != null && onSetDestination != null && place.latitude != null) {
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                GlassChip("مسیر به اینجا", onSetDestination)
+                GlassChip("شروع از اینجا", onSetOrigin)
+            }
+            Spacer(Modifier.height(8.dp))
+        }
         Row(verticalAlignment = Alignment.CenterVertically) {
             Column(Modifier.weight(1f)) {
                 Text(place.name, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium)
@@ -394,4 +440,78 @@ private fun ProblemCard(problem: MapProblem, onOpenMapSettings: () -> Unit, modi
         Text(body, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
         TextButton(onClick = onOpenMapSettings) { Text("مدیریت نقشهٔ آفلاین") }
     }
+}
+
+
+@Composable
+private fun RoutePanel(planner: ir.bushehrnavigator.routing.RoutePlanner, modifier: Modifier = Modifier) {
+    val context = LocalContext.current
+    var notice by remember { mutableStateOf<String?>(null) }
+    val state = planner.state
+    GlassPanel(modifier) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text("مسیریابی آفلاین", fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium, modifier = Modifier.weight(1f))
+            GlassIconButton(Icons.Default.SwapVert, "جابه‌جایی مبدأ و مقصد", planner::swap)
+            Spacer(Modifier.width(8.dp))
+            GlassIconButton(Icons.Default.Close, "بستن مسیر", planner::clear)
+        }
+        Spacer(Modifier.height(6.dp))
+        Text("مبدأ: ${planner.origin?.label ?: "انتخاب نشده"}", style = MaterialTheme.typography.bodyMedium)
+        Text("مقصد: ${planner.destination?.label ?: "انتخاب نشده"}", style = MaterialTheme.typography.bodyMedium)
+        Spacer(Modifier.height(6.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            GlassChip(
+                if (planner.pickMode == ir.bushehrnavigator.routing.PickMode.ORIGIN) "نگه‌داشتن روی نقشه: مبدأ ✓" else "انتخاب مبدأ از نقشه",
+                { planner.pickMode = ir.bushehrnavigator.routing.PickMode.ORIGIN }
+            )
+            GlassChip(
+                if (planner.pickMode == ir.bushehrnavigator.routing.PickMode.DESTINATION) "نگه‌داشتن روی نقشه: مقصد ✓" else "انتخاب مقصد از نقشه",
+                { planner.pickMode = ir.bushehrnavigator.routing.PickMode.DESTINATION }
+            )
+            GlassChip("آخرین موقعیت من", onClick = {
+                val fix = lastKnownLocation(context)
+                if (fix == null) notice = "موقعیتی در دسترس نیست؛ دسترسی موقعیت و GPS را بررسی کنید."
+                else { notice = null; planner.setOrigin("آخرین موقعیت من", ir.bushehrnavigator.routing.RoutePoint(fix.latitude, fix.longitude)) }
+            })
+        }
+        notice?.let { Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error) }
+        Spacer(Modifier.height(8.dp))
+        when (state) {
+            ir.bushehrnavigator.routing.RouteUiState.Idle ->
+                Text("مبدأ و مقصد را انتخاب کنید؛ روی نقشه نگه دارید یا از کارت مکان استفاده کنید.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            ir.bushehrnavigator.routing.RouteUiState.Computing -> Text("در حال محاسبهٔ مسیر روی گوشی…", fontWeight = FontWeight.SemiBold)
+            is ir.bushehrnavigator.routing.RouteUiState.Failed ->
+                Text(ir.bushehrnavigator.routing.RouteFormat.failure(state.failure), color = MaterialTheme.colorScheme.error, fontWeight = FontWeight.SemiBold)
+            is ir.bushehrnavigator.routing.RouteUiState.Ready -> {
+                val route = state.route
+                Text(
+                    ir.bushehrnavigator.routing.RouteFormat.distance(route.distanceMeters) + " · " + ir.bushehrnavigator.routing.RouteFormat.duration(route.durationSeconds),
+                    fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleMedium
+                )
+                Text("محاسبه روی گوشی، بدون اینترنت · ${ir.bushehrnavigator.routing.RouteFormat.digits(state.elapsedMs.toInt().toString())} میلی‌ثانیه", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                Column(Modifier.heightIn(max = 190.dp).verticalScroll(rememberScrollState()).padding(top = 6.dp)) {
+                    route.maneuvers.forEachIndexed { i, m ->
+                        Row(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
+                            Text(ir.bushehrnavigator.routing.RouteFormat.digits("${i + 1}"), Modifier.width(30.dp), color = MaterialTheme.colorScheme.primary)
+                            Column(Modifier.weight(1f)) {
+                                Text(ir.bushehrnavigator.routing.RouteFormat.maneuver(m), style = MaterialTheme.typography.bodyMedium)
+                                if (m.lengthMeters > 0) Text(ir.bushehrnavigator.routing.RouteFormat.distance(m.lengthMeters), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+/** One-shot last known position from the platform (no live tracking, no Play Services). Null without permission or a fix. */
+@android.annotation.SuppressLint("MissingPermission")
+private fun lastKnownLocation(context: android.content.Context): android.location.Location? {
+    val granted = androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED ||
+        androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_COARSE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED
+    if (!granted) return null
+    val manager = context.getSystemService(android.content.Context.LOCATION_SERVICE) as? android.location.LocationManager ?: return null
+    return listOf(android.location.LocationManager.GPS_PROVIDER, android.location.LocationManager.NETWORK_PROVIDER, android.location.LocationManager.PASSIVE_PROVIDER)
+        .mapNotNull { runCatching { manager.getLastKnownLocation(it) }.getOrNull() }.maxByOrNull { it.time }
 }
