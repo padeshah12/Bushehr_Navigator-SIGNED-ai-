@@ -492,7 +492,7 @@ private fun RoutePanel(planner: ir.bushehrnavigator.routing.RoutePlanner, modifi
                 Column(Modifier.heightIn(max = 190.dp).verticalScroll(rememberScrollState()).padding(top = 6.dp)) {
                     route.maneuvers.forEachIndexed { i, m ->
                         Row(Modifier.fillMaxWidth().padding(vertical = 3.dp)) {
-                            Text(ir.bushehrnavigator.routing.RouteFormat.digits("${i + 1}."), Modifier.width(30.dp), color = MaterialTheme.colorScheme.primary)
+                            Text(ir.bushehrnavigator.routing.RouteFormat.digits("${i + 1}"), Modifier.width(30.dp), color = MaterialTheme.colorScheme.primary)
                             Column(Modifier.weight(1f)) {
                                 Text(ir.bushehrnavigator.routing.RouteFormat.maneuver(m), style = MaterialTheme.typography.bodyMedium)
                                 if (m.lengthMeters > 0) Text(ir.bushehrnavigator.routing.RouteFormat.distance(m.lengthMeters), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

@@ -28,8 +28,14 @@ def texts():
         raw = adb("exec-out", "cat", "/sdcard/w.xml", capture=True, check=False)
         try: root = ET.fromstring(raw)
         except ET.ParseError: time.sleep(2); continue
+        wait = None
         for n in root.iter("node"):
             out.add(n.attrib.get("text", "")); out.add(n.attrib.get("content-desc", ""))
+            if n.attrib.get("text") == "Wait":
+                m = re.fullmatch(r"\[(\d+),(\d+)\]\[(\d+),(\d+)\]", n.attrib.get("bounds", ""))
+                if m: l, t, r_, b = map(int, m.groups()); wait = ((l + r_) // 2, (t + b) // 2)
+        if wait:  # a system "isn't responding" dialog (Pixel Launcher on the slow emulator) hides the app: dismiss it and look again
+            print("dismissing ANR dialog", flush=True); adb("shell", "input", "tap", str(wait[0]), str(wait[1])); time.sleep(3); out = set(); continue
         return out
     return out
 def alive(): return bool(sh("pidof", PKG).strip())
@@ -56,6 +62,7 @@ ok = False
 for _ in range(60):
     time.sleep(5)
     if any(NAME_FA in t for t in texts()): ok = True; break
+    if sh("run-as", PKG, "ls", "files/map-packages/bushehr-street/manifest.json").strip().endswith("manifest.json"): ok = True; break
 check("package installs itself on first launch", ok)
 shot("00-first-launch")
 g = sh("run-as", PKG, "ls", "-l", "files/map-packages/bushehr-street/routing-graph.tar").strip()
@@ -118,8 +125,13 @@ def ui(name, extra, wait=25):
     adb("logcat", "-c"); sh("am", "force-stop", PKG); time.sleep(1)
     sh("am", "start", "-W", "-n", f"{PKG}/.MainActivity", "--es", "dbg_route_dump", "1", *extra)
     lines = logcat_wait(r"ROUTE_RESULT", 120)
+    for _ in range(20):  # the first state can be a transient NO_GRAPH while the package is still loading
+        time.sleep(3)
+        log = adb("logcat", "-d", "-v", "time", capture=True, check=False).decode("utf-8", "replace")
+        lines = [l for l in log.splitlines() if "ROUTE_RESULT" in l]
+        if lines and "NO_GRAPH" not in lines[-1]: break
     time.sleep(wait if lines else 3)
-    shot(name); t = texts()
+    t = texts(); shot(name)
     return (lines[-1] if lines else ""), t
 for name, extra, must in [
     ("10-ui-borazjan-to-dalaki-by-search", ["--es", "dbg_route_from_q", "برازجان", "--es", "dbg_route_to_q", "دالکی"], "OK"),

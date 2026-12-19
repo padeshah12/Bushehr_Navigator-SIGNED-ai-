@@ -194,9 +194,15 @@ private fun BushehrNavigatorApp(darkMode: Boolean, onDarkModeChange: (Boolean) -
             if (to != null) routePlanner.setDestination(to.label, to.point)
             if (from != null || to != null) selectedTab = AppTab.MAP
         }
-        if (intent.hasExtra("dbg_route_batch") && readyPackage != null && !intent.getBooleanExtra("dbg_batch_started", false)) {
+    }
+    // Debug only, its own effect: the effect above restarts whenever placeCount changes, which would cancel a running batch.
+    LaunchedEffect(readyPackage?.manifest?.version) {
+        val debuggable = (context.applicationInfo.flags and android.content.pm.ApplicationInfo.FLAG_DEBUGGABLE) != 0
+        val intent = (context as? android.app.Activity)?.intent ?: return@LaunchedEffect
+        val pkg = readyPackage ?: return@LaunchedEffect
+        if (debuggable && intent.hasExtra("dbg_route_batch") && !intent.getBooleanExtra("dbg_batch_started", false)) {
             intent.putExtra("dbg_batch_started", true)
-            ir.bushehrnavigator.routing.debug.RouteBatchRunner.run(context, routePlanner, readyPackage)
+            ir.bushehrnavigator.routing.debug.RouteBatchRunner.run(context, routePlanner, pkg)
         }
     }
     LaunchedEffect(readyPackage?.manifest?.version, readyPackage?.manifest?.layers?.places?.sha256) {

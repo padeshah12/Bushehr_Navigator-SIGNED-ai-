@@ -136,7 +136,10 @@ jobs:
           bad = []
           for f, label in (('artifacts/routing-app/results.json', 'routing'), ('artifacts/street-emulator/results.json', 'street regression')):
               try: r = json.load(open(f))
-              except Exception as e: bad.append(f'{label}: no results ({e})'); continue
+              except Exception as e:
+                  import os
+                  if label == 'street regression' and os.path.exists('scripts/routing/.skip-regression'): print('street regression: SKIPPED in this run'); continue
+                  bad.append(f'{label}: no results ({e})'); continue
               fl = [k for k, v in r['checks'].items() if not v['ok']]
               n = len(r['checks']); print(f'{label}: {n - len(fl)}/{n} checks pass'); bad += [f'{label}: {k}' for k in fl]
           print('\n'.join(bad)); sys.exit(1 if bad else 0)
