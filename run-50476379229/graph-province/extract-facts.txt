@@ -1,0 +1,9 @@
+bbox(minlon,minlat,maxlon,maxlat) polygon:province-area.geojson
+File:
+  Number of nodes: 502020
+  Number of ways: 59813
+  Number of relations: 852
+restriction relations in extract: 52
+roundabout ways in extract:       490
+oneway=yes ways:                  5271
+all highways:                     42171

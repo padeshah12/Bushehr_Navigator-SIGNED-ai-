@@ -1,0 +1,57 @@
+Applications Memory Usage (in Kilobytes):
+Uptime: 2922696 Realtime: 2922696
+
+** MEMINFO in pid 17567 [ir.bushehrnavigator] **
+                   Pss  Private  Private  SwapPss      Rss     Heap     Heap     Heap
+                 Total    Dirty    Clean    Dirty    Total     Size    Alloc     Free
+                ------   ------   ------   ------   ------   ------   ------   ------
+  Native Heap    56429    56376        4       55    57704    81624    59985    17707
+  Dalvik Heap    20900    20844       12      299    21796    11466     5733     5733
+ Dalvik Other     5100     4964        8       11     5484                           
+        Stack     2260     2260        0        0     2264                           
+       Ashmem       18        0        0        0      552                           
+    Other dev       20        4       16        0      328                           
+     .so mmap     5792      452     2508       21    39576                           
+    .jar mmap     2699        0      328        0    35448                           
+    .apk mmap    11473      312    10900        0    13536                           
+    .ttf mmap      611        0      308        0     1104                           
+    .dex mmap       17        0        0        0      764                           
+    .oat mmap       50        0        0        0     1732                           
+    .art mmap     7794     5676     1472      131    22396                           
+   Other mmap      141        8       64        0     1352                           
+      Unknown    61447    61440        0        0    61792                           
+        TOTAL   175268   152336    15620      517   265828    93090    65718    23440
+ 
+ App Summary
+                       Pss(KB)                        Rss(KB)
+                        ------                         ------
+           Java Heap:    27992                          44192
+         Native Heap:    56376                          57704
+                Code:    14816                          92416
+               Stack:     2260                           2264
+            Graphics:        0                              0
+       Private Other:    66512
+              System:     7312
+             Unknown:                                   69252
+ 
+           TOTAL PSS:   175268            TOTAL RSS:   265828       TOTAL SWAP PSS:      517
+ 
+ Objects
+               Views:       15         ViewRootImpl:        1
+         AppContexts:        6           Activities:        1
+              Assets:       18        AssetManagers:        0
+       Local Binders:       16        Proxy Binders:       38
+       Parcel memory:       11         Parcel count:       42
+    Death Recipients:        0             WebViews:        0
+ 
+ SQL
+         MEMORY_USED:     2120
+  PAGECACHE_OVERFLOW:     2056          MALLOC_SIZE:       46
+ 
+ DATABASES
+      pgsz     dbsz   Lookaside(b) cache hits cache misses cache size  Dbname
+PER CONNECTION STATS
+         4     4540             32     8    17     3  /data/user/0/ir.bushehrnavigator/databases/bushehr_places.db
+POOL STATS
+     cache hits  cache misses    cache size  Dbname
+              8            18            26  /data/user/0/ir.bushehrnavigator/databases/bushehr_places.db

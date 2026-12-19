@@ -1,0 +1,50 @@
+total 76608
+-rw-r--r-- 1 runner runner 78443642 Dec 19 10:36 bushehr-navigator-routing-debug.apk
+package: ir.bushehrnavigator
+uses-permission: name='android.permission.ACCESS_COARSE_LOCATION'
+uses-permission: name='android.permission.ACCESS_FINE_LOCATION'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.ACCESS_WIFI_STATE'
+permission: ir.bushehrnavigator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission: name='ir.bushehrnavigator.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+Archive:  dist/apk/bushehr-navigator-routing-debug.apk
+   10096  Stored    10096   0% 1981-01-01 01:01 9734baa0  lib/arm64-v8a/libandroidx.graphics.path.so
+13072936  Stored 13072936   0% 1981-01-01 01:01 8660fe20  lib/arm64-v8a/libmaplibre.so
+ 7529016  Stored  7529016   0% 1981-01-01 01:01 7059fe27  lib/arm64-v8a/libvalhalla-wrapper.so
+   10760  Stored    10760   0% 1981-01-01 01:01 81bd88ae  lib/x86_64/libandroidx.graphics.path.so
+13659152  Stored 13659152   0% 1981-01-01 01:01 fdbef09c  lib/x86_64/libmaplibre.so
+ 7915840  Stored  7915840   0% 1981-01-01 01:01 a3472e5f  lib/x86_64/libvalhalla-wrapper.so
+   84523  Stored    84523   0% 1981-01-01 01:01 16417f22  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-0-255.pbf
+      29  Stored       29   0% 1981-01-01 01:01 5b9917c0  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-1024-1279.pbf
+      31  Stored       31   0% 1981-01-01 01:01 940c680d  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-10240-10495.pbf
+      31  Stored       31   0% 1981-01-01 01:01 b65d0420  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-10496-10751.pbf
+      31  Stored       31   0% 1981-01-01 01:01 05d72929  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-10752-11007.pbf
+      31  Stored       31   0% 1981-01-01 01:01 3057c905  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-11008-11263.pbf
+      31  Stored       31   0% 1981-01-01 01:01 b5b5eb2c  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-11264-11519.pbf
+      31  Stored       31   0% 1981-01-01 01:01 fdb993cf  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-11520-11775.pbf
+      31  Stored       31   0% 1981-01-01 01:01 8c843861  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-11776-12031.pbf
+      31  Stored       31   0% 1981-01-01 01:01 7ac46cd2  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-12032-12287.pbf
+      31  Stored       31   0% 1981-01-01 01:01 03bf9adc  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-12288-12543.pbf
+      31  Stored       31   0% 1981-01-01 01:01 a12ecb13  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-12544-12799.pbf
+      29  Stored       29   0% 1981-01-01 01:01 4ec8924f  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-1280-1535.pbf
+      31  Stored       31   0% 1981-01-01 01:01 3894746a  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-12800-13055.pbf
+      31  Stored       31   0% 1981-01-01 01:01 26f93956  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-13056-13311.pbf
+      31  Stored       31   0% 1981-01-01 01:01 cdde603a  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-13312-13567.pbf
+      31  Stored       31   0% 1981-01-01 01:01 7ba8dda9  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-13568-13823.pbf
+      31  Stored       31   0% 1981-01-01 01:01 c76b2a2a  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-13824-14079.pbf
+      31  Stored       31   0% 1981-01-01 01:01 947c9ce6  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-14080-14335.pbf
+      31  Stored       31   0% 1981-01-01 01:01 6a44d96e  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-14336-14591.pbf
+      31  Stored       31   0% 1981-01-01 01:01 28c4d014  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-14592-14847.pbf
+      31  Stored       31   0% 1981-01-01 01:01 3292202b  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-14848-15103.pbf
+      31  Stored       31   0% 1981-01-01 01:01 ac3f50f5  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-15104-15359.pbf
+   65083  Stored    65083   0% 1981-01-01 01:01 6eead0a3  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-1536-1791.pbf
+      31  Stored       31   0% 1981-01-01 01:01 dbf81e23  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-15360-15615.pbf
+      31  Stored       31   0% 1981-01-01 01:01 a3d329da  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-15616-15871.pbf
+      31  Stored       31   0% 1981-01-01 01:01 d0411acd  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-15872-16127.pbf
+      31  Stored       31   0% 1981-01-01 01:01 8543be42  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-16128-16383.pbf
+      31  Stored       31   0% 1981-01-01 01:01 f83f1246  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-16384-16639.pbf
+      31  Stored       31   0% 1981-01-01 01:01 e88feffe  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-16640-16895.pbf
+      31  Stored       31   0% 1981-01-01 01:01 c42dc378  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-16896-17151.pbf
+      31  Stored       31   0% 1981-01-01 01:01 b673bcda  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-17152-17407.pbf
+      31  Stored       31   0% 1981-01-01 01:01 42c71f4e  assets/map-bushehr/bushehr-street/glyph-Vazirmatn-Bold-17408-17663.pbf
