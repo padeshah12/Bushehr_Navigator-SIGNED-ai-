@@ -1,9 +1,11 @@
 #!/usr/bin/env bash
 # R1b: routing graph (Valhalla tiles) from the audited Geofabrik snapshot. CI only.
 # Usage: build_graph.sh NAME MINLON MINLAT MAXLON MAXLAT
+#        build_graph.sh NAME --poly AREA.geojson     (province graph: extract by polygon instead of a box)
 # The routing graph is NOT PMTiles: it is built from raw OSM (ways, restrictions, oneway, access, roundabouts).
 set -Eeuo pipefail
-NAME=$1; BBOX="$2,$3,$4,$5"
+NAME=$1
+if [[ "${2:-}" == "--poly" ]]; then POLY=$3; BBOX="polygon:$(basename "$3")"; else POLY=""; BBOX="$2,$3,$4,$5"; fi
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/../.." && pwd)"
 PBF="${PBF:-$ROOT/.map-data/iran-latest.osm.pbf}"
 OUT="${OUT:-$ROOT/dist/routing/$NAME}"
@@ -30,7 +32,11 @@ timed() {  # timed LABEL cmd... -> records wall seconds and peak RSS (kB) of the
   return $rc
 }
 
-timed extract osmium extract --overwrite -b "$BBOX" --strategy=complete_ways "$PBF" -o "$OUT/area.osm.pbf"
+if [[ -n "$POLY" ]]; then
+  timed extract osmium extract --overwrite -p "$POLY" --strategy=complete_ways "$PBF" -o "$OUT/area.osm.pbf"
+else
+  timed extract osmium extract --overwrite -b "$BBOX" --strategy=complete_ways "$PBF" -o "$OUT/area.osm.pbf"
+fi
 {
   echo "bbox(minlon,minlat,maxlon,maxlat) $BBOX"
   osmium fileinfo -e "$OUT/area.osm.pbf" | grep -E 'Number of (nodes|ways|relations)|File:' || true
