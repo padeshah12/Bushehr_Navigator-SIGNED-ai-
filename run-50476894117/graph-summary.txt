@@ -1,0 +1,51 @@
+== city
+{
+ "tile_files": 6,
+ "tiles_tar_bytes": 3246080,
+ "tiles_tar_gz_bytes": 1103775,
+ "area_pbf_bytes": 640074
+}bbox(minlon,minlat,maxlon,maxlat) 50.70,28.80,51.00,29.05
+File:
+  Number of nodes: 57632
+  Number of ways: 12043
+  Number of relations: 521
+restriction relations in extract: 5
+roundabout ways in extract:       82
+oneway=yes ways:                  691
+all highways:                     7342
+extract	11.16	2495444	exit=0
+build_tiles	1.07	138404	exit=0
+== corridor
+{
+ "tile_files": 22,
+ "tiles_tar_bytes": 7567360,
+ "tiles_tar_gz_bytes": 2669100,
+ "area_pbf_bytes": 1439648
+}bbox(minlon,minlat,maxlon,maxlat) 50.60,28.70,51.50,29.40
+File:
+  Number of nodes: 145530
+  Number of ways: 23575
+  Number of relations: 643
+restriction relations in extract: 44
+roundabout ways in extract:       168
+oneway=yes ways:                  1801
+all highways:                     17276
+extract	11.25	2988224	exit=0
+build_tiles	1.74	174028	exit=0
+== province
+{
+ "tile_files": 89,
+ "tiles_tar_bytes": 18554880,
+ "tiles_tar_gz_bytes": 6843529,
+ "area_pbf_bytes": 4231786
+}bbox(minlon,minlat,maxlon,maxlat) polygon:province-area.geojson
+File:
+  Number of nodes: 502020
+  Number of ways: 59813
+  Number of relations: 852
+restriction relations in extract: 52
+roundabout ways in extract:       490
+oneway=yes ways:                  5271
+all highways:                     42171
+extract	11.70	3335576	exit=0
+build_tiles	4.25	212772	exit=0

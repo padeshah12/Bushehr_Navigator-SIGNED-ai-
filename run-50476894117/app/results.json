@@ -1,0 +1,139 @@
+{
+  "checks": {
+    "package installs itself on first launch": {
+      "ok": true,
+      "detail": ""
+    },
+    "routing graph file is installed with the package": {
+      "ok": true,
+      "detail": "---- 1 u0_a192 u0_a192 18554880 2026-12-19 10:46 files/map-packages/bushehr-street/routing-graph.tar"
+    },
+    "airplane mode on, no route to the internet": {
+      "ok": true,
+      "detail": ""
+    },
+    "batch finished": {
+      "ok": false,
+      "detail": "no BATCH_DONE in 15 min"
+    },
+    "batch results readable": {
+      "ok": false,
+      "detail": "Expecting value: line 1 column 1 (char 0)"
+    },
+    "engine opened": {
+      "ok": false,
+      "detail": "None"
+    },
+    "every case produced a result row": {
+      "ok": false,
+      "detail": "['city-00', 'city-02', 'city-03', 'city-04', 'city-05', 'city-06', 'city-07', 'city-08', 'city-09', 'city-10', 'city-11', 'city-12', 'city-13', 'city-14', 'city-15', 'city-16', 'city-17', 'city-18', '"
+    },
+    "stress loop: all requests succeeded": {
+      "ok": false,
+      "detail": "null"
+    },
+    "app alive after the batch": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 10-ui-borazjan-to-dalaki-by-search: route state OK": {
+      "ok": true,
+      "detail": "12-19 11:02:50.383 I/ROUTE_RESULT( 6969): OK km=22.059 min=16.325866666666666 maneuvers=22 ms=3227.363006 first=START last=DESTINATION"
+    },
+    "UI 10-ui-borazjan-to-dalaki-by-search: route panel visible": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 10-ui-borazjan-to-dalaki-by-search: distance/time/maneuver text on screen": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 10-ui-borazjan-to-dalaki-by-search: Persian maneuver list visible": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 11-ui-bushehr-city: route state OK": {
+      "ok": false,
+      "detail": "12-19 11:03:29.625 I/ROUTE_RESULT( 7155): FAILED kind=NO_GRAPH detail=بستهٔ نقشه نصب نشده است."
+    },
+    "UI 11-ui-bushehr-city: route panel visible": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 11-ui-bushehr-city: distance/time/maneuver text on screen": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 11-ui-bushehr-city: Persian maneuver list visible": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 12-ui-bushehr-to-borazjan: route state OK": {
+      "ok": true,
+      "detail": "12-19 11:04:30.134 I/ROUTE_RESULT( 7284): OK km=63.115 min=42.42133333333334 maneuvers=20 ms=2754.176176 first=START_LEFT last=DESTINATION"
+    },
+    "UI 12-ui-bushehr-to-borazjan: route panel visible": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 12-ui-bushehr-to-borazjan: distance/time/maneuver text on screen": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 12-ui-bushehr-to-borazjan: Persian maneuver list visible": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 13-ui-no-road-sea: route state FAILED": {
+      "ok": true,
+      "detail": "12-19 11:05:09.491 I/ROUTE_RESULT( 7438): FAILED kind=NO_GRAPH detail=بستهٔ نقشه نصب نشده است."
+    },
+    "UI 13-ui-no-road-sea: route panel visible": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI 13-ui-no-road-sea: failure message visible": {
+      "ok": true,
+      "detail": ""
+    },
+    "UI long-press on the map selects a point (offers route chips)": {
+      "ok": true,
+      "detail": ""
+    },
+    "no crash in the log": {
+      "ok": false,
+      "detail": "['12-19 11:05:37.985 D/AndroidRuntime( 7526): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<', '12-19 11:05:37.991 I/AndroidRuntime( 7526): Using default boot image', '12-19 11:05:37"
+    }
+  },
+  "notes": [],
+  "graph_listing": "-rw------- 1 u0_a192 u0_a192 18554880 2026-12-19 10:46 files/map-packages/bushehr-street/routing-graph.tar",
+  "batch_wall_s": 909.7,
+  "engine": null,
+  "engine_init_ms": null,
+  "mem": {
+    "mem_start": null,
+    "mem_after_init": null,
+    "mem_after_routes": null,
+    "mem_end": null
+  },
+  "stress": null,
+  "rows": [],
+  "dumpsys_total_pss_kb": 234805,
+  "fatal_in_log": [
+    "12-19 11:05:37.985 D/AndroidRuntime( 7526): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<",
+    "12-19 11:05:37.991 I/AndroidRuntime( 7526): Using default boot image",
+    "12-19 11:05:37.991 I/AndroidRuntime( 7526): Leaving lock profiling enabled",
+    "12-19 11:05:38.121 D/AndroidRuntime( 7526): Calling main entry com.android.commands.uiautomator.Launcher",
+    "12-19 11:05:39.393 D/AndroidRuntime( 7526): Shutting down VM"
+  ],
+  "ok": false,
+  "fails": [
+    "batch finished",
+    "batch results readable",
+    "engine opened",
+    "every case produced a result row",
+    "stress loop: all requests succeeded",
+    "UI 11-ui-bushehr-city: route state OK",
+    "no crash in the log"
+  ]
+}
