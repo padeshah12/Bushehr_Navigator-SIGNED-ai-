@@ -39,6 +39,14 @@ Install policy: **release builds install only packages whose manifest declares a
 
 The production package is built by Planetiler's OpenMapTiles profile, so features follow that schema (`map/schema/TileSchema.kt`): `transportation` (`class`, `oneway`, `brunnel`), `transportation_name` (`name`, `name:latin`, `ref`), `place` (`class`, `name`, `rank`), `poi`. `TileFeatureMapper` converts raw properties to `RoadFeature` and `PlaceFeature`; unknown classes become `OTHER` or are dropped rather than guessed. Tile features are for display and lookup only; a routing graph must come from the separate `routingGraph` layer and must keep the 15 km buffer around the province edge.
 
+## `routingGraph` layer (routing, added with PR #3 work)
+
+When present the layer is `{"status":"included","file":"routing-graph.tar","sha256":"…","engine":"valhalla","engineVersion":"3.9.1","sizeBytes":N,"note":"…"}`.
+The file is a Valhalla `tile_extract` tar. It is **not** PMTiles and it must be built by the same Valhalla version as the engine in the app (graph tiles are version-bound);
+the app offers routing only when `engineVersion` equals the engine's version, otherwise it says the graph is incompatible. The store keeps files flat, so the graph is a flat file name.
+The graph is built from the same audited OSM snapshot as the tiles (`scripts/routing/build_graph.sh`), added by `scripts/routing/add_graph_to_package.py` (which also bumps `version`).
+ODbL: `license.redistributionReviewed` stays `false`; the graph is a derived database and is not cleared for redistribution.
+
 ## Network permission (verified in CI)
 
 The merged debug APK declares `INTERNET`, `ACCESS_NETWORK_STATE` and `ACCESS_WIFI_STATE`; they come from the MapLibre SDK's manifest, not from the app's own manifest. Offline behaviour therefore rests on the app never configuring a network source (styles with any network address are rejected by the validator and tiles load from `pmtiles://file://`), not on the OS blocking the network. Removing `INTERNET` with a manifest merge rule would enforce it, but must be tested on a device first because the SDK also reads connectivity state.
