@@ -22,6 +22,8 @@ import org.maplibre.android.maps.Style
 import org.maplibre.android.style.expressions.Expression
 import org.maplibre.android.style.layers.CircleLayer
 import org.maplibre.android.style.layers.LineLayer
+import org.maplibre.android.style.layers.SymbolLayer
+import org.maplibre.android.style.sources.GeoJsonOptions
 import org.maplibre.android.style.layers.Property
 import org.maplibre.android.style.layers.PropertyFactory
 import org.maplibre.android.style.sources.GeoJsonSource
@@ -56,6 +58,18 @@ class MapController {
     /** Set by the screen: a long press on the map picks a point (origin or destination, decided by the route planner). */
     var onMapLongPress: ((latitude: Double, longitude: Double) -> Unit)? = null
 
+    /** One pin of the Nearby search; [index] is the position in the result list, [categoryId] picks the pin icon. */
+    data class NearbyPin(val index: Int, val latitude: Double, val longitude: Double, val categoryId: String)
+
+    private var nearbyPins: List<NearbyPin> = emptyList()
+    private val nearbyImages = HashMap<String, android.graphics.Bitmap>()
+
+    /** A tap on a single Nearby pin (index into the result list). */
+    var onNearbyTap: ((Int) -> Unit)? = null
+
+    /** The user moved the map with a gesture (not an animation started by the app). */
+    var onUserMovedMap: (() -> Unit)? = null
+
     var bearing by mutableDoubleStateOf(0.0)
         private set
 
@@ -73,6 +87,23 @@ class MapController {
                 val position = newMap.cameraPosition
                 bearing = position.bearing
                 zoom = position.zoom
+            }
+            newMap.addOnCameraMoveStartedListener { reason ->
+                if (reason == MapLibreMap.OnCameraMoveStartedListener.REASON_API_GESTURE) onUserMovedMap?.invoke()
+            }
+            newMap.addOnMapClickListener { point ->
+                val handler = onNearbyTap
+                if (nearbyPins.isEmpty()) return@addOnMapClickListener false
+                val screen = newMap.projection.toScreenLocation(point)
+                val box = android.graphics.RectF(screen.x - 28f, screen.y - 28f, screen.x + 28f, screen.y + 28f)
+                val hits = newMap.queryRenderedFeatures(box, NEARBY_PIN_LAYER, NEARBY_CLUSTER_LAYER)
+                val hit = hits.firstOrNull() ?: return@addOnMapClickListener false
+                if (hit.hasProperty("point_count")) {
+                    newMap.animateCamera(CameraUpdateFactory.newLatLngZoom(point, newMap.cameraPosition.zoom + 2.0))
+                    true
+                } else if (handler != null && hit.hasProperty("i")) {
+                    handler(hit.getNumberProperty("i").toInt()); true
+                } else false
             }
             newMap.addOnMapLongClickListener { point ->
                 val handler = onMapLongPress
@@ -223,6 +254,72 @@ class MapController {
         }
     }
 
+    /** The map area currently on screen, or null before the map exists. */
+    fun visibleBounds(): GeoBounds? {
+        val b = map?.projection?.visibleRegion?.latLngBounds ?: return null
+        val out = GeoBounds(b.longitudeWest, b.latitudeSouth, b.longitudeEast, b.latitudeNorth)
+        return if (out.isValid) out else null
+    }
+
+    fun centerPoint(): Pair<Double, Double>? = map?.cameraPosition?.target?.let { it.latitude to it.longitude }
+
+    /** Shows (or replaces) the Nearby pins. Survives a style reload. */
+    fun showNearby(pins: List<NearbyPin>) {
+        nearbyPins = pins
+        applyNearby(map?.style)
+    }
+
+    fun clearNearby() = showNearby(emptyList())
+
+    /** Frames the given points (e.g. the user and the closest results) with a comfortable padding. */
+    fun fitPoints(points: List<Pair<Double, Double>>, maxZoom: Double = 16.0) {
+        val current = map ?: return
+        if (points.isEmpty()) return
+        if (points.size == 1) { current.animateCamera(CameraUpdateFactory.newLatLngZoom(LatLng(points[0].first, points[0].second), 15.0)); return }
+        val bounds = LatLngBounds.Builder().includes(points.map { LatLng(it.first, it.second) }).build()
+        current.animateCamera(CameraUpdateFactory.newLatLngBounds(bounds, NEARBY_FIT_PADDING_PX))
+        if (current.cameraPosition.zoom > maxZoom) current.animateCamera(CameraUpdateFactory.zoomTo(maxZoom))
+    }
+
+    private fun applyNearby(style: Style?) {
+        style ?: return
+        val data = FeatureCollection.fromFeatures(nearbyPins.map { pin ->
+            Feature.fromGeometry(Point.fromLngLat(pin.longitude, pin.latitude)).also {
+                it.addNumberProperty("i", pin.index)
+                it.addStringProperty("icon", ir.bushehrnavigator.ui.map.NearbyVisuals.imageName(pin.categoryId))
+            }
+        })
+        val source = style.getSourceAs<GeoJsonSource>(NEARBY_SOURCE)
+        if (source != null) { source.setGeoJson(data); return }
+        for (cat in ir.bushehrnavigator.data.NearbyCategories.all) {
+            val name = ir.bushehrnavigator.ui.map.NearbyVisuals.imageName(cat.id)
+            style.addImage(name, nearbyImages.getOrPut(name) { ir.bushehrnavigator.ui.map.NearbyVisuals.pinBitmap(cat.id) })
+        }
+        // Overlapping points of interest collapse into one numbered cluster that opens as the user zooms in.
+        style.addSource(GeoJsonSource(NEARBY_SOURCE, data, GeoJsonOptions().withCluster(true).withClusterRadius(46).withClusterMaxZoom(15)))
+        val clusters = CircleLayer(NEARBY_CLUSTER_LAYER, NEARBY_SOURCE)
+            .withFilter(Expression.has("point_count"))
+            .withProperties(
+                PropertyFactory.circleRadius(16f), PropertyFactory.circleColor("#344054"),
+                PropertyFactory.circleStrokeColor("#FFFFFF"), PropertyFactory.circleStrokeWidth(2.5f)
+            )
+        val counts = SymbolLayer(NEARBY_COUNT_LAYER, NEARBY_SOURCE)
+            .withFilter(Expression.has("point_count"))
+            .withProperties(
+                PropertyFactory.textField(Expression.toString(Expression.get("point_count"))),
+                PropertyFactory.textFont(arrayOf("Vazirmatn-Bold")), PropertyFactory.textSize(13f),
+                PropertyFactory.textColor("#FFFFFF"), PropertyFactory.textAllowOverlap(true), PropertyFactory.textIgnorePlacement(true)
+            )
+        val pins = SymbolLayer(NEARBY_PIN_LAYER, NEARBY_SOURCE)
+            .withFilter(Expression.not(Expression.has("point_count")))
+            .withProperties(
+                PropertyFactory.iconImage(Expression.get("icon")), PropertyFactory.iconSize(0.62f),
+                PropertyFactory.iconAllowOverlap(true), PropertyFactory.iconIgnorePlacement(true)
+            )
+        val below = listOf(ROUTE_CASING_LAYER, SELECTED_LAYER).firstOrNull { style.getLayer(it) != null }
+        for (layer in listOf(clusters, counts, pins)) if (below != null) style.addLayerBelow(layer, below) else style.addLayer(layer)
+    }
+
     /** Frames the whole package area. */
     fun fitPackage() {
         val bounds = fitBounds ?: return
@@ -248,6 +345,7 @@ class MapController {
 
     /** The style was replaced (theme change or new package); restore the location layer. */
     internal fun onStyleLoaded(context: Context, style: Style) {
+        applyNearby(style)
         applyRoute(style)
         applySelected(style)
         val current = map ?: return
@@ -285,6 +383,11 @@ class MapController {
         const val ROUTE_CASING_LAYER = "route-casing"
         const val ROUTE_LAYER = "route-line-layer"
         const val ROUTE_ENDS_LAYER = "route-ends-layer"
+        const val NEARBY_FIT_PADDING_PX = 110
+        const val NEARBY_SOURCE = "nearby-places"
+        const val NEARBY_CLUSTER_LAYER = "nearby-clusters"
+        const val NEARBY_COUNT_LAYER = "nearby-cluster-count"
+        const val NEARBY_PIN_LAYER = "nearby-pins"
         const val SELECTED_SOURCE = "selected-place"
         const val SELECTED_LAYER = "selected-place-marker"
     }

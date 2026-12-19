@@ -307,7 +307,12 @@ private fun BushehrNavigatorApp(darkMode: Boolean, onDarkModeChange: (Boolean) -
                             isSelectedSaved = selectedPlace?.let { sel -> SavedPlace.from(sel)?.let { s -> saved.any { it.id == s.id } } } == true,
                             onToggleSelectedSaved = { selectedPlace?.let(::toggleSaved) },
                             onClearSelected = { selectedPlace = null },
-                            routePlanner = routePlanner
+                            routePlanner = routePlanner,
+                            placeIndex = index,
+                            placesReady = (placeCount ?: 0) > 0,
+                            savedCount = saved.size,
+                            onOpenSaved = { selectedTab = AppTab.SAVED },
+                            onSelectPlace = { selectedPlace = it }
                         )
                         AppTab.SEARCH -> SearchScreen(
                             query = query,

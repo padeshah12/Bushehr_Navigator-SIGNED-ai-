@@ -59,6 +59,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import ir.bushehrnavigator.data.OfflinePlace
+import kotlinx.coroutines.launch
 import ir.bushehrnavigator.data.PlaceCategories
 import ir.bushehrnavigator.map.pack.CoverageKind
 import ir.bushehrnavigator.map.pack.InstalledPackage
@@ -95,13 +96,23 @@ fun OfflineMapScreen(
     isSelectedSaved: Boolean = false,
     onToggleSelectedSaved: () -> Unit = {},
     onClearSelected: () -> Unit = {},
-    routePlanner: ir.bushehrnavigator.routing.RoutePlanner? = null
+    routePlanner: ir.bushehrnavigator.routing.RoutePlanner? = null,
+    placeIndex: ir.bushehrnavigator.data.OfflinePlaceIndex? = null,
+    placesReady: Boolean = false,
+    savedCount: Int = 0,
+    onOpenSaved: () -> Unit = {},
+    onSelectPlace: (OfflinePlace) -> Unit = {}
 ) {
     val quality = LocalGlassQuality.current
     val context = LocalContext.current
     val controller = remember { MapController() }
     var loadState by remember { mutableStateOf<MapLoadState>(MapLoadState.Loading) }
     var sheetExpanded by rememberSaveable { mutableStateOf(false) }
+    val nearby = remember { NearbyState() }
+    val scope = androidx.compose.runtime.rememberCoroutineScope()
+    var nearbyJob by remember { mutableStateOf<kotlinx.coroutines.Job?>(null) }
+    var profileOpen by remember { mutableStateOf(false) }
+    var aboutOpen by remember { mutableStateOf(false) }
 
     val status = mapPackages.status
     val mapPackage = (status as? MapPackageStatus.Ready)?.pkg
@@ -174,8 +185,34 @@ fun OfflineMapScreen(
         }
     }
 
+    fun searchNearby(category: ir.bushehrnavigator.data.NearbyCategory, preferUser: Boolean) {
+        nearbyJob?.cancel()
+        val fix = lastKnownLocation(context)
+        nearbyJob = scope.launch {
+            runNearbySearch(
+                nearby, placeIndex, controller, category,
+                user = fix?.let { it.latitude to it.longitude },
+                packageBounds = mapPackage?.manifest?.bounds,
+                placesReady = placesReady,
+                preferUser = preferUser
+            )
+        }
+    }
+    var rerunAfterPermission by remember { mutableStateOf(0) }
+    LaunchedEffect(rerunAfterPermission) {
+        val c = nearby.category
+        if (rerunAfterPermission > 0 && c != null) searchNearby(c, true)
+    }
+    DisposableEffect(controller) {
+        controller.onNearbyTap = { i -> nearby.hits.getOrNull(i)?.let { onSelectPlace(it.place) } }
+        controller.onUserMovedMap = { if (nearby.active) nearby.movedSinceSearch = true }
+        onDispose { controller.onNearbyTap = null; controller.onUserMovedMap = null }
+    }
+    // a package change invalidates the pins
+    LaunchedEffect(mapPackage?.manifest?.version) { if (nearby.active) { nearby.reset(); controller.clearNearby() } }
+
     val permissionLauncher = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
-        if (grants.values.any { it }) controller.startLocation(context) else controller.onPermissionDenied()
+        if (grants.values.any { it }) { controller.startLocation(context); rerunAfterPermission++ } else controller.onPermissionDenied()
     }
     val onLocate = {
         if (controller.hasLocationPermission(context)) {
@@ -197,14 +234,22 @@ fun OfflineMapScreen(
             Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp)) {
                 Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(9.dp)) {
                     GlassSearchBar("جست‌وجو در نقشه", onOpenSearch, Modifier.weight(1f))
-                    GlassIconButton(Icons.Default.Category, "دسته‌بندی مکان‌ها", onOpenExplore)
+                    ProfileButton({ profileOpen = true })
                 }
                 Spacer(Modifier.height(10.dp))
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    listOf("غذا و نوشیدنی", "پمپ بنزین", "پارکینگ").forEach { label ->
-                        GlassChip(label, onOpenExplore)
-                    }
-                }
+                NearbyChipsRow(
+                    nearby,
+                    onPick = { c ->
+                        if (nearby.category?.id == c.id) { nearbyJob?.cancel(); nearby.reset(); controller.clearNearby() }
+                        else searchNearby(c, true)
+                    },
+                    onAll = onOpenExplore
+                )
+                SearchHerePill(
+                    visible = nearby.active && nearby.movedSinceSearch && nearby.status != NearbyStatus.LOADING,
+                    onClick = { nearby.category?.let { searchNearby(it, false) } },
+                    modifier = Modifier.align(Alignment.CenterHorizontally).padding(top = 10.dp)
+                )
             }
             Row(
                 Modifier.fillMaxWidth().padding(horizontal = 16.dp),
@@ -245,6 +290,16 @@ fun OfflineMapScreen(
                     modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 8.dp)
                 )
             }
+            if (nearby.active && !(routePlanner != null && routePlanner.active)) {
+                NearbyPanel(
+                    nearby,
+                    collapsed = selectedPlace != null,
+                    onOpenPlace = onSelectPlace,
+                    onClose = { nearbyJob?.cancel(); nearby.reset(); controller.clearNearby() },
+                    onUseLocation = if (!controller.hasLocationPermission(context) || lastKnownLocation(context) == null) onLocate else null,
+                    modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 8.dp)
+                )
+            }
             if (routePlanner != null && routePlanner.active) {
                 RoutePanel(routePlanner, Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(top = 8.dp))
             }
@@ -272,6 +327,20 @@ fun OfflineMapScreen(
                 }
             )
         }
+
+        val versionName = remember { runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull() ?: "؟" }
+        ProfileMenuLayer(
+            open = profileOpen, aboutOpen = aboutOpen, savedCount = savedCount,
+            packageLine = mapPackage?.manifest?.let { (it.nameFa ?: it.name) + " · نسخهٔ " + it.version },
+            versionName = versionName,
+            attribution = mapPackage?.manifest?.license?.attribution ?: "OpenStreetMap contributors",
+            onDismiss = { profileOpen = false },
+            onSaved = { profileOpen = false; onOpenSaved() },
+            onOfflineMaps = { profileOpen = false; onOpenMapSettings() },
+            onSettings = { profileOpen = false; onOpenMapSettings() },
+            onAbout = { aboutOpen = true },
+            onCloseAbout = { aboutOpen = false; profileOpen = false }
+        )
 
         if (problem != null) {
             ProblemCard(
@@ -507,7 +576,7 @@ private fun RoutePanel(planner: ir.bushehrnavigator.routing.RoutePlanner, modifi
 
 /** One-shot last known position from the platform (no live tracking, no Play Services). Null without permission or a fix. */
 @android.annotation.SuppressLint("MissingPermission")
-private fun lastKnownLocation(context: android.content.Context): android.location.Location? {
+internal fun lastKnownLocation(context: android.content.Context): android.location.Location? {
     val granted = androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_FINE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED ||
         androidx.core.content.ContextCompat.checkSelfPermission(context, android.Manifest.permission.ACCESS_COARSE_LOCATION) == android.content.pm.PackageManager.PERMISSION_GRANTED
     if (!granted) return null

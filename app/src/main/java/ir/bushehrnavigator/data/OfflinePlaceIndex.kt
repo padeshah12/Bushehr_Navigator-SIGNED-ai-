@@ -132,6 +132,22 @@ class OfflinePlaceIndex(context: Context) :
         ).sortedBy { it.name }
     }
 
+    /**
+     * Places of the given raw categories whose real coordinates fall inside [box]. Rows without coordinates never match.
+     * Numeric comparison goes through CAST because the FTS table stores its columns without a type.
+     */
+    fun searchCategoryInBox(categoryKeys: Collection<String>, box: ir.bushehrnavigator.map.pack.GeoBounds, limit: Int = BOX_LIMIT): List<OfflinePlace> {
+        if (categoryKeys.isEmpty()) return emptyList()
+        val marks = categoryKeys.joinToString(",") { "?" }
+        val args = categoryKeys.toList() + listOf(box.south, box.north, box.west, box.east).map { it.toString() } + limit.coerceIn(1, BOX_LIMIT).toString()
+        return query(
+            "SELECT $COLUMNS FROM $FTS_TABLE WHERE category_key IN ($marks) " +
+                "AND CAST(latitude AS REAL) BETWEEN CAST(? AS REAL) AND CAST(? AS REAL) " +
+                "AND CAST(longitude AS REAL) BETWEEN CAST(? AS REAL) AND CAST(? AS REAL) LIMIT ?",
+            args.toTypedArray()
+        )
+    }
+
     /** Number of places per raw category key, used by Explore so that an empty category says so. */
     fun countsByCategory(): Map<String, Int> {
         val out = HashMap<String, Int>()
@@ -176,6 +192,7 @@ class OfflinePlaceIndex(context: Context) :
         private const val FTS_TABLE = "places_fts"
         private const val DEFAULT_LIMIT = 30
         private const val MAX_LIMIT = 100
+        private const val BOX_LIMIT = 3000
         private const val CANDIDATES = 600
         private const val COLUMNS =
             "name, category, city, aliases, latitude, longitude, source, updated_at, osm_id, category_key"
