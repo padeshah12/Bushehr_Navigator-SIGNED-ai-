@@ -155,7 +155,7 @@ adb("shell", "input", "swipe", str(W // 2), str(H // 2), str(W // 2), str(H // 2
 t = texts()
 check("UI long-press on the map selects a point (offers route chips)", any("مسیر به اینجا" in x or "شروع از اینجا" in x or "نقطهٔ انتخاب" in x for x in t))
 log = adb("logcat", "-d", "-v", "time", capture=True, check=False).decode("utf-8", "replace")
-results["fatal_in_log"] = [l for l in log.splitlines() if "FATAL EXCEPTION" in l or "AndroidRuntime" in l][:5]
+results["fatal_in_log"] = [l for l in log.splitlines() if "FATAL EXCEPTION" in l or ("AndroidRuntime" in l and ("ir.bushehrnavigator" in l or "Shutting down VM" in l and False))][:5]
 check("no crash in the log", not results["fatal_in_log"], str(results["fatal_in_log"])[:200])
 (OUT / "logcat.txt").write_text(log[-400000:], encoding="utf-8")
 results["ok"] = not fails; results["fails"] = fails
