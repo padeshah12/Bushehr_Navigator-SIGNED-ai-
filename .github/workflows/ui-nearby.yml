@@ -1,0 +1,70 @@
+name: UI profile and Nearby (emulator, Airplane Mode)
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/ui-profile-nearby]
+    paths: ['app/**', 'scripts/ui/**', '.github/workflows/ui-nearby.yml']
+permissions:
+  contents: write
+env:
+  GH_TOKEN: ${{ github.token }}
+  BASE_RELEASE: street-50147722270
+  BEFORE_RELEASE: routing-app-50504224206
+jobs:
+  ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /usr/local/share/boost /opt/hostedtoolcache/CodeQL; df -h / | tail -1
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '17' }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { gradle-version: '8.11.1' }
+      - name: Package (same data as before) and the BEFORE apk
+        run: |
+          mkdir -p dist/base dist/before && cd dist/base
+          gh release download "$BASE_RELEASE" -p bushehr-street-package.zip && unzip -q bushehr-street-package.zip
+          cd ../before && gh release download "$BEFORE_RELEASE" -p bushehr-navigator-routing-debug.apk
+          cd ../..; ls -l dist/before; mkdir -p app/src/debug/assets/map-bushehr && cp -r dist/base/bushehr-street app/src/debug/assets/map-bushehr/
+      - name: Unit tests
+        run: gradle --no-daemon testDebugUnitTest 2>&1 | tail -30
+      - name: Build the AFTER apk
+        run: |
+          gradle --no-daemon -q assembleDebug -PabiFilters=x86_64
+          cp app/build/outputs/apk/debug/app-debug.apk dist/after.apk; ls -l dist/after.apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+      - name: Emulator check
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          disk-size: 4096M
+          emulator-boot-timeout: 900
+          disable-animations: true
+          script: python3 scripts/ui/nearby_emulator_check.py dist/before/bushehr-navigator-routing-debug.apk dist/after.apk dist/base/bushehr-street/places.jsonl
+      - name: Publish screenshots
+        if: always()
+        run: |
+          [ -d artifacts/ui-nearby ] || exit 0
+          d=$(mktemp -d); mkdir -p "$d/run-${{ github.run_id }}"; cp -r artifacts/ui-nearby/. "$d/run-${{ github.run_id }}/"
+          git config user.name github-actions; git config user.email actions@users.noreply.github.com
+          if git fetch origin ci-screenshots-ui 2>/dev/null; then git checkout -B shots FETCH_HEAD; else git checkout --orphan shots; git rm -rf . >/dev/null 2>&1 || true; fi
+          cp -r "$d"/run-* . && git add run-* && git commit -qm "UI nearby run ${{ github.run_id }}" && git push origin shots:ci-screenshots-ui
+      - name: Evaluate
+        if: always()
+        run: |
+          python3 - <<'PY'
+          import json, sys
+          r = json.load(open('artifacts/ui-nearby/results.json'))
+          bad = [k for k, v in r['checks'].items() if not v['ok']]
+          print(f"{len(r['checks']) - len(bad)}/{len(r['checks'])} checks pass"); print('\n'.join(bad)); sys.exit(1 if bad else 0)
+          PY

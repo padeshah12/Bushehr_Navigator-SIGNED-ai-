@@ -160,6 +160,7 @@ suspend fun runNearbySearch(
         }
         state.hits = ranked
         state.status = if (ranked.isEmpty()) NearbyStatus.EMPTY else NearbyStatus.READY
+        android.util.Log.i("NEARBY", "cat=${category.id} basis=${state.basis} total=${state.total} shown=${ranked.size} distances=${state.showDistance}")
         controller.showNearby(ranked.mapIndexed { i, h -> MapController.NearbyPin(i, h.place.latitude!!, h.place.longitude!!, category.id) })
         if (state.basis == NearbyBasis.USER && ranked.isNotEmpty() && user != null) {
             controller.fitPoints(listOf(user) + ranked.take(10).map { it.place.latitude!! to it.place.longitude!! })
